@@ -10734,3 +10734,7 @@ Next biggest: far-north winter warm bias (sealed MM bk_63n_141e Oymyakon T mae 8
 +3.3) and the east interiors (Ungava, Hudson lowland) that e156 nudged warmer. wc6i2 (cap 6 + snow_inversion 2)
 scored S97 0.9901 vs r64b, obj 0.9981: snow_inversion is worth re-screening on top of r65.
 M1 transfer: world-legal r64bw->r65w S97 0.9833 [0.9711, 0.9948]; Earth 0.9966; share 4.9 (gain larger world-legal).
+
+## Inversion on r65 CLOSED (28 Nov 2026): e128 alone obj >= 1.0005; e157 cloud gate (snow_inversion_cloud, off)
+best i6c13 obj 1.0000 (S97 0.9965); Krasnoyarsk u2_58n_95e 1.03 binds (clear in the model). Records
+calibration/wetcool_20261128/findings.md. r65 stays current.

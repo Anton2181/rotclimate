@@ -35,3 +35,11 @@ i1 S97 0.9976 obj 1.0005 | i2 0.9960 obj 1.0030 | i3 0.9951 obj 1.0075 -> none p
 Same dipole as 25 Nov: helps the warm east (u_53n_92w 0.926, s3_56n_124e 0.930, u2_56n_135e 0.937, u2_49n_93w 0.939)
 and cools the cold west further (kazakh_steppe 1.041, u2_58n_95e 1.033, middle_volga 1.031, bc_coast 1.024).
 The inversion needs a discriminator (clear dry anticyclonic winter air in the east vs cloudy Atlantic-fed west).
+
+## e157 cloud-gated inversion on r65 (screen_inv_cloud_on_r65.log)
+Model cloud cover Nov-Jan: helped east 0.47-0.67 (u_53n_92w, s3_56n_124e, u2_49n_93w), u2_56n_135e 0.55-0.76;
+hurt west: Middle Volga 0.59-0.79, Kazakh 0.42-0.74, but Krasnoyarsk (u2_58n_95e) only 0.47-0.54 (clear).
+i3c1 S97 0.9972 obj 1.0001 | i5c1 0.9958 obj 1.0016 | i6c13 (inv 6, cloud 1.3) 0.9965 obj 1.0000.
+The gate cuts the Kazakh/Volga harm (1.04 -> 1.01) but Krasnoyarsk stays 1.03: no candidate reaches obj < 1.
+CLOSED; e157 stays off. Krasnoyarsk's winter is clear in the model yet not inverted enough in reality (or its
+cold bias has another cause: spring -) — needs its own stage diagnosis before the inversion can be adopted.
