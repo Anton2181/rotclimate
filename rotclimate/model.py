@@ -2269,6 +2269,11 @@ class ClimateModel:
                 dark = np.clip(1.0 - S_i / p.snow_inversion_s, 0.0, 1.0)
                 cover_i = np.where(land, 1.0 - np.exp(-swe / SNOW_COVER_MM), 0.0)
                 dinv = p.snow_inversion * cover_i * dark
+                if p.snow_inversion_cloud > 0 and cloud_prev is not None:
+                    # e157: the inversion forms under clear skies (the Siberian and Canadian winter highs); cloud
+                    # returns longwave to the snow and keeps the 2 m air mixed (the Atlantic-fed Volga, Kazakh and
+                    # Krasnoyarsk winters, which e128 cooled though already cold). Last step's cloud cover.
+                    dinv = dinv * np.clip(1.0 - p.snow_inversion_cloud * cloud_prev[0], 0.0, 1.0)
                 T = T - dinv
             T_rep, Tsl_rep = T, Tsl
             if self.marine_geom is not None:
@@ -3325,6 +3330,7 @@ class ClimateModel:
                 cycle.update(k,dict(temperature=T_rep,rain=P,water=W,soil_water=soil_w,
                                     recycled_rain=soilP,snow_water=swe))
             if self.tap is not None: self.tap('air', d, Tsl)
+            if self.tap is not None and cloud_prev is not None: self.tap('cloud_frac', d, cloud_prev[0])
             T_prev2, T_prev, W_prev = T_prev, Tsl, W
             if p.monsoon_heating > 0:
                 warm = np.clip((Tsl - 20.0) / 5.0, 0.0, 1.0)
