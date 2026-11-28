@@ -43,3 +43,12 @@ i3c1 S97 0.9972 obj 1.0001 | i5c1 0.9958 obj 1.0016 | i6c13 (inv 6, cloud 1.3) 0
 The gate cuts the Kazakh/Volga harm (1.04 -> 1.01) but Krasnoyarsk stays 1.03: no candidate reaches obj < 1.
 CLOSED; e157 stays off. Krasnoyarsk's winter is clear in the model yet not inverted enough in reality (or its
 cold bias has another cause: spring -) — needs its own stage diagnosis before the inversion can be adopted.
+
+## Far-north winter warm bias under r65: Okhotsk inland u2_56n_135e stage breakdown
+land_eq now matches the observed sea-level-equivalent winter (Jan -27.4 vs -28.6, Nov -16.4 vs -19.8, Oct -4.0 vs -4.4);
+the AIR stage adds +3.5 to +4.4 C Oct-Jan (Jan -23.0, Nov -12.2, Oct -0.5) and takes 2 C off July.
+sea_ice_land_gate 3 + sea_ice_broad_km 300 on r65: air unchanged (Jan -23.2): the frozen Okhotsk sea is not the cause.
+The winter excess is advected/mixed air with weak winter land coupling (~30 days): the stagnant air under the
+Siberian high that makes the real cold pole is missing (winter surface winds too strong or the mixing too wide).
+Next lever to build: a winter anticyclone wind damping over cold snow-covered land (world-legal: from the model's
+own cold-air pressure), screened against the cold west (Volga, Kazakh, Krasnoyarsk), which shares the same air stage.
