@@ -62,3 +62,19 @@ land equilibrium itself is too cold in winter and the coupling pulls the air dow
 nothing useful. Conclusion: the shared binding error is a too-cold winter LAND EQUILIBRIUM in the west (BC,
 Krasnoyarsk, Kazakh, Volga) — fix that first (stage breakdown of u2_58n_95e / bc_coast), then e128/e157/e158
 (all off, all help the east) become adoptable.
+
+## Krasnoyarsk u2_58n_95e stage breakdown under r65 (the binding west box)
+          Jan    Mar    Apr    May    Jul    Nov
+land_eq -27.2  -19.2   -8.4    2.0   15.7  -16.9
+air     -22.4  -16.2   -6.8    3.3   17.4  -12.4
+obs_sl  -22.3   -9.6   -0.0    7.9   18.7  -11.3
+Winter: land_eq 5 C too cold, the air stage's +4.8 C mixing makes it right. Okhotsk inland gets the SAME
+continental cooling (-10 K vs zonal in Jan) and the same +4.4 C air mixing, but there reality is the cold pole:
+the discriminator is circulation (Atlantic-fed westerly advection in central Siberia vs a stagnant high in the
+east), not the land column. Any land/inversion/stagnation term moves both together (hence e128/e157/e158 fail).
+SPRING is Krasnoyarsk's real error: March -6.6 C, April -6.8, May -4.6 (air vs obs_sl). The continental stage
+removes 7.2 K (Mar) / 5.0 K (Apr) from the zonal column; snow albedo only ~1 K. Okhotsk's March is right with the
+same continental removal, so again a west-east circulation difference (spring warm advection from the SW).
+Needed (not built): a winter-spring westerly warm advection that reaches central Siberia but stops at the
+Yablonovy/Stanovoy divide — e.g. the heat wind's westerly component held over the continent east only to where
+the model's own Siberian-high pressure peaks. Multi-session task; logged as the lead for the cold-interior dipole.
