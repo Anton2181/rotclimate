@@ -2143,6 +2143,19 @@ class ClimateModel:
                         rate_s = rate_s + p.land_stable_barrier_rate * self._stable_bar
                     lam = lam + warm * np.maximum(rate_s / DAY - lamT, 0.0)
 
+                if p.cold_stagnation > 0 or p.cold_stagnation_wind > 0:
+                    # e158: the winter cold pole (Yakutia, Kolyma, the Mackenzie and Yukon basins) sits under a
+                    # stagnant anticyclone: the air over the coldest land neither moves nor mixes and takes the
+                    # ground's temperature (r65 Okhotsk inland: land_eq matches the observed winter, the air
+                    # runs 3.5-4.4 C warmer Oct-Jan). Over land whose equilibrium is below cold_stagnation_c
+                    # (full 10 K colder) the air couples to it at cold_stagnation per day and the heat wind
+                    # slows by cold_stagnation_wind. The milder cold west (Volga) stays below the threshold.
+                    c158 = np.where(land, np.clip((p.cold_stagnation_c - Tl) / 10.0, 0.0, 1.0), 0.0)
+                    if p.cold_stagnation > 0:
+                        lam = lam + c158 * p.cold_stagnation / DAY
+                    if p.cold_stagnation_wind > 0:
+                        damp = 1.0 - np.clip(p.cold_stagnation_wind, 0.0, 1.0) * c158
+                        uh, vh = uh * damp, vh * damp
                 if self.heat_record is not None:
                     heat_inputs = (T_state, lam, uh, vh)
                 # ---- temperature (sea-level equivalent), then lapse rate

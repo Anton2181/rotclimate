@@ -411,6 +411,9 @@ class Params:
     land_phase_cont_days: float = 0.0  # e151: deep-continental land cycle earlier by this x clip(2 (chi - 0.5), 0, 1) days (0 = off)
     wet_cooling_cap: float = 0.0      # e156: energy limit on wet_cooling: at most this K x wetness per 480 W m-2 of sunshine; 0 = off
     snow_inversion_cloud: float = 0.0  # e157: snow_inversion x (1 - this x last step's cloud cover): clear-sky inversions; 0 = off
+    cold_stagnation: float = 0.0       # e158: extra air-ground coupling (1/day) over land whose equilibrium is below cold_stagnation_c; 0 = off
+    cold_stagnation_wind: float = 0.0  # e158: fraction by which the heat wind slows there (0-1); 0 = off
+    cold_stagnation_c: float = -15.0   # e158: land equilibrium (C) where stagnation starts (full 10 K colder)
     snow_albedo: float = 0.0          # e16: K of land cooling under full snow cover per 480 W m-2 of sunshine
     snow_inversion: float = 0.0       # e128: K of 2 m cooling under full snow cover in full darkness (surface inversion)
     snow_inversion_s: float = 200.0   # e128: daily-mean insolation (W m-2) above which no inversion persists
