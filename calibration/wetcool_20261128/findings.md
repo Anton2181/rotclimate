@@ -29,3 +29,9 @@ Sealed MM per box (s, T mae r64b->wc8, annual bias):
   bk_35n_82e   1.000  T 2.28->2.28  bias +2.15->+2.15
   bk_52n_93e   1.023  T 1.74->1.85  bias -0.30->-0.16
   bk_61n_88e   0.961  T 2.59->2.34  bias -1.92->-1.65
+
+## e128 snow_inversion on top of r65 (screen_inv_on_r65.log)
+i1 S97 0.9976 obj 1.0005 | i2 0.9960 obj 1.0030 | i3 0.9951 obj 1.0075 -> none passes M3 (obj < 1).
+Same dipole as 25 Nov: helps the warm east (u_53n_92w 0.926, s3_56n_124e 0.930, u2_56n_135e 0.937, u2_49n_93w 0.939)
+and cools the cold west further (kazakh_steppe 1.041, u2_58n_95e 1.033, middle_volga 1.031, bc_coast 1.024).
+The inversion needs a discriminator (clear dry anticyclonic winter air in the east vs cloudy Atlantic-fed west).
