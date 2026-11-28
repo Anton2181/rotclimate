@@ -10733,3 +10733,4 @@ NOTE: the planned "r65 big recalibration of all settings" moves to the next step
 Next biggest: far-north winter warm bias (sealed MM bk_63n_141e Oymyakon T mae 8.4, bias +5.0; Kolyma; Great Slave
 +3.3) and the east interiors (Ungava, Hudson lowland) that e156 nudged warmer. wc6i2 (cap 6 + snow_inversion 2)
 scored S97 0.9901 vs r64b, obj 0.9981: snow_inversion is worth re-screening on top of r65.
+M1 transfer: world-legal r64bw->r65w S97 0.9833 [0.9711, 0.9948]; Earth 0.9966; share 4.9 (gain larger world-legal).
