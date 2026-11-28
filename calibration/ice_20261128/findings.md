@@ -25,3 +25,17 @@ large), tropics -0.9..-1.7. Zonal scan: ocean_transport 0.5 + offset +1.5 brings
 o3 (ot 0.3, off -3.5) 1.0080 | o5 (0.5, -2.93) 1.0353 | o5i 1.0334: Chile 0.84, BC 0.84, Amazon 0.79-0.87 better;
 W Europe 1.5-2.0, Victoria 1.35-1.57, SW Australia, British Isles +2-2.8 C warm (coastal currents tuned on the cold sea,
 subpolar_current 9.2 C). -> W28 joint refit (plan_W28.json).
+
+## Antarctic sentinel sn_69s_46e (Enderby Land, mean elev 2170 m), r64b, 28 Nov
+Sea-level-equivalent air (local months): model winter -13..-15 C vs observed -28..-30;
+summer +1.2..+1.6 vs -8.7. Stage taps: zonal summer +10 C, continental +14.7, wet_cooling
+brings it to +4, snow albedo (e16, 2.0 K per full cover per 480 W m-2) only ~-0.5 K.
+Snowpack (Result.snow) reaches ~100 mm in late winter and melts to 0 in summer.
+Cause: no ice-sheet surface. Fresh snow / ice albedo ~0.8 vs ~0.2 (~300 W m-2 less
+absorbed under polar summer sun, ~10+ K) is absent; e16 was fitted on seasonal,
+forest-masked snow. Runs are one year + 117-day primer, so a snowpack never persists
+from year to year and a swe-depth glacier test cannot trigger (bootstrap).
+Options (not done): (a) world-legal ice mask from the world generator / a multi-year
+snow memory, then a glacier albedo term; (b) unforested-snow albedo (tundra/ice) vs
+forest-masked. Antarctica is only in the sentinel (harm check), not in any score;
+deferred to the r70 rebuild scope.
