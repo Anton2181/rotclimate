@@ -10702,3 +10702,17 @@ r64b reference output/ppe_20261127/ref64b/r64b_sentinel) S <= 1.01, no box > 1.2
 scripts/bank_draw.py, N 12, declared bands); M1 transfer score reported (scripts/transfer_score.py).
 First transfer score r58w -> r64bw world-legal S97 0.9869 vs Earth chain 0.884: ~11 % of the gain reaches the world
 (calibration/transfer_20261128). Next: model-diagnosed stand-ins for the observed omega/RH/PW terms before r70.
+
+## W27 (e153 + e150 hot-dry joint refit) — CLOSED 2026-11-28, no wave 2
+41 points; best S55 vs r64b 1.0032, emulator best 1.0012 -> nothing beats r64b. The hot-dry cold cluster
+(N India -3.5 C flat all year on the plains, Najd, Sudan) is not a surface-energy knob problem; N India history
+(e100/b/c, e108, W3, W27) in calibration/south_asia_20261124 — parked.
+
+## Ocean / sea ice (28 Nov 2026): calibration/ice_20261128/findings.md
+r64b residual ranking (118 boxes): worst are sentinel Kolyma coast +11 C (winter -9 vs -34; ice gate feedback)
+and coastal Antarctica +13.6. Root found: EBM zonal sea 2.5-7 C below WOA18 at 46-64 deg (both hemispheres),
+compensated by sst_offset -4.4 and subpolar_current 9.2 C; southern Chile's sea 4.5 C cold, freezes.
+e155 sea_ice_broad_km added (default off). Ice gates alone neutral; ocean_transport alone overshoots W Europe.
+PPE W28 declared (plan_W28.json, 8 knobs: ocean_transport, sst_offset, subpolar_current, current_strength,
+sst_damping, land_offset, sea_ice_air_c, sea_ice_broad_km), running in output/ppe_20261127/W28.
+Pass -> r65. NOTE: ppe.py needs `design` before `run`.
