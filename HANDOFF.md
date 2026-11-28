@@ -10716,3 +10716,9 @@ e155 sea_ice_broad_km added (default off). Ice gates alone neutral; ocean_transp
 PPE W28 declared (plan_W28.json, 8 knobs: ocean_transport, sst_offset, subpolar_current, current_strength,
 sst_damping, land_offset, sea_ice_air_c, sea_ice_broad_km), running in output/ppe_20261127/W28.
 Pass -> r65. NOTE: ppe.py needs `design` before `run`.
+
+## W28 CLOSED, FAIL (28 Nov 2026)
+Both waves run (61 points). Best S97 0.990 but finalist.py obj >= 1.0125 for all
+(penalties NE Amazon coast, W Sahel, Victoria/SW Aus). Emulator drove
+ocean_transport to ~0, i.e. real ocean heat transport not accepted. r64b remains
+current; e155 (sea_ice_broad_km) stays 0. Records: calibration/ppe_20261123/W28_records/.
