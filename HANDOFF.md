@@ -10738,3 +10738,7 @@ M1 transfer: world-legal r64bw->r65w S97 0.9833 [0.9711, 0.9948]; Earth 0.9966; 
 ## Inversion on r65 CLOSED (28 Nov 2026): e128 alone obj >= 1.0005; e157 cloud gate (snow_inversion_cloud, off)
 best i6c13 obj 1.0000 (S97 0.9965); Krasnoyarsk u2_58n_95e 1.03 binds (clear in the model). Records
 calibration/wetcool_20261128/findings.md. r65 stays current.
+
+## e158 cold-pole stagnation CLOSED (28 Nov 2026), off: best obj 1.0061. Helps the east cold poles (Okhotsk 0.89,
+Amur 0.91) but BC coast 1.17 / Krasnoyarsk 1.12: their winter land_eq is itself too cold. Next: diagnose and fix
+the western cold land_eq (u2_58n_95e, bc_coast); then e128/e157/e158 (east fixes, all off) can be re-screened.

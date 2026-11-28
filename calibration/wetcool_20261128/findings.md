@@ -52,3 +52,13 @@ The winter excess is advected/mixed air with weak winter land coupling (~30 days
 Siberian high that makes the real cold pole is missing (winter surface winds too strong or the mixing too wide).
 Next lever to build: a winter anticyclone wind damping over cold snow-covered land (world-legal: from the model's
 own cold-air pressure), screened against the cold west (Volga, Kazakh, Krasnoyarsk), which shares the same air stage.
+
+## e158 cold-pole stagnation on r65 (screen_e158.log) — CLOSED, off
+Probe (u2_56n_135e, cold_stagnation 0.5): Jan air -23.0 -> -25.3, Dec -19.8 -> -21.9 (obs_sl -28.6, -27.4).
+Screen vs r65: cs1 S97 0.9983 obj 1.0161 | cs1t10 0.9983 obj 1.0279 | cs2t10 1.0007 obj 1.0457 | cw5t10 (wind 0.5)
+1.0012 obj 1.0061. Coupling helps the cold poles (u2_56n_135e 0.886, s3_56n_124e 0.909, u_53n_92w 0.926,
+Manchuria 0.961) but hurts bc_coast 1.169 and Krasnoyarsk u2_58n_95e 1.119, Kazakh 1.041, Volga 1.023: there the
+land equilibrium itself is too cold in winter and the coupling pulls the air down to it. Wind damping alone does
+nothing useful. Conclusion: the shared binding error is a too-cold winter LAND EQUILIBRIUM in the west (BC,
+Krasnoyarsk, Kazakh, Volga) — fix that first (stage breakdown of u2_58n_95e / bc_coast), then e128/e157/e158
+(all off, all help the east) become adoptable.
