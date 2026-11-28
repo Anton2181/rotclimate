@@ -10723,22 +10723,24 @@ Both waves run (61 points). Best S97 0.990 but finalist.py obj >= 1.0125 for all
 ocean_transport to ~0, i.e. real ocean heat transport not accepted. r64b remains
 current; e155 (sea_ice_broad_km) stays 0. Records: calibration/ppe_20261123/W28_records/.
 
-## r65 ADOPTED (28 Nov 2026): r64b + e156 wet_cooling_cap 8.0 (energy-limited wet cooling)
+## r64c ADOPTED (28 Nov 2026; first written as r65, renamed: r65 stays the big recalibration): r64b + e156 wet_cooling_cap 8.0 (energy-limited wet cooling)
 Cold interiors were damped (Oct-Jan 4-9 C warm, Apr-Jul 2-5 C cool). The v8 wet_cooling (anomaly-scaled) took 5-7 C
 off continental summers; e156 caps it at cap x wetness x sunshine/480. Gates vs r64b (policy v7): finalist obj 0.9980;
 dev6 0.9966 [q95 0.9985]; fine28 0.9988; sentinel 1.0055 (max Kolyma 1.076); sealed MM (bank, B3-B5, N 12, declared
-first) 0.9900 [q05 0.9818] PASS. Params calibration/local_accuracy_20261023/r65_params.json (world r65w_params.json);
-records calibration/wetcool_20261128/; refs output/ppe_20261127/ref65/r65_<part>. MM SPENT.
-NOTE: the planned "r65 big recalibration of all settings" moves to the next step (r66).
+first) 0.9900 [q05 0.9818] PASS. Params calibration/local_accuracy_20261023/r64c_params.json (world r64cw_params.json);
+records calibration/wetcool_20261128/; refs output/ppe_20261127/ref64c/r64c_<part>. MM SPENT.
+r65 remains the owner-declared big recalibration of all settings (with e137 tilt scaling).
 Next biggest: far-north winter warm bias (sealed MM bk_63n_141e Oymyakon T mae 8.4, bias +5.0; Kolyma; Great Slave
 +3.3) and the east interiors (Ungava, Hudson lowland) that e156 nudged warmer. wc6i2 (cap 6 + snow_inversion 2)
-scored S97 0.9901 vs r64b, obj 0.9981: snow_inversion is worth re-screening on top of r65.
-M1 transfer: world-legal r64bw->r65w S97 0.9833 [0.9711, 0.9948]; Earth 0.9966; share 4.9 (gain larger world-legal).
+scored S97 0.9901 vs r64b, obj 0.9981: snow_inversion is worth re-screening on top of r64c (done: fails).
+M1 transfer: world-legal r64bw->r64cw S97 0.9833 [0.9711, 0.9948]; Earth 0.9966; share 4.9 (gain larger world-legal).
 
-## Inversion on r65 CLOSED (28 Nov 2026): e128 alone obj >= 1.0005; e157 cloud gate (snow_inversion_cloud, off)
+## Inversion on r64c CLOSED (28 Nov 2026): e128 alone obj >= 1.0005; e157 cloud gate (snow_inversion_cloud, off)
 best i6c13 obj 1.0000 (S97 0.9965); Krasnoyarsk u2_58n_95e 1.03 binds (clear in the model). Records
-calibration/wetcool_20261128/findings.md. r65 stays current.
+calibration/wetcool_20261128/findings.md. r64c stays current.
 
 ## e158 cold-pole stagnation CLOSED (28 Nov 2026), off: best obj 1.0061. Helps the east cold poles (Okhotsk 0.89,
 Amur 0.91) but BC coast 1.17 / Krasnoyarsk 1.12: their winter land_eq is itself too cold. Next: diagnose and fix
 the western cold land_eq (u2_58n_95e, bc_coast); then e128/e157/e158 (east fixes, all off) can be re-screened.
+Rename note (28 Nov): the e156 adoption is r64c (files r64c_params.json, r64cw_params.json, r64c_adoption.json;
+refs output/ppe_20261127/ref64c/r64c_<part>). Later notes saying "on r65"/"vs r65" mean r64c. r65 = big recalibration.
