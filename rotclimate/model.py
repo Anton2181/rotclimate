@@ -1822,7 +1822,16 @@ class ClimateModel:
                 # (r54 u2_59n_76w January -14 C against -24). Cover = 0 at -1.0 C, full at -1.8 C; it
                 # lingers sea_ice_melt_days after the water warms (bay ice melts in June-July); the ice
                 # surface is the land equilibrium, capped at 0 C. Moisture keeps the water's temperature.
-                f_ice = np.clip((-1.0 - SST) / 0.8, 0.0, 1.0) * ocean
+                SST_i = SST
+                if p.sea_ice_broad_km > 0:
+                    # e155: a cell freezes only if the broad sea around it is at freezing as well: the model's SE
+                    # Alaska fjords sit at -1.8 C (WOA18 +4) and froze once the e127b gate was opened, cooling the
+                    # BC coast 0.4 C; Hudson Bay, Okhotsk and the East Siberian Sea are broad cold seas (r64b
+                    # Kolyma coast January -9 C vs -34 with the air held over half-open -1.8 C water).
+                    sig_i = p.sea_ice_broad_km / g.cell_km
+                    SST_b = gauss(np.where(ocean, SST, 0.0), sig_i) / np.maximum(gauss(ocean.astype(float), sig_i), 1e-6)
+                    SST_i = np.maximum(SST, SST_b)
+                f_ice = np.clip((-1.0 - SST_i) / 0.8, 0.0, 1.0) * ocean
                 if p.sea_ice_air_c > -90 and T_prev is not None:
                     # e127b: the open subpolar ocean (Norwegian Sea, the Southern Ocean off Chile) overturns
                     # and never freezes; ice grows where land-chilled air keeps drawing heat out (Hudson

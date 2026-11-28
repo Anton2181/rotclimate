@@ -381,6 +381,7 @@ class Params:
     sea_ice: float = 0.0
     sea_ice_melt_days: float = 0.0
     sea_ice_land_gate: float = 0.0   # e139: e127b ice gate air moved toward the air over land within ~400 km (only colder) by this x land share; 0 = off
+    sea_ice_broad_km: float = 0.0   # e155: ice only where the sea smoothed over this scale is at freezing too (no fjord ice in a warm ocean); 0 = off
     sea_ice_air_c: float = -99.0
     cloud_reference: str = "domain"   # e43: cloud_radiation against the domain's own latitude mean ("domain") or the whole globe's land ("earth", Earth grids)
     convective_rh_gate_rh500_lo: float = 0.0   # e152 (Earth only): e93 cap full below this NCEP 500 hPa RH (%)

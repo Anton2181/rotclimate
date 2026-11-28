@@ -1,0 +1,33 @@
+{
+ "version": 1,
+ "date": "2026-11-28",
+ "policy": "v7",
+ "status": "NEW wave, declared after the e155 / ocean screens (output/ice_20261128: ic0 ic3 lg3 b3ic0 b6ic0 b3lg3 o5 o5i o3) and before any W28 run",
+ "why": "The EBM zonal sea is 2.5-7 C below WOA18 at 46-64 deg in both hemispheres (south 52 S: 1.4 vs 5.1 C annual, winter at freezing), the tropics only 1-1.7 C (calibration/ice_20261128/findings.md). r64b compensates with a uniform sst_offset -4.4 and a 9.2 C subpolar warm current. The cold subpolar sea freezes (ice gate e127b/e155) and holds southern Chile, Patagonia, BC 1.7-2.7 C cold; the Kolyma coast sentinel is +11 C (ice gate feedback). ocean_transport alone (o3/o5) fixes Chile/BC/Amazon but overshoots W Europe, British Isles, Victoria, SW Australia through the tuned coastal currents. Joint refit of the ocean heat transport with its compensators and the ice gates. W18 (r58) tried transport + offsets but not the subpolar current; its finalist kept ot 0.14 and failed fine28 on rain.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, emulator waves of 12; close when the predicted gain over the best observed point is < 0.005; at most 2 emulator waves; propose ONCE per wave. Finalist by policy v7 M3 (scripts/finalist.py obj, obj < 1); dev6 vs r64b; fine28 vs r64b; sentinel (S <= 1.01, no box > 1.25); ONE sealed run on bank boxes declared before the draw; transfer share reported.",
+ "base": "calibration/local_accuracy_20261023/r64b_params.json",
+ "base_set": {"ocean_transport": 0.3, "sst_offset": -3.5, "subpolar_current": 7.0, "sea_ice_broad_km": 300.0, "sea_ice_air_c": -3.0},
+ "reference": "output/ppe_20261127/ref64b",
+ "reference_name": "r64b",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json"
+ },
+ "out": "output/ppe_20261127/W28",
+ "seed": 20261228,
+ "wave1": 48,
+ "knobs": {
+  "ocean_transport": [0.0, 0.6, "lin"],
+  "sst_offset": [-4.8, -2.5, "lin"],
+  "subpolar_current": [4.0, 10.0, "lin"],
+  "current_strength": [3.5, 6.5, "lin"],
+  "sst_damping": [0.25, 0.6, "lin"],
+  "land_offset": [-2.3, -1.2, "lin"],
+  "sea_ice_air_c": [-8.0, 0.0, "lin"],
+  "sea_ice_broad_km": [0.0, 600.0, "lin"]
+ },
+ "gates": "policy v7 vs r64b; pass -> r65 (ocean heat transport)",
+ "base_note": "r64b + ot 0.3, sst_offset -3.5, subpolar 7, e155 300 km, ice air -3"
+}
