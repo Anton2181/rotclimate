@@ -10722,3 +10722,14 @@ Both waves run (61 points). Best S97 0.990 but finalist.py obj >= 1.0125 for all
 (penalties NE Amazon coast, W Sahel, Victoria/SW Aus). Emulator drove
 ocean_transport to ~0, i.e. real ocean heat transport not accepted. r64b remains
 current; e155 (sea_ice_broad_km) stays 0. Records: calibration/ppe_20261123/W28_records/.
+
+## r65 ADOPTED (28 Nov 2026): r64b + e156 wet_cooling_cap 8.0 (energy-limited wet cooling)
+Cold interiors were damped (Oct-Jan 4-9 C warm, Apr-Jul 2-5 C cool). The v8 wet_cooling (anomaly-scaled) took 5-7 C
+off continental summers; e156 caps it at cap x wetness x sunshine/480. Gates vs r64b (policy v7): finalist obj 0.9980;
+dev6 0.9966 [q95 0.9985]; fine28 0.9988; sentinel 1.0055 (max Kolyma 1.076); sealed MM (bank, B3-B5, N 12, declared
+first) 0.9900 [q05 0.9818] PASS. Params calibration/local_accuracy_20261023/r65_params.json (world r65w_params.json);
+records calibration/wetcool_20261128/; refs output/ppe_20261127/ref65/r65_<part>. MM SPENT.
+NOTE: the planned "r65 big recalibration of all settings" moves to the next step (r66).
+Next biggest: far-north winter warm bias (sealed MM bk_63n_141e Oymyakon T mae 8.4, bias +5.0; Kolyma; Great Slave
++3.3) and the east interiors (Ungava, Hudson lowland) that e156 nudged warmer. wc6i2 (cap 6 + snow_inversion 2)
+scored S97 0.9901 vs r64b, obj 0.9981: snow_inversion is worth re-screening on top of r65.

@@ -1,0 +1,16 @@
+{
+ "adopted": "r65",
+ "date": "28 Nov 2026",
+ "policy": "v7",
+ "change": "r64b + e156 wet_cooling_cap 8.0 (energy-limited wet cooling: the v8 anomaly-scaled evaporative cooling is capped at 8 K x wetness x sunshine / 480 W m-2)",
+ "params": "calibration/local_accuracy_20261023/r65_params.json (world: r65w_params.json)",
+ "gates_vs_r64b": {
+  "M3_finalist": "obj 0.9980 (lowest of wc3/5/6/8/5i3/6i2)",
+  "dev6": "S97 0.9966 [q05 0.9947, q95 0.9985] PASS; T -0.7 %, P +0.0 %",
+  "fine28": "0.9988 PASS",
+  "sentinel": "S 1.0055 (<= 1.01), max box sn_69n_156e 1.076 (<= 1.25) PASS",
+  "sealed_MM": "12 bank boxes B3-B5 (declared first): S 0.9900 [q05 0.9818, q95 1.0005], T -2.4 %, P +0.4 % PASS"
+ },
+ "records": "calibration/wetcool_20261128/",
+ "reference_runs": "output/ppe_20261127/ref65/r65_<part> (-> output/wc_20261128/wc8/candidate_<part>)"
+}

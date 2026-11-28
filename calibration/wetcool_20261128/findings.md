@@ -15,3 +15,17 @@ Screen 2 (screen2.log): wc6 0.9940 obj 0.9987 | wc5i3 (+snow_inversion 3) 0.9894
 Finalist (finalist.py over all six): wc8 obj 0.9980 (wc6i2 0.9981 essentially tied; rule picks wc8).
 Gates vs r64b: dev6 PASS (0.9966, q95 0.9985); fine28 0.9988 PASS; sentinel S 1.0055, max sn_69n_156e 1.076 PASS.
 Sealed MM declared (declaration_MM.json) before the draw.
+
+Sealed MM per box (s, T mae r64b->wc8, annual bias):
+  bk_25n_63e   1.000  T 2.86->2.86  bias -2.86->-2.86
+  bk_50n_75w   0.985  T 2.17->2.14  bias +2.03->+2.06
+  bk_58n_102w  0.967  T 2.11->1.97  bias +0.65->+0.80
+  bk_38n_99e   1.000  T 2.56->2.56  bias +2.33->+2.33
+  bk_53n_135e  0.974  T 2.65->2.53  bias +2.12->+2.34
+  bk_62n_107w  1.083  T 4.07->4.01  bias +3.07->+3.32
+  bk_29n_114w  1.000  T 2.32->2.32  bias +0.75->+0.75
+  bk_48n_82w   1.001  T 1.97->1.99  bias +1.97->+1.99
+  bk_63n_141e  0.970  T 8.83->8.43  bias +4.62->+5.03
+  bk_35n_82e   1.000  T 2.28->2.28  bias +2.15->+2.15
+  bk_52n_93e   1.023  T 1.74->1.85  bias -0.30->-0.16
+  bk_61n_88e   0.961  T 2.59->2.34  bias -1.92->-1.65
