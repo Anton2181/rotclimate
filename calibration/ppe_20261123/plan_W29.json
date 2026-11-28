@@ -6,7 +6,7 @@
  "why": "Earth part of the owner-declared r65 big recalibration (tilt scaling is inert on Earth: tilt forced to 23.44). Joint refit of the continental-interior settings around r64c's e156: the cold-interior east-west dipole (east cold poles 4-6 C warm Oct-Jan; west BC/Krasnoyarsk/Kazakh/Volga cold, spring 5-7 C) blocked every single-term fix (e128 inversion obj 1.0005, e157 cloud gate 1.0000, e158 stagnation 1.0061) because each moves the east and west together; jointly with continentality, continental depth/mean, land coupling and the snow terms they may balance.",
  "method": "scripts/ppe.py: Sobol wave 1 (72 + base), GP emulators, emulator waves of 12; close when predicted gain < 0.005; at most 2 emulator waves; propose ONCE per wave. Finalist policy v7 M3 (finalist.py, obj < 1); dev6, fine28, sentinel vs r64c; ONE sealed bank run declared before the draw; transfer share reported.",
  "base": "calibration/local_accuracy_20261023/r64c_params.json",
- "base_set": {},
+ "base_set": {"snow_inversion_cloud": 0.0, "cold_stagnation": 0.0},
  "reference": "output/ppe_20261127/ref64c",
  "reference_name": "r64c",
  "extra_parts": {
