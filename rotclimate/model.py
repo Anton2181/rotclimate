@@ -1535,7 +1535,14 @@ class ClimateModel:
                     # after a rainy winter evaporates instead of heating; a soil
                     # dried by a rainless summer heats)
                     wet = np.clip(soil_w / (0.75 * capb), 0.0, 1.0)
-                Tl = Tl - p.wet_cooling * wet * np.maximum(Tl - Tl_mean, 0.0)
+                cool = p.wet_cooling * wet * np.maximum(Tl - Tl_mean, 0.0)
+                if p.wet_cooling_cap > 0:
+                    # e156: evaporation is energy-limited: the cooling cannot exceed what the day's sunshine can
+                    # evaporate (wet_cooling_cap K x wetness per 480 W m-2). The anomaly form took 5-7 C off the
+                    # continental interiors' summers (Middle Volga, Okhotsk, Yukon, prairies: July 2-4 C cold, r64b).
+                    S_w = daily_insolation(lat, declination(d, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)
+                    cool = np.minimum(cool, p.wet_cooling_cap * wet * S_w / LAND_COUPLING_SREF)
+                Tl = Tl - cool
             if self.tap is not None: self.tap('wet_cooling', d, Tl)
             if p.wet_sun > 0:
                 # e69: the latitude-mean land column evaporates like an average
