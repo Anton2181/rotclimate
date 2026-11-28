@@ -1,0 +1,37 @@
+{
+ "version": 1,
+ "date": "2026-11-28",
+ "policy": "v7",
+ "status": "NEW wave, declared after the r64c adoption and the e128/e157/e158 screens on r64c (calibration/wetcool_20261128) and before any W29 run",
+ "why": "Earth part of the owner-declared r65 big recalibration (tilt scaling is inert on Earth: tilt forced to 23.44). Joint refit of the continental-interior settings around r64c's e156: the cold-interior east-west dipole (east cold poles 4-6 C warm Oct-Jan; west BC/Krasnoyarsk/Kazakh/Volga cold, spring 5-7 C) blocked every single-term fix (e128 inversion obj 1.0005, e157 cloud gate 1.0000, e158 stagnation 1.0061) because each moves the east and west together; jointly with continentality, continental depth/mean, land coupling and the snow terms they may balance.",
+ "method": "scripts/ppe.py: Sobol wave 1 (72 + base), GP emulators, emulator waves of 12; close when predicted gain < 0.005; at most 2 emulator waves; propose ONCE per wave. Finalist policy v7 M3 (finalist.py, obj < 1); dev6, fine28, sentinel vs r64c; ONE sealed bank run declared before the draw; transfer share reported.",
+ "base": "calibration/local_accuracy_20261023/r64c_params.json",
+ "base_set": {},
+ "reference": "output/ppe_20261127/ref64c",
+ "reference_name": "r64c",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json"
+ },
+ "out": "output/ppe_20261127/W29",
+ "seed": 20261229,
+ "wave1": 72,
+ "knobs": {
+  "wet_cooling": [0.3, 0.55, "lin"],
+  "wet_cooling_cap": [4.0, 14.0, "lin"],
+  "continentality": [0.15, 0.45, "lin"],
+  "continental_depth": [0.25, 0.65, "lin"],
+  "continental_mean": [4.5, 8.5, "lin"],
+  "land_coupling_insolation": [1.2, 2.2, "lin"],
+  "snow_albedo": [1.0, 3.5, "lin"],
+  "snow_inversion": [0.0, 6.0, "lin"],
+  "snow_inversion_cloud": [0.0, 1.4, "lin"],
+  "cold_stagnation": [0.0, 1.2, "lin"],
+  "land_offset": [-2.3, -1.2, "lin"],
+  "land_heat_capacity": [0.75, 1.2, "lin"]
+ },
+ "gates": "policy v7 vs r64c; pass -> r65 (Earth part of the big recalibration)",
+ "base_note": "r64c unchanged"
+}
