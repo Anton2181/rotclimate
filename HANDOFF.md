@@ -10807,3 +10807,12 @@ Earth-only terms still in r64e: e148 lw_obs_pw, e150 land_albedo (no world effec
 Each adoption takes a new number: the next adoption is r65 (not r64f), then r66, r67, ... (r64c/d/e keep their names).
 The full recalibration moves to r70: all settings jointly INCLUDING planetary parameters, off-map land, rivers etc.,
 followed by the full comprehensive atlas rebuild. Items noted "for r65" above now mean "for the r70 recalibration".
+
+## r65 ADOPTED (29 Nov 2026): r64e + enclosed-sea ice store + Southern Ocean 50-60 S
+e165 sea_ice_hold 0.05 + e165b sea_ice_hold_enclosed 0.4; e163c sst_damping_ocean 0.6, sst_ocean_offset 7.5, sst_ocean_lat0 50
++ e163d sst_ocean_lat1 54. Gates vs r64e: finalist 0.9968; dev6 0.9959 (q95 0.9993); fine28 0.9841; sentinel 0.9990;
+sealed RR (B5, declared) S 0.9987 [q05 0.992] PASS. Params r65_params.json / r65w_params.json, record r65_adoption.json.
+Gains: S Patagonia 0.902, Ungava 0.946, NZ 0.946. Refs for r65 not yet built (next screens need output/.../ref65).
+Bank left: B1 73, B2 69, B3 16, B4 1, B5 33 (PP, QQ, RR spent). M1 transfer r64ew -> r65w running (output/transfer_20261129c).
+G4 (southern maritime) largely addressed; still open: Victoria, polar winter (Kolyma ice lock, Antarctic +20 C),
+west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
