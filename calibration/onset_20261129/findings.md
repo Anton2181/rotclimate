@@ -17,3 +17,11 @@ wants a ~30-40 d lag (the Gulf of Guinea fix e132 plus a late jump). The SH mons
 their onset no later than r64d's. Next mechanism to try: tie the land lag to the moisture source (a dry desert
 poleward of the belt: Sahara yes, Australia/Amazon no), not a hemisphere switch. Until then the West Africa
 gains (Nigeria T 3.1 -> 0.9 C, Sudan, Chad) stay unadopted. r64d stands.
+
+## Follow-up: NH-only e134 lag (temporary env-gated diagnostic, now removed)
+w2_011 with the e134 lag applied north of the equator only: S97 0.9874, P +0.2%, tropical_wet 1.018.
+N Australia s_17s_137e was still 1.157. The north-edge boxes were unchanged: t_13n_7w 1.183, s3_10n_13e 1.197,
+s2_7n_23e 1.174, sahel_niger 1.124. **The hemisphere hypothesis is refuted.** The SH harm does not come from the land lag
+(it comes from the shared rain knobs: rh_threshold / inflow). The north-edge excess is in the shoulder months, not the belt position.
+Next lead: West Africa's shoulder-season (Apr-May, Sep-Oct) rain at 10-14 N is about twice the observed amount at every belt timing.
+Look at the moisture inflow (inflow_gain / inflow_sst) reaching the north edge before and after the belt, not at the timing.

@@ -854,8 +854,7 @@ class ClimateModel:
             s_l = self._s_land
             if p.itcz_land_sharp != 1.0 and s_l > 0:
                 s_l = s_l ** p.itcz_land_sharp          # e136: hold south, then jump
-            _nh = (lat > 0) if __import__('os').environ.get('E134_NH') else 1.0   # TEMP diagnostic
-            phi_i = phi_i + p.itcz_shift * (s_l - s) * broad * _nh * hr
+            phi_i = phi_i + p.itcz_shift * (s_l - s) * broad * hr
         if self.itcz_anchor is not None and s > 0:
             phi_i = phi_i + p.itcz_plateau_gain * self.itcz_anchor * s * hr      # e85 (summer only)
         phi_h = (p.hadley_edge + p.hadley_shift * s) * hr
