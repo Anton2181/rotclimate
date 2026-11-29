@@ -1,0 +1,13 @@
+{
+ "declared": "30 Nov 2026, before the draw (policy v9 M2_bank_sealed)",
+ "set": "UU",
+ "candidate": "o16b = r66 + e128 snow_inversion 16, snow_inversion_s 60, e157 snow_inversion_cloud 0.9, e170 snow_inversion_open 0.5 (open_km 200) (calibration/inversion_20261129/o16b_params.json)",
+ "reference": "r66",
+ "bands": ["B5"],
+ "why_bands": "the inversion acts only on snow-covered land in near-darkness (daily sunshine < 60 W m-2): 55-70 deg; B4 has 1 box left; Antarctic boxes are excluded by v9",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9965 (S142 0.9755; worst bk_60n_70e 1.162, u2_58n_95e 1.094, bk_69n_20e 1.063); dev6 PASS (q95 0.986); fine28 1.0000 PASS; sentinel S 0.9686 (14), max box 1.000 PASS",
+ "choice_note": "o16b is the lowest finalist objective of the 12 inversion variants screened on r66 (o16a 0.9969 next). Stated before the draw.",
+ "adoption_name": "r67"
+}
