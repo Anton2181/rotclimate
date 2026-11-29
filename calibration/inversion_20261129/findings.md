@@ -33,3 +33,12 @@ is already open Barents/Norwegian water and the off-map land share (chi_far) is 
 Barents column looks equally open up-wind (0.67-0.82 west look, 0.42-0.71 east look): the box cannot see where the
 Atlantic water enters. The inflow has to come from the off-map description (beyond_* / chi_far with direction),
 which is the r70 off-map recalibration. Parked there, with the e128/e157/e170 inversion (o16b) to retry after.
+
+## Nordic/Barents with a 2500 km margin (Norwegian Sea in-map), January, r66
+Model freezes every sampled sea row north of ~50 N; WOA has 7-9 open (>0 C) sampled cells per row at 66-72 N (max
++6..+8). Pre-ice SST (To + currents) vs WOA: 66N 5-15E +0.4/+7.2, 70N 5E -0.9/+5.9, 70N 15E -1.5/+6.0, 74N 15E
+-1.8/+3.2; Kara 74N 55E -1.8/-1.6 (right). The e26 subpolar term has the right sign (side -0.2..-0.36 = warm) and is
+already saturated in latitude (e171 lat1 84/12 changes nothing), but its coast-side weight is small: doubling
+subpolar_current (18) gives only +2.0..+2.6 C, still 3-5 C short, and would double the Labrador/Oyashio cooling.
+The Nordic warmth is basin-scale ocean heat transport (the overturning), not a coast-side current: it needs its own
+term at r70 (northward ocean heat into deep, open high-latitude basins), after which the o16b inversion is retried.
