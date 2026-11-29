@@ -11,3 +11,11 @@ coasts (bk_69n_20e Lapland, bk_69n_26w E Greenland) and W Siberia bk_60n_70e.
 Screen 3 (+ e170 open-sea gate, model sea and ice): o16b (d16n + snow_inversion_open 0.5) obj 0.9965 S142 0.9755
 (T -4.9 %); o16a (open 0.3) 0.9969; o20a 0.9994; o20c 1.0007. Remaining tails W Siberia bk_60n_70e 1.16,
 u2_58n_95e 1.09 (already cold, -1 to -2 C). o16b -> gates.
+
+## Sealed UU (B5 x12) FAILS: S 1.0080 (T +1.6 %), q05 0.941, q95 1.100. o16b NOT adopted; UU spent.
+Split by sector: warm Canadian Arctic / central Siberia fixed (bk_66n_103w 5.99 -> 4.79, bk_64n_94w 4.86 -> 3.93,
+bk_69n_91e 3.29 -> 1.99, bk_69n_76w 4.15 -> 3.51); already-cold Barents/Kara-side Russia and W Greenland worse
+(bk_68n_57e 1.13 -> 2.36, bk_69n_49w 2.91 -> 4.98, bk_66n_45e 3.46 -> 4.41, bk_64n_74e 2.02 -> 2.42), the same as
+bk_60n_70e / u2_58n_95e in the dev pool. Hypothesis: the Atlantic-water seas (Nordic, Barents) run 5-8 C cold and
+freeze in the model, so e170 sees no open sea there and the inversion acts where real air stays maritime. The
+inversion should be re-tried after a Nordic/Barents ocean-heat fix.
