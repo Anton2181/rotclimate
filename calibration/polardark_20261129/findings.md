@@ -9,3 +9,8 @@ Kolyma monthly: d30 January -29.4 C (obs -33.8, r65 -9.6), winter rain 12 mm (ob
 52 mm of January rain (obs 10, r65 2): the ice edge at the coast makes a false winter storm zone.
 British Isles winter 1.5-3 C colder at every threshold (Jan 3.8 -> 2.3 / 0.9): the Norwegian Sea north of 66 N must be freezing,
 i.e. the model's water there is at freezing point (the e127b air gate hid a too-cold SST). Checking January SST vs WOA (icemap).
+Nordic Seas, January (icemap, british_isles box, d3): model SST -2 C at 63-67 N west of ~10 W (Iceland Sea / Denmark Strait /
+Irminger) and -2..+1 at 67 N in the Norwegian Sea; WOA18 +5..+7 and +2..+7. Ice 0.9 there under d3. The model's Nordic Seas are
+5-8 C too cold (sst_offset -4.4 global; the warm-current term reaches only the Norwegian coast): no North Atlantic Drift into a
+semi-enclosed polar sea. The e127b air gate hid this. For r70: a poleward ocean-heat term into seas open to a large basin.
+Screen 3: e167 + e155 sea_ice_broad_km (freeze only where the broad sea is at freezing): b30 (30 W m-2, 500 km), b15, b30w (800 km).
