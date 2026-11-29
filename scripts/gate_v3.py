@@ -76,7 +76,7 @@ def main():
         # policy v6 (calibration/local_accuracy_20261023/policy_v6.json): 97 regions, bootstrap, regime guard
         import numpy as np
         from score_ci import ci
-        parts = ["dev31", "retired_a", "retired_b", "retired_c", "tropical_t", "sealed_r", "sealed_S18", "sealed_U18"]
+        parts = ["dev31", "retired_a", "retired_b", "retired_c", "tropical_t", "sealed_r", "sealed_S18", "sealed_U18", "retired_d"]  # v8: + retired_d
         R, C = paired(out, ref, None, parts)
         names = sorted(R)
         a = np.array([[C[n]["temperature"]["monthly_mae_C"], R[n]["temperature"]["monthly_mae_C"],

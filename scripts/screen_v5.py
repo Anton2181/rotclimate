@@ -15,7 +15,7 @@ from score_ci import ci
 out, R.REF, R.REF_NAME, base = Path(sys.argv[1]), ROOT / sys.argv[2], sys.argv[3], json.loads((ROOT / sys.argv[4]).read_text())
 R.OUT = out; out.mkdir(parents=True, exist_ok=True)
 R.PARTS.update(tropical_t='calibration/tropical_check_20261122t/regions.json', sealed_r='calibration/sealed_20261122r/regions.json')
-if V6: R.PARTS.update(sealed_S18='calibration/sealed_20261123S18/regions.json', sealed_U18='calibration/sealed_20261124U18/regions.json')
+if V6: R.PARTS.update(sealed_S18='calibration/sealed_20261123S18/regions.json', sealed_U18='calibration/sealed_20261124U18/regions.json', retired_d='calibration/retired_d_20261129/regions.json')  # v8
 t = set(json.loads((ROOT / R.PARTS['tropical_t']).read_text())) | set(json.loads((ROOT / R.PARTS['sealed_r']).read_text()))
 args = sys.argv[5:]
 for name, js in zip(args[::2], args[1::2]):
