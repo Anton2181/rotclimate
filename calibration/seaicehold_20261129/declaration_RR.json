@@ -1,0 +1,14 @@
+{
+ "declared": "29 Nov 2026, before the draw (policy v7 M2_bank_sealed)",
+ "set": "RR",
+ "candidate": "f54 = r64e + e165 sea_ice_hold 0.05 + e165b sea_ice_hold_enclosed 0.4 + e163c sst_damping_ocean 0.6, sst_ocean_offset 7.5, sst_ocean_lat0 50 + e163d sst_ocean_lat1 54 (calibration/seaicehold_20261129/f54_params.json)",
+ "reference": "r64e",
+ "bands": ["B5"],
+ "why_bands": "e165/e165b act on freezing enclosed seas (boreal 50-70 N); e163c/d at 50-60 S; B4 has 1 box left",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9968 (< 1); dev6 S97 0.9959 PASS, T -0.62 %, P -0.20 %, q95 0.9993, regimes <= 1.0; fine28 0.9841 PASS; sentinel S 0.9990 (<= 1.01), max box 1.002 PASS (Antarctic sentinel sn_69s_46e 0.995)",
+ "choice_note": "f58 (fade 58 S) had obj 0.9965, 0.0003 lower, but warmed the Antarctic sentinel box (+0.43 C MAE), the failure mode of sealed QQ; f54 chosen as the variant with no Antarctic harm. Stated here before the draw.",
+ "history": "i05l failed sealed PP (SW Greenland false ice) -> e165b; e05_4 failed sealed QQ (Antarctic coast warmed) -> e163d",
+ "adoption_name": "r65 (owner: each adoption takes a new number)"
+}
