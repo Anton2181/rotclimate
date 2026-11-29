@@ -261,6 +261,7 @@ class ZonalClimate:
                                  round(params.perihelion_after_solstice, 2),
                                  round(params.winter_solstice_day, 2), params.year_days, **extra)
         self.lat, self.Tl, self.To = lat, Tl, To
+        self.fl = fl
         self.Tz = fl * Tl + (1 - fl) * To
         self.year_days = params.year_days
 
@@ -282,17 +283,33 @@ class ZonalClimate:
     def ocean(self, lat, day):
         return self._interp(self.To, lat, day)
 
-    def sea(self, lat, day, offset=0.0, damping=0.0, damping_lat=50.0, tropical=0.0, tropical_lat=40.0):
+    def sea(self, lat, day, offset=0.0, damping=0.0, damping_lat=50.0, tropical=0.0, tropical_lat=40.0, damping_ocean=0.0, ocean_offset=0.0):
         """The zonal sea the regional model uses: ocean + offset; e98 damps its
         seasonal swing poleward (the deep winter mixed layers of 40-65 deg hold
         the sea at 5-10 C of swing against the column's 13-16) without
         changing the energy balance itself, which also sets the land."""
         T = self.ocean(lat, day) + offset
+        if damping_ocean > 0 or ocean_offset != 0.0:
+            # e163: the band's sea share, full at 0.95 (the Southern Ocean 40-65 S), none below 0.85
+            sea_ramp = np.clip((1.0 - np.interp(np.asarray(lat, float), self.lat, self.fl) - 0.85) / 0.10, 0.0, 1.0) \
+                * np.clip((np.abs(np.asarray(lat, float)) - 10.0) / max(damping_lat - 10.0, 1.0), 0.0, 1.0)
+        if ocean_offset != 0.0:
+            # e163b: and the all-sea band runs 2.5-3 C below WOA's zonal mean at 45-55 S (the column has no
+            # continent to hand it heat in winter; the ACC's deep mixing holds it warm): raise its mean by this
+            T = T + ocean_offset * sea_ramp
         if damping > 0:
             lat = np.asarray(lat, float)
-            mean = np.interp(lat, self.lat, self.To.mean(0)) + offset
+            mean = np.interp(lat, self.lat, self.To.mean(0)) + offset + (ocean_offset * sea_ramp if ocean_offset != 0.0 else 0.0)
             ramp = np.clip((np.abs(lat) - 10.0) / max(damping_lat - 10.0, 1.0), 0.0, 1.0)
-            T = mean + (1.0 - damping * ramp) * (T - mean)
+            k = damping * ramp
+            if damping_ocean > 0:
+                # e163: where the latitude is nearly all sea (the Southern Ocean, 45-65 S: 97 % water) no continental
+                # air drives the swing and the winter mixed layer runs deep: WOA's zonal swing at 50 S is 2.4 C, the
+                # damped column's 5.7 C, 3 C too cold (55-60 S below freezing most of the year froze the sea off
+                # Patagonia and Tierra del Fuego). Damp further by this
+                # x the band's sea ramp.
+                k = k + damping_ocean * sea_ramp
+            T = mean + (1.0 - np.minimum(k, 1.0)) * (T - mean)
         if tropical != 0.0:
             # e102: r50's single offset (-4.4 C) leaves the sea 2.7-3.5 C below WOA18 from the equator
             # to 35 deg but only 1-2 C at 40-50 N; warm the tropical and subtropical sea only, full to
