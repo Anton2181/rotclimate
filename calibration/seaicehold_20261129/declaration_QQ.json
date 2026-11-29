@@ -1,0 +1,12 @@
+{
+ "declared": "29 Nov 2026, before the draw (policy v7 M2_bank_sealed)",
+ "set": "QQ",
+ "candidate": "e05_4 = r64e + e165 sea_ice_hold 0.05 + e165b sea_ice_hold_enclosed 0.4 + e163c sst_damping_ocean 0.6, sst_ocean_offset 7.5, sst_ocean_lat0 50 (calibration/seaicehold_20261129/e05_4_params.json)",
+ "reference": "r64e",
+ "bands": ["B5"],
+ "why_bands": "e165/e165b act only on freezing enclosed seas (boreal 50-70 N) and e163c poleward of 50 S; B4 has 1 box left, so B5 only",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9966 (< 1); dev6 S97 0.9956 PASS, T -0.87 %, P -0.02 %, q95 0.9995, all regimes <= 1.0; fine28 S28 0.9786 PASS; sentinel S 1.0034 (<= 1.01), max box sn_53n_128e 1.002 (<= 1.25) PASS",
+ "history": "i05l (same without e165b) failed sealed PP on SW Greenland false ice; e165b was built after that diagnosis"
+}
