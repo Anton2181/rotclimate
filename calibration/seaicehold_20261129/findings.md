@@ -25,3 +25,12 @@ Bay, Okhotsk, Bering: < -10 C), or fix the cold subpolar North Atlantic sea firs
 e05_4 (hold 0.05, enclosed 0.4): obj 0.9966, S97 0.9956; Ungava 0.883 (bias +0.83 -> +0.01), S Patagonia 0.897, NZ 0.924,
 Manitoba 0.976, Nova Scotia 0.989; worst prairies 1.008, Victoria 1.006. e08_4 0.9969, e05_3 0.9976.
 dev6 PASS: S 0.9956, T -0.87 %, P -0.02 %, q95 0.9995, regimes <= 1.000.
+
+## fine28 PASS (0.9786); sentinel PASS (S 1.0034, max box 1.002)
+## Sealed QQ (B5, declared, ONE paired run): FAIL — S 1.0193 (T +1.2 %, P +2.7 %), q05 0.998. Not adopted; QQ spent.
+Diagnosis (post hoc): the loss is the two East Antarctic coast boxes bk_67s_94e (bias +25.8 -> +27.7 C) and bk_68s_84e
+(+19.7 -> +20.9): the 50 S warm-sea term (e163c) has no poleward end and warms the Antarctic coastal sea (real: at freezing).
+Hudson Bay boxes gain in T (bk_60n_95w +3.51 -> +2.79, bk_66n_85w +5.44 -> +4.62, bk_68n_93w +8.36 -> +7.80) but get wetter
+(+35 / +33 / +19 mm). Fix needed: fade e163c out poleward of the Antarctic sea-ice edge (~60 S).
+LARGER FINDING: r64e is +20..+26 C warm on the Antarctic coast and +5..+9 C on high-Arctic coasts (bk_68n_166e +8.7,
+bk_68n_93w +8.4, bk_67n_140e +6.1, bk_66n_85w +5.4): the polar boxes dominate any B5 draw. This is an open issue.

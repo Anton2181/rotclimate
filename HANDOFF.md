@@ -10795,3 +10795,6 @@ Finalist 0.9975, dev6 0.9960 (q95 0.9998), fine28 0.978, sentinel 1.0013. Sealed
 (false model ice in the Labrador Sea stored by e165). Bank left: B1 73, B2 69, B3 16, B4 1, B5 57 (NN, OO, PP spent).
 Next: gate e165's store to very cold air (< -10 C) or fix the cold subpolar North Atlantic sea; records in
 calibration/seaicehold_20261129/.
+e165b (enclosed seas) e05_4: finalist 0.9966, dev6 0.9956, fine28 0.979, sentinel 1.0034, but SEALED QQ FAILS (S 1.019):
+the 50 S warm sea also warms the Antarctic coast (+1-2 C on boxes already +20-26 C warm). OPEN: polar warm bias (Antarctic
+coast +20-26 C, high-Arctic coasts +5-9 C in r64e). Bank left: B1 73, B2 69, B3 16, B4 1, B5 45.
