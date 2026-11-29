@@ -2394,6 +2394,14 @@ class ClimateModel:
                     # returns longwave to the snow and keeps the 2 m air mixed (the Atlantic-fed Volga, Kazakh and
                     # Krasnoyarsk winters, which e128 cooled though already cold). Last step's cloud cover.
                     dinv = dinv * np.clip(1.0 - p.snow_inversion_cloud * cloud_prev[0], 0.0, 1.0)
+                if p.snow_inversion_open > 0:
+                    # e170: open water nearby keeps the ground layer mixed: the North Atlantic-fed coasts (Lapland,
+                    # Iceland, East Greenland's ice edge) never decouple like Yakutia or the Yukon (r66 screen:
+                    # e128 gained 16-25 % on the tundra but cooled bk_69n_20e, bk_69n_26w 10-40 %). Share of
+                    # unfrozen sea within snow_inversion_open_km (model sea and model ice); none at that share.
+                    open_sea = np.where(ocean, 1.0 - (ice_state if ice_state is not None else 0.0), 0.0)
+                    open_sh = gauss(open_sea, p.snow_inversion_open_km / g.cell_km)
+                    dinv = dinv * np.clip(1.0 - open_sh / p.snow_inversion_open, 0.0, 1.0)
                 T = T - dinv
             if p.ice_sheet_albedo > 0 or p.ice_sheet_dark > 0 or p.ice_sheet_cap > 0:
                 # e169: perennial land ice. Where even the warmest of the last twelve months stays below

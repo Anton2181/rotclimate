@@ -420,6 +420,8 @@ class Params:
     cold_stagnation_wind: float = 0.0  # e158: fraction by which the heat wind slows there (0-1); 0 = off
     cold_stagnation_c: float = -15.0   # e158: land equilibrium (C) where stagnation starts (full 10 K colder)
     snow_albedo: float = 0.0          # e16: K of land cooling under full snow cover per 480 W m-2 of sunshine
+    snow_inversion_open: float = 0.0     # e170: share of unfrozen sea nearby at which the e128 inversion vanishes (linear); 0 = off
+    snow_inversion_open_km: float = 200.0  # e170: radius (Gaussian sigma, km) over which open sea counts
     snow_inversion: float = 0.0       # e128: K of 2 m cooling under full snow cover in full darkness (surface inversion)
     snow_inversion_s: float = 200.0   # e128: daily-mean insolation (W m-2) above which no inversion persists
     snow_melt_sun: float = 0.0       # e138: mm/day of snowmelt per 480 W m-2 of daily sunshine (radiation melt), ramping in from snow_melt_sun_c; 0 = off
