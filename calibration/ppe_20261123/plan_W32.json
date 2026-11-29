@@ -6,7 +6,9 @@
  "why": "Under r65 the remaining continental errors trade east against west: the e139 land gate (sea_ice_land_gate) fixes the warm east (Manitoba/NW Ontario 0.94, US Midwest 0.96, Amur 0.97) and the Arctic ice lock (Kolyma January -10 vs -34) but chills BC, the Volga and the prairies; a lower wet_cooling_cap fixes the cold western summers (Volga 0.90-0.95, Alps, British Isles, E Europe, prairies) but warms Ungava and the Yenisei. Refit them jointly with the ice store, the broad-sea gate and the polar-night inversion. Findings: calibration/polar_20261129, calibration/westspring_20261129.",
  "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, emulator waves of 12; close when predicted gain over best observed < 0.005; at most 2 emulator waves. Finalist by M3 (scripts/finalist.py, obj < 1); then dev6, fine28, sentinel vs r65; a declared bank draw and ONE sealed5 run.",
  "base": "calibration/local_accuracy_20261023/r65_params.json",
- "base_set": {},
+ "base_set": {
+  "sea_ice_broad_km": 0.0
+ },
  "reference": "output/ppe_20261129/ref65",
  "reference_name": "r65",
  "extra_parts": {
@@ -56,5 +58,5 @@
   ]
  },
  "gates": "policy v7 vs r65; pass -> r66",
- "base_note": "r65 as adopted"
+ "base_note": "r65 as adopted (sea_ice_broad_km 0 = the config default, written explicitly)"
 }
