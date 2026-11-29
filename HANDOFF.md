@@ -10781,3 +10781,9 @@ Params: calibration/local_accuracy_20261023/r64e_params.json, r64ew_params.json,
 Bank left: B1 73, B2 69, B3 16, B4 7, B5 63.
 Next: e163/e163c Southern Ocean sea (calibration/southocean_20261129): with lat0 44 it helps NZ / Patagonia, blocked by Victoria (1.12).
 Rescreen it vs r64e. Kept for r65: e161 (Najd heat-low start).
+
+## W31 CLOSED (Southern Ocean sea + e161 + coastal air, vs r64e): no adoption, r64e stands
+61 pts over 2 waves; best mean S97 0.9921 but every M3 obj > 1 (best 1.0031): Victoria 1.05-1.17 and
+Ungava 1.05-1.08 regress. Records: calibration/ppe_20261123/W31_records/. Victoria needs a structural
+coastal-winter-air change, not knobs. Next: that structural fix, or the other open issues (West African
+north-edge rain, Najd phase, Ungava May-Jul +3 C, North India plains cold).
