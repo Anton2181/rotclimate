@@ -1,0 +1,9 @@
+== s07  S145 0.9751 [0.9598, 0.9898] (T -0.039 P -0.011)  S49 0.9739
+Traceback (most recent call last):
+  File "/home/user/rotclimate/scripts/screen_v6.py", line 31, in <module>
+    reg = {g: score(Rr, Cc, [n for n in Rr if tags.get(n) == g])['S'] for g in sorted(set(tags.get(n, '?') for n in Rr))}
+              ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/rotclimate/scripts/gate_v3.py", line 49, in score
+    t = sum(C[n]["temperature"]["monthly_mae_C"] for n in names) / len(names)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+ZeroDivisionError: division by zero

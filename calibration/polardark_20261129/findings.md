@@ -27,3 +27,10 @@ b30w: S145 0.9665 (retired_d 0.935, T -9 %, P -4 %), dev6 q95 0.988, but finalis
 -15.3 (r65 -13.5): the air over the new sea ice relaxes to the frozen land (the ice sheet); real sea-ice air is milder (ocean
 heat through the ice, leads). Tatar Strait: winter rain 3-4 mm vs 19-21 obs. h40: obj 1.0098 (S145 0.9956).
 Screen 4: b30w with sea_ice 0.7 / 0.5 (ice-air coupling) and 0.7 + broad 1200 km.
+Screen 4: s07 (b30w + sea_ice 0.7): obj 1.0406 (S145 0.9751; E Greenland 1.54, SW Greenland 1.25, Tatar 1.215), sentinel 0.920,
+Kolyma T 6.66: weaker ice-air coupling treats the symptom and gives back polar gain. s05/s07b not run (screen crashed on untagged
+regimes; fixed in screen_v5.py).
+e168 (sea_ice_open_km / _share 0.75): no polar-night freezing where the sea share along the meridian equatorward is high AND the
+band 10 deg equatorward has >= 20 % land (continent-walled basins with warm boundary currents; the Southern Ocean, 2 % land at
+50-60 S, still freezes). Equatorward sea share at >63 deg, 800 km: E Greenland median 0.93, SW Greenland 0.93, Kolyma 0.51,
+Great Bear coast 0.24. Screen 5: b30w + e168 800 / 1500 km.
