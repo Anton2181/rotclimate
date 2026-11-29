@@ -19,3 +19,10 @@ bk_69n_91e 3.29 -> 1.99, bk_69n_76w 4.15 -> 3.51); already-cold Barents/Kara-sid
 bk_60n_70e / u2_58n_95e in the dev pool. Hypothesis: the Atlantic-water seas (Nordic, Barents) run 5-8 C cold and
 freeze in the model, so e170 sees no open sea there and the inversion acts where real air stays maritime. The
 inversion should be re-tried after a Nordic/Barents ocean-heat fix.
+
+## Barents check (bk_68n_57e, January, r66)
+Model SST -1.8 (frozen) everywhere; WOA +3..+5 in the west Barents (70-76 N), -1.5 in the east. Zonal sea To -5..-8.
+The e26 subpolar current is keyed to coast side (self.side): slightly negative where WOA is warm (Atlantic inflow
+from the open west edge), positive toward the Kara side. e171 (subpolar_current_lat1 80 or 84/12) changes nothing.
+The Atlantic-water heat needs a world-legal inflow term (warm water entering from the open ocean upstream), not the
+coast-side current: this is the r70 Nordic/Barents ocean-heat item. Retry e128+e157+e170 inversion (o16b) after it.

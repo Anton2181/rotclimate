@@ -10856,3 +10856,12 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - r66 under v9: finalist 1.0027, dev6 S142 0.9878 PASS, sealed TT (11) 0.9923 q05 0.970 PASS. Kept (adopted under v8).
 - e169 perennial land ice screen 1 negative (over-cools Greenland); the ice-sheet fix belongs in the zonal land
   column (r70). Arctic tundra land +3-8 C warm remains the largest scored polar error.
+
+## Inversion on r66 (30 Nov 2026): o16b fails sealed UU; Barents frozen
+- e128 snow inversion 16 + snow_inversion_s 60 + e157 cloud 0.9 + NEW e170 open-sea gate (snow_inversion_open 0.5):
+  finalist 0.9965, dev6/fine28/sentinel PASS, sealed UU (B5 x12) FAIL S 1.008. Fixes Canada/central Siberia
+  (66n_103w 6.0 -> 4.8 C), harms Barents/Kara-side Russia and W Greenland (68n_57e 1.1 -> 2.4). Records
+  calibration/inversion_20261129/. Bank left B1 65, B2 61, B3 16, B4 1, B5 13. Spent ... TT UU.
+- Cause: model freezes the whole Barents in January (-1.8 vs WOA +3..+5 west); e26 current is coast-side keyed and
+  cannot see Atlantic inflow from the open west edge. NEW e171 (subpolar_current_lat1/fade, default 72/8) no effect.
+  -> r70 ocean-heat inflow term first, then retry o16b.
