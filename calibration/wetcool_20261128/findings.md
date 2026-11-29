@@ -78,3 +78,21 @@ same continental removal, so again a west-east circulation difference (spring wa
 Needed (not built): a winter-spring westerly warm advection that reaches central Siberia but stops at the
 Yablonovy/Stanovoy divide — e.g. the heat wind's westerly component held over the continent east only to where
 the model's own Siberian-high pressure peaks. Multi-session task; logged as the lead for the cold-interior dipole.
+
+## Observed-wind test (29 Nov, r64c): the dipole is NOT the surface circulation
+wind_source="observed" (NCEP 1991-2020 sig995 monthly winds for heat and water; NCEP cache re-downloaded via
+scripts/prepare_ncep_reference.py --download). Air stage, C:
+                    Jan    Feb    Mar    Apr    May    Oct    Nov    Dec
+Krasnoyarsk model -22.4  -21.4  -16.2   -6.8    3.3   -1.3  -12.4  -19.3
+            obsW  -19.7  -19.2  -14.7   -6.3    3.5   -0.9  -10.7  -16.6
+            obs   -22.3  -19.7   -9.6   -0.0    7.9   -1.2  -11.3  -19.1
+Okhotsk     model -23.0  -22.0  -16.3   -5.7    4.4   -0.5  -12.2  -19.8
+            obsW  -23.6  -22.7  -17.0   -6.4    3.9   -0.6  -12.5  -20.3
+            obs   -28.6  -24.2  -15.1   -2.9    6.4   -4.4  -19.8  -27.4
+Observed winds remove < 1.5 C of the 6-7 C spring cold in Krasnoyarsk and none of Okhotsk's 4-8 C Oct-Dec warmth.
+The "spring warm advection" lead above is withdrawn. Both errors sit in the continental stage's timing: the
+cold-pool centre shift (continental_mean 6.5 x dark x pole_land x chi) is applied year-round, so Krasnoyarsk's
+March still loses 7.2 K vs zonal while reality has land at about the zonal value by March, and Okhotsk's autumn
+gets none of its early cold pool. First harmonic phase: air 8-9 days later than obs in both.
+Next: e130 continental_mean_season with a NEGATIVE lag (-60..-120 d), i.e. a sine-shaped weight, less in spring
+and more in autumn (e130 was rejected at lag 0, which only deepened midwinter). calibration/coldpool_20261129.
