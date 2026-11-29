@@ -34,3 +34,6 @@ e168 (sea_ice_open_km / _share 0.75): no polar-night freezing where the sea shar
 band 10 deg equatorward has >= 20 % land (continent-walled basins with warm boundary currents; the Southern Ocean, 2 % land at
 50-60 S, still freezes). Equatorward sea share at >63 deg, 800 km: E Greenland median 0.93, SW Greenland 0.93, Kolyma 0.51,
 Great Bear coast 0.24. Screen 5: b30w + e168 800 / 1500 km.
+Screen 5: o800 obj 1.0306 (S145 0.9718; Bering coast bk_68n_166e 1.549, SW Greenland 1.241, Tatar 1.215), sentinel 0.917,
+Kolyma T 7.14; o1500 obj 1.0395. e168 clears E Greenland but stops the Bering-coast freezing (the open Bering Sea equatorward).
+Tatar 1.215 is the same in every variant: it comes from e155 broad 800 km, not e167. -> W34 joint sea-ice refit (plan_W34.json).
