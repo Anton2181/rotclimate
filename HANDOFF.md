@@ -10769,3 +10769,14 @@ Records: calibration/ppe_20261123/W30_records/.
 - e161 subsidence_warming_land_maxlat (new, default off): S97 0.998, finalist est. > 1. Kept for the r65 joint refit.
 - e129 pole_frozen_sea rescreened under r64d: the same east-west trade. A world-legal frozen-sea lead is noted for r65.
   The frozen-sea cache changes case_identity; keep it parked (.off) unless a reference is rebuilt with it (calibration/frozensea_20261129/notes.md).
+
+## r64e ADOPTED (29 Nov 2026): r64d + e162 cold_pool_ice 4.0
+The e31 cold-pool shift now also counts the model's own sea ice within ~600 km, from ice equatorward of 66 deg
+(Hudson Bay, Okhotsk; not the Arctic pack, which the zonal column holds).
+Gates vs r64d: finalist obj 0.9920; dev6 S97 0.9914 (T -1.6 %, P -0.1 %); fine28 0.9992; sentinel 0.9979 (max box 1.0002);
+sealed OO (B4/B5, 12 boxes, now SPENT) S 0.9991 [q05 0.962].
+Gains: Ungava 0.744, Manitoba 0.865, Nova Scotia 0.954, NW Ontario 0.970, Okhotsk inland 0.971.
+Params: calibration/local_accuracy_20261023/r64e_params.json, r64ew_params.json, r64e_adoption.json. Reference dirs: output/ppe_20261129/ref64e/r64e_<part>.
+Bank left: B1 73, B2 69, B3 16, B4 7, B5 63.
+Next: e163/e163c Southern Ocean sea (calibration/southocean_20261129): with lat0 44 it helps NZ / Patagonia, blocked by Victoria (1.12).
+Rescreen it vs r64e. Kept for r65: e161 (Najd heat-low start).
