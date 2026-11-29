@@ -2429,6 +2429,12 @@ class ClimateModel:
                 # it is colder than the sea; warm air over a cold sea (upwelling
                 # coasts) is stable and gains no more than the sea can give.
                 ocean_saturation = w_sat(SST + p.ocean_column_air * np.minimum(T_col - SST, 0.0))
+            if p.sea_ice_evap > 0 and ice_state is not None:
+                # e166: sea ice shuts the sea's moisture supply: its surface sits near the air, not at the -1.8 C water
+                # below. The column over frozen Hudson Bay took up water as if the sea were open at ~-6 C under -25 C
+                # air (3x the saturation), and Ungava rained 59 mm in January against 18 (summer 26 against 52).
+                ice_e = p.sea_ice_evap * np.where(ocean, ice_state, 0.0)
+                ocean_saturation = ocean_saturation + ice_e * (w_sat(np.minimum(T_col, SST)) - ocean_saturation)
             if p.ocean_column_warm > 0:
                 # e59: summer air over a cooler sea (the Yellow Sea, the Sea of
                 # Japan, the North Sea) keeps a column that its own warmth can
