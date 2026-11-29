@@ -10816,3 +10816,12 @@ Gains: S Patagonia 0.902, Ungava 0.946, NZ 0.946. Refs for r65 not yet built (ne
 Bank left: B1 73, B2 69, B3 16, B4 1, B5 33 (PP, QQ, RR spent). M1 transfer r64ew -> r65w: world-legal S97 0.9962 [0.9923, 0.9994], share 0.93.
 G4 (southern maritime) largely addressed; still open: Victoria, polar winter (Kolyma ice lock, Antarctic +20 C),
 west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
+
+## 2026-11-29 (late): W32, W33, e166, h40 — no r66 yet
+- W32 (east/west joint refit) CLOSED: finalist fails on Ungava/Yenisei (1.27-1.39). Cause: Ungava's rain season inverted
+  (Jan 59 vs 18 mm, Jul 26 vs 52); frozen seas still supplied moisture. New e166 sea_ice_evap (model.py, after the e58 block).
+- W33 (e166 + ocean_column_air + storm_convection + wet cooling + land gate) CLOSED: best finalist w1_043 1.0013.
+- h40 = w1_043 + wet_cooling 0.40: finalist 0.9982, dev6/fine28/sentinel PASS, sealed SS FAIL (S 1.0013; Arctic tundra boxes
+  bk_66n_114w 1.061, Chukotka 1.016). Records: calibration/iceevap_20261129, calibration/ppe_20261123/W3{2,3}_records.
+- Bank left: B1 69, B2 65, B3 16, B4 1, B5 29. Spent: SS.
+- NEXT: polar warm bias (Arctic/Antarctic winters +15-24 C; tundra MAE 4-14 C) and Arctic boxes for the dev pool.
