@@ -20,3 +20,8 @@ bk_50n_139e, East Greenland bk_67n_35w. The real Labrador / SW Greenland sea sta
 the model's sea there is too cold and freezes, and e165 stores that false ice into summer, like the false 52-56 S ice.
 Next (r65 or a new candidate): grow the store only under air far below freezing (the enclosed-sea cold of Hudson
 Bay, Okhotsk, Bering: < -10 C), or fix the cold subpolar North Atlantic sea first. e165 code stays (off by default).
+
+## e165b enclosure gate (screen3, + 50 S warm sea) vs r64e
+e05_4 (hold 0.05, enclosed 0.4): obj 0.9966, S97 0.9956; Ungava 0.883 (bias +0.83 -> +0.01), S Patagonia 0.897, NZ 0.924,
+Manitoba 0.976, Nova Scotia 0.989; worst prairies 1.008, Victoria 1.006. e08_4 0.9969, e05_3 0.9976.
+dev6 PASS: S 0.9956, T -0.87 %, P -0.02 %, q95 0.9995, regimes <= 1.000.
