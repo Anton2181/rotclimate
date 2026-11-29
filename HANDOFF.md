@@ -10763,3 +10763,9 @@ Reference runs: output/ppe_20261129/ref64d/r64d_<part> (sealed_MM part not rerun
 Best w2_011: S97 0.9871 but finalist obj 1.027 (fails M3). Worst boxes: Mali t_13n_7w, s3_10n_13e, s2_7n_23e at 1.17-1.18.
 Delaying the land ITCZ (lag > 30 d) overshoots the northern rain edge. Needs a mechanism (moisture-limited north edge), not a refit.
 Records: calibration/ppe_20261123/W30_records/.
+
+## After W30 (29 Nov 2026): screens vs r64d, nothing adopted (r64d stands)
+- e135 onset cap on W30 best: harms the SH monsoons (calibration/onset_20261129). An NH-only e134 lag diagnostic refuted the hemisphere idea.
+- e161 subsidence_warming_land_maxlat (new, default off): S97 0.998, finalist est. > 1. Kept for the r65 joint refit.
+- e129 pole_frozen_sea rescreened under r64d: the same east-west trade. A world-legal frozen-sea lead is noted for r65.
+  The frozen-sea cache changes case_identity; keep it parked (.off) unless a reference is rebuilt with it (calibration/frozensea_20261129/notes.md).
