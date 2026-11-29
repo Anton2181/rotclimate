@@ -13,3 +13,11 @@ e139 sea_ice_land_gate 1.0: ice 0.32, centre -16.2; + sea_ice_air_c -3: ice 0.75
 Screen lgate vs r64e: g05 obj 1.0044, g10 1.0087, g10a3 1.0748. Gains Manitoba / NW Ontario 0.94, US Midwest 0.96, Amur 0.97,
 Hokkaido 0.98 (g10); harm BC coast 1.07-1.10 (fjord ice), Volga 1.04, Nova Scotia 1.04 (rain); g10a3 false S-Ocean ice (u2_52s_71w 1.77).
 Next: + e155 sea_ice_broad_km (off in r64e) to stop the fjord ice (lgateb).
+Screen lgateb (+ e155 broad 300/500 km) vs r64e: g07b3 obj 1.0049, g10b3 1.0074, g10b5 1.0077. BC coast still 1.05-1.07, Volga 1.04:
+the harm is not fjord ice. The land gate cools the already-cold west (BC -1.34, Volga -1.94, prairies -1.60) as it fixes the
+warm east (Manitoba 0.94, Midwest 0.96): the same east/west trade as e128/e129/e158. CLOSED for now.
+## Summary for r65
+The polar winter warm bias (Kolyma +24 C in January, Antarctic coast +20 C) is real and large, but the dev pool has almost
+no polar boxes, so every polar fix is judged on its mid-latitude side effects. The west's cold bias (BC, Volga, prairies,
+Yenisei) must be fixed first, or jointly at r65 with sea_ice_land_gate ~0.7-1.0 + sea_ice_hold (enclosed) + e163c with a
+poleward fade (~60 S). Also consider adding polar boxes to the dev pool (they decide B5 draws).

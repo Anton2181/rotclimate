@@ -10798,3 +10798,7 @@ calibration/seaicehold_20261129/.
 e165b (enclosed seas) e05_4: finalist 0.9966, dev6 0.9956, fine28 0.979, sentinel 1.0034, but SEALED QQ FAILS (S 1.019):
 the 50 S warm sea also warms the Antarctic coast (+1-2 C on boxes already +20-26 C warm). OPEN: polar warm bias (Antarctic
 coast +20-26 C, high-Arctic coasts +5-9 C in r64e). Bank left: B1 73, B2 69, B3 16, B4 1, B5 45.
+Polar winter (calibration/polar_20261129): the East Siberian Sea never freezes (ice gate locks open; Kolyma Jan -10 vs -34).
+Polar-night inversion and e139 land gate (+/- e155) all trade the warm east against the cold west (BC, Volga, prairies,
+Yenisei): CLOSED for now. For r65: fix the west's cold bias first or fit jointly; add polar boxes to the dev pool.
+Earth-only terms still in r64e: e148 lw_obs_pw, e150 land_albedo (no world effect) - replace or drop at r65.
