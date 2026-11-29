@@ -1751,6 +1751,11 @@ class ClimateModel:
                                                      p.year_days))
                 cover = np.where(land, 1.0 - np.exp(-swe / SNOW_COVER_MM), 0.0)
                 Tl = Tl - p.snow_albedo * cover * S / LAND_COUPLING_SREF
+                if p.snow_melt_hold > 0:
+                    # e164: melting snow is a latent sink (0.33 MJ per kg) that holds the ground and the air over it
+                    # near 0 C until the pack is gone: Ungava (r64e) ran May-June 3.4-4.0 C warm with ~280 mm of
+                    # snow water still on the ground. Pull an above-freezing column toward 0 C by snow_melt_hold x cover.
+                    Tl = Tl - np.clip(p.snow_melt_hold, 0.0, 1.0) * cover * np.maximum(Tl, 0.0)
             if p.land_albedo > 0 and getattr(g, 'obs_albedo', None) is not None:
                 # e150: the land's own brightness (none before: every snow-free surface absorbed alike). Bright sand
                 # (Sahara, Arabia ~0.32) runs cooler and dark forest (Amazon ~0.16) warmer than the reference surface,
