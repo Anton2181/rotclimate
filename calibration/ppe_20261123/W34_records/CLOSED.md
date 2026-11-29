@@ -8,3 +8,10 @@ Joint sea-ice refit, 7 knobs, 48/49 points evaluated on v8 pool vs r65.
   (large open_km), E Greenland bk_69n_26w (high dark_s without open_km).
 Conclusion: mean polar gain (~3%) is real, but the tails are structural; next
 step is diagnosing SW Greenland and Tatar rather than more knob fitting.
+
+## W34b (declared before running)
+The mean emulator ignores the tails. scripts/finalist_emulate.py emulates every region that ever
+exceeded 1.03 (25 regions) with its own GP and searches the finalist objective directly. Its two
+searches disagree at the edges (air_c -8.6 vs -3.0), so 4 points are declared (W34b_points.json):
+two from each search plus a midpoint. Emulated obj 0.991-0.994. Each still goes through
+finalist -> dev6 -> fine28 -> sentinel -> one fresh sealed draw.
