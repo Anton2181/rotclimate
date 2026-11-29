@@ -7,3 +7,14 @@ most of the year at 55-60 S. That is the root of G4 (southern Patagonia / Tierra
 - screen2 (sst_ocean_lat0): at lat0 44, S97 0.9985, u2_52s_71w 0.917, NZ 0.963, Patagonia 0.986, Victoria 1.121 (finalist obj 1.006).
   With e162 at 4: S97 0.9899, obj 0.9982. Victoria (already +1.1 C warm) is the blocker: its pad holds the 40-45 S sea.
 Next: fix Victoria's own warm bias, or give the sea term a regional-distance gate, then refit e163 on top of e162.
+
+## screen3 vs r64e (start latitude 44 / 47)
+l44: S97 0.9984, Victoria 1.121. l47: 0.9984, Victoria 1.048. l47s (0.5, +4.0, 47): 0.9979, Victoria 1.066.
+Southern Patagonia u2_52s_71w 0.909-0.925, NZ 0.959-0.974.
+Finalist (see finalist lines below): obj > 1. PARKED.
+Victoria's own bias (r64e taps): in winter its air sits near the sea (Jul air 10.9, sea 10.5, land column 3.4; obs 8.1),
+so the coast is too maritime. In summer the model sea is ~2-3 C warmer than Bass Strait.
+Fix Victoria's maritime blend first, then retry e163 (include it in the r65 joint refit).
+l47          obj 1.0008  S97 0.9984  penalty 0.0024  worst victoria 1.048 california 1.000 iberia 1.000
+l47s         obj 1.0012  S97 0.9979  penalty 0.0033  worst victoria 1.066 california 1.000 iberia 1.000
+finalist: l47
