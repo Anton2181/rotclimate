@@ -283,7 +283,7 @@ class ZonalClimate:
     def ocean(self, lat, day):
         return self._interp(self.To, lat, day)
 
-    def sea(self, lat, day, offset=0.0, damping=0.0, damping_lat=50.0, tropical=0.0, tropical_lat=40.0, damping_ocean=0.0, ocean_offset=0.0):
+    def sea(self, lat, day, offset=0.0, damping=0.0, damping_lat=50.0, tropical=0.0, tropical_lat=40.0, damping_ocean=0.0, ocean_offset=0.0, ocean_lat0=0.0):
         """The zonal sea the regional model uses: ocean + offset; e98 damps its
         seasonal swing poleward (the deep winter mixed layers of 40-65 deg hold
         the sea at 5-10 C of swing against the column's 13-16) without
@@ -293,6 +293,10 @@ class ZonalClimate:
             # e163: the band's sea share, full at 0.95 (the Southern Ocean 40-65 S), none below 0.85
             sea_ramp = np.clip((1.0 - np.interp(np.asarray(lat, float), self.lat, self.fl) - 0.85) / 0.10, 0.0, 1.0) \
                 * np.clip((np.abs(np.asarray(lat, float)) - 10.0) / max(damping_lat - 10.0, 1.0), 0.0, 1.0)
+            if ocean_lat0 > 0:
+                # e163c: poleward of ocean_lat0 only (6-degree ramp): at 33-40 S the sea warmed land already too warm
+                # (Victoria, SW and E Australia, South Brazil); the cold all-sea band is the ACC's, 45-60 S
+                sea_ramp = sea_ramp * np.clip((np.abs(np.asarray(lat, float)) - ocean_lat0) / 6.0, 0.0, 1.0)
         if ocean_offset != 0.0:
             # e163b: and the all-sea band runs 2.5-3 C below WOA's zonal mean at 45-55 S (the column has no
             # continent to hand it heat in winter; the ACC's deep mixing holds it warm): raise its mean by this

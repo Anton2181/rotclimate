@@ -774,7 +774,7 @@ class ClimateModel:
 
     def _zonal_sea(self, lat, d):
         p = self.p
-        T = self.z.sea(lat, d, p.sst_offset, p.sst_damping, p.sst_damping_lat, p.sst_tropical, p.sst_tropical_lat, p.sst_damping_ocean, p.sst_ocean_offset)
+        T = self.z.sea(lat, d, p.sst_offset, p.sst_damping, p.sst_damping_lat, p.sst_tropical, p.sst_tropical_lat, p.sst_damping_ocean, p.sst_ocean_offset, p.sst_ocean_lat0)
         if p.sst_zonal_obs > 0:
             # e138: the zonal energy balance's sea (with one global offset, -4.4 C) ran the Southern Ocean 4-6 C
             # too cold in winter (50 S: 1.2 C vs WOA18 5.5): the offset was fitted where large warm-current terms
@@ -1903,7 +1903,7 @@ class ClimateModel:
                 # (calibration/range_20261124: damping alone fixed the maritime lag but wetted every west coast)
                 # A prescribed observed sea supplies both uses directly; it has
                 # no modeled damping anomaly to undo.
-                SST = SST + (self.z.sea(lat, d, p.sst_offset, 0.0, p.sst_damping_lat, p.sst_tropical, p.sst_tropical_lat, 0.0, p.sst_ocean_offset) - To)
+                SST = SST + (self.z.sea(lat, d, p.sst_offset, 0.0, p.sst_damping_lat, p.sst_tropical, p.sst_tropical_lat, 0.0, p.sst_ocean_offset, p.sst_ocean_lat0) - To)
 
             # ---- parts of the winds and storms that do not depend on temperature
             u0, v0, phi_i, phi_h = self.zonal_wind(s)
