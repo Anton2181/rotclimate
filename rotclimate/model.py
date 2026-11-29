@@ -1457,6 +1457,15 @@ class ClimateModel:
                             # r64c; observed winds remove neither); at 33-43 N it hurt Anatolia, SE US, Hokkaido.
                             # Ramp in from continental_mean_season_lat over 8 deg.
                             a_c = a_c * np.clip((np.abs(lat) - p.continental_mean_season_lat) / (8.0 * self.f_band), 0.0, 1.0)
+                        if p.continental_mean_season_inland_km > 0:
+                            # e159b: deep interiors only (Krasnoyarsk, Kazakh steppe, Amur); land beside a long-frozen sea
+                            # (Ungava, NW Ontario by Hudson Bay) keeps a late, cold spring. Ramp in over 400 km from the
+                            # given distance to the nearest sea cell on the map.
+                            if getattr(self, '_e159_inland', None) is None:
+                                sea = ~g.land
+                                self._e159_inland = (ndi.distance_transform_edt(g.land) * g.cell_km if sea.any()
+                                                     else np.full(lat.shape, 1.0e4))
+                            a_c = a_c * np.clip((self._e159_inland - p.continental_mean_season_inland_km) / 400.0, 0.0, 1.0)
                         dark = dark * np.maximum(1.0 - a_c * s_c, 0.0)
                     centre = centre - p.continental_mean * dark * self.pole_land * np.clip(chi, 0.0, 1.0)
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
