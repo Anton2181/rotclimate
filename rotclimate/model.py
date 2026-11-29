@@ -1284,6 +1284,7 @@ class ClimateModel:
         air_shelf = None                # e64: the sea-level air over the shelf seas, lagged
         air_cont = None                 # e67: the air over the sea, lagged, for continental outbreaks
         ice_state = None                # e127: sea-ice cover, with melt memory
+        ice_h = None                    # e165: winter ice store (K day) still to melt
         cloud_prev = None               # e4: last step's cloud cover and column water (land radiation)
         heating_prev = None             # e4b: last step's warm-season rain (monsoon inflow)
         rain_prev = None                # e71e: last step's rain, smoothed (rising air)
@@ -1894,7 +1895,23 @@ class ClimateModel:
                     ice_state = f_ice if ice_state is None else np.maximum(f_ice, keep_i * ice_state)
                 else:
                     ice_state = f_ice
-                T_sea_eq = SST + p.sea_ice * ice_state * (np.minimum(Tl, 0.0) - SST)
+                SST_h = SST
+                if p.sea_ice_hold > 0:
+                    # e165: the winter's ice must melt before the water warms (latent heat ~334 MJ m-3): the model sea
+                    # warmed on the open ocean's spring curve, so James Bay and southern Hudson Bay ran 6-13 C warm in
+                    # mid-June (r64e, ice-covered and near 0 C observed) and warmed Ungava, Manitoba and NW Ontario.
+                    # Store sea_ice_hold x the freezing degree-days of the air over the ice; the sea's warmth above
+                    # -1.8 C melts it; while ice is left the cover stays and the water is held at -1.8 C.
+                    if ice_h is None:
+                        ice_h = np.zeros_like(SST)
+                    T_air_i = T_prev if T_prev is not None else np.minimum(Tl, 0.0)
+                    grow = p.sea_ice_hold * ice_state * np.maximum(-T_air_i, 0.0)
+                    melt = np.maximum(SST + 1.8, 0.0) * (1.0 - f_ice)
+                    ice_h = np.where(ocean, np.maximum(ice_h + (grow - melt) * dt_days, 0.0), 0.0)
+                    hold = np.clip(ice_h / 30.0, 0.0, 1.0)
+                    ice_state = np.maximum(ice_state, hold)
+                    SST_h = SST + hold * (-1.8 - SST)
+                T_sea_eq = SST_h + p.sea_ice * ice_state * (np.minimum(Tl, 0.0) - SST_h)
             T_eq = np.where(land, Tl, T_sea_eq)
             self._sst_last = SST       # e113: the nearest sea's temperature for the next step's dry heating
             if p.sst_source == "model" and p.sst_damping_heat_only and p.sst_damping > 0:

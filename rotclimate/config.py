@@ -427,6 +427,7 @@ class Params:
     cold_pool_ice: float = 0.0        # e162: the e31 cold-pool shift also x this x the model's own sea-ice share within cold_pool_ice_km (ice equatorward of cold_pool_ice_lat); 0 = off
     cold_pool_ice_km: float = 600.0
     cold_pool_ice_lat: float = 66.0
+    sea_ice_hold: float = 0.0         # e165: winter ice store = this x freezing degree-days of the air over the ice; melted by the sea warmth above -1.8 C; water held at -1.8 C until gone; 0 = off
     continental_mean_season: float = 0.0   # e130: continental_mean shift x (1 - this x season index): more in winter, less in summer (0 = year-round)
     continental_mean_season_lag: float = 0.0   # e130: days after the winter solstice of the strongest shift
     continental_mean_season_lat: float = 0.0  # e159: seasonal cold-pool weight only poleward of this latitude (8-deg ramp); 0 = everywhere
