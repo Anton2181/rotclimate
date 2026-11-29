@@ -10789,3 +10789,9 @@ coastal-winter-air change, not knobs. Next: that structural fix, or the other op
 north-edge rain, Najd phase, Ungava May-Jul +3 C, North India plains cold).
 Southern Ocean at lat0 50 S (l50xx): M3 obj 0.9975, harmless (Victoria 1.006) but dev6 q95 1.0003 (gain only in S Patagonia/NZ):
 PARKED for r65. See calibration/southocean_20261129/findings.md.
+
+## e165 sea_ice_hold + 50 S warm sea (i05l): all gates pass vs r64e but SEALED PP FAILS (S 1.0001): r64e stands
+Finalist 0.9975, dev6 0.9960 (q95 0.9998), fine28 0.978, sentinel 1.0013. Sealed loss = SW Greenland coast -2.5 C
+(false model ice in the Labrador Sea stored by e165). Bank left: B1 73, B2 69, B3 16, B4 1, B5 57 (NN, OO, PP spent).
+Next: gate e165's store to very cold air (< -10 C) or fix the cold subpolar North Atlantic sea; records in
+calibration/seaicehold_20261129/.

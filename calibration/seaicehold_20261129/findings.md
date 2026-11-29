@@ -11,3 +11,12 @@ stores ice too. screen2: combined with the 50 S warm-sea term (l50xx).
 i05l obj 0.9975 (S97 0.9960 [0.9914, 0.9998]); i07l 0.9983; i10l 1.0020. The warm sea removes the false 52-56 S ice.
 Finalist i05l: u2_52s_71w 0.897, NZ 0.924, Ungava 0.955, Nova Scotia 0.957, Manitoba 0.977, Hokkaido 0.984;
 worst Canadian prairies 1.015, Victoria 1.006. dev6 PASS: S 0.9960, T -0.0072, P -0.0007, q95 0.9998, regimes <= 1.000.
+
+## fine28 PASS (S28 0.9783, P -4.4 %); sentinel PASS (S 1.0013 <= 1.01, max box sn_53n_128e 1.005)
+## Sealed PP (declared, ONE paired run): FAIL — S 1.0001 (T +2.6 %, P -2.5 %), q05 0.973. Not adopted; PP spent.
+Diagnosis (post hoc, not for reuse): the loss is one box, bk_63n_47w (SW Greenland coast): T MAE 2.63 -> 3.83,
+bias -1.26 -> -3.72 C; Iceland bk_64n_19w -0.3 C. Gains: Bering bk_64n_177e (bias +3.13 -> +1.50), Sakhalin
+bk_50n_139e, East Greenland bk_67n_35w. The real Labrador / SW Greenland sea stays open (West Greenland Current);
+the model's sea there is too cold and freezes, and e165 stores that false ice into summer, like the false 52-56 S ice.
+Next (r65 or a new candidate): grow the store only under air far below freezing (the enclosed-sea cold of Hudson
+Bay, Okhotsk, Bering: < -10 C), or fix the cold subpolar North Atlantic sea first. e165 code stays (off by default).
