@@ -1920,6 +1920,7 @@ class ClimateModel:
                     ice_state = np.maximum(ice_state, hold)
                     SST_h = SST + hold * (-1.8 - SST)
                 T_sea_eq = SST_h + p.sea_ice * ice_state * (np.minimum(Tl, 0.0) - SST_h)
+                if self.tap is not None: self.tap('ice', d, ice_state)
             T_eq = np.where(land, Tl, T_sea_eq)
             self._sst_last = SST       # e113: the nearest sea's temperature for the next step's dry heating
             if p.sst_source == "model" and p.sst_damping_heat_only and p.sst_damping > 0:
