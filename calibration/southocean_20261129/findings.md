@@ -18,3 +18,12 @@ Fix Victoria's maritime blend first, then retry e163 (include it in the r65 join
 l47          obj 1.0008  S97 0.9984  penalty 0.0024  worst victoria 1.048 california 1.000 iberia 1.000
 l47s         obj 1.0012  S97 0.9979  penalty 0.0033  worst victoria 1.066 california 1.000 iberia 1.000
 finalist: l47
+
+## Victoria: offsetting errors (29 Nov, r64e taps, sea-level equivalent; the region runs mirrored, so index 0 = July)
+air - obs_sl: Jul +1.6, Aug +0.7, Jan +1.1, Dec +1.2, Jun +1.8. The model sea at the region is 10.5 C in July against WOA 15.0.
+With sst_source="observed", the air runs +3.4 C (Jul) to +1.9 C (Jan). So the local land/air physics is too warm, and a sea
+that is too cold hides it. Without eddy heat (eddy_heat 0), Jul is +0.7 but Jan is +1.7. The cause is partly winter warmth
+mixed sideways from the Australian interior.
+Any correct warming of the southern sea (e163) will therefore hurt Victoria until its coastal winter is fixed: the real
+Victorian winter is held cold by Southern Ocean fronts and clear-night land cooling, and the model's land column there (3.4 C in July)
+is weighted too little against the eddy and sea air. This is a structural item for r65.
