@@ -28,7 +28,7 @@ for name, js in zip(args[::2], args[1::2]):
     print(f"== {name}  S{len(Rr)} {s['S']:.4f} [{b['q05']:.4f}, {b['q95']:.4f}] (T {s['T']:+.3f} P {s['P']:+.3f})  S49 {s49['S']:.4f}", flush=True)
     if V6:
         tags = json.loads((ROOT / 'calibration/regimes_20261124/regimes_v2.json').read_text())['regimes']
-        reg = {g: score(Rr, Cc, [n for n in Rr if tags.get(n) == g])['S'] for g in sorted(set(tags.get(n, '?') for n in Rr))}
+        reg = {g: score(Rr, Cc, [n for n in Rr if tags.get(n, '?') == g])['S'] for g in sorted(set(tags.get(n, '?') for n in Rr))}
         print('   regimes ' + '  '.join(f'{g} {v:.3f}' for g, v in reg.items()), flush=True)
     sc = {n: 0.5 * Cc[n]['temperature']['monthly_mae_C'] / Rr[n]['temperature']['monthly_mae_C'] + 0.5 * Cc[n]['rain']['loss'] / Rr[n]['rain']['loss'] for n in Rr}
     for n in sorted(sc, key=sc.get)[:6] + sorted(sc, key=sc.get)[-6:]:

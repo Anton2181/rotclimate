@@ -1164,6 +1164,28 @@ class ClimateModel:
             wsum += w
         return acc / wsum
 
+    def _equatorward_sea(self, fetch_km):
+        """e168: sea share along the meridian toward the equator, exponential memory of fetch_km; beyond the grid the
+        off-grid land share (chi_far) or the edge's own land."""
+        g = self.g
+        lat = np.broadcast_to(np.asarray(g.lat, float), (g.ny, g.nx))
+        dlat = float(np.mean(lat[-1] - lat[0])) / max(g.ny - 1, 1)          # degrees per row
+        di = -np.sign(lat) * np.sign(dlat) if dlat != 0 else np.zeros_like(lat)   # rows per step toward the equator
+        L = fetch_km / g.cell_km
+        step = max(1.0, L / 60.0)
+        ii, jj = np.mgrid[0:g.ny, 0:g.nx].astype(float)
+        beyond = g.chi_far if g.chi_far is not None else g.land_frac
+        acc = np.zeros((g.ny, g.nx)); wsum = 0.0
+        for k in range(1, int(3.0 * L / step) + 1):
+            ci = ii + k * step * di
+            inside = (ci >= 0) & (ci <= g.ny - 1)
+            cc = [np.clip(ci, 0, g.ny - 1), jj]
+            val = np.where(inside, ndi.map_coordinates(g.land_frac.astype(float), cc, order=1),
+                           ndi.map_coordinates(np.asarray(beyond, float), cc, order=0))
+            w = np.exp(-k * step / L)
+            acc += w * val; wsum += w
+        return 1.0 - acc / wsum
+
     def sst(self, day, To, Tl):
         p = self.p
         lat = self.lat
@@ -1898,6 +1920,22 @@ class ClimateModel:
                         # Full below sea_ice_dark_s W m-2 of daily sunshine, none above twice that (never reaches Hudson Bay).
                         S_i = daily_insolation(lat, declination(d, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)
                         dark = np.clip((2.0 * p.sea_ice_dark_s - S_i) / p.sea_ice_dark_s, 0.0, 1.0)
+                        if p.sea_ice_open_km > 0:
+                            # e168: a polar sea that opens equatorward onto a wide ocean is fed warm water from it (the
+                            # Nordic and Irminger Seas by the Atlantic, the Bering Sea by the Pacific) and stays open in
+                            # the polar night; one with land on its equatorward side (the East Siberian Sea, Hudson Bay,
+                            # the Antarctic coast) is not. The model's Nordic Seas sit at -2 C (WOA18 +5..+7) and froze
+                            # under e167, chilling East Greenland 18 C (bk_69n_26w -33 vs -15). No polar-night freezing where
+                            # the sea share within sea_ice_open_km equatorward exceeds sea_ice_open_share (0.2 fade below).
+                            if getattr(self, '_open_eq', None) is None:
+                                self._open_eq = self._equatorward_sea(p.sea_ice_open_km)
+                                # only in basins walled by continents (warm boundary currents need meridional coasts):
+                                # the band ~10 deg equatorward must be >= 20 % land; the Southern Ocean (50-60 S, 2 %
+                                # land) flows round the globe and its Antarctic coast still freezes
+                                lat_e = np.abs(np.asarray(lat, float)) - 10.0
+                                band_land = np.interp(np.sign(np.asarray(lat, float)) * lat_e, self.z.lat, self.z.fl)
+                                self._open_eq = self._open_eq * np.clip((band_land - 0.1) / 0.1, 0.0, 1.0)
+                            dark = dark * np.clip((p.sea_ice_open_share - self._open_eq) / 0.2, 0.0, 1.0)
                         f_ice = np.maximum(f_ice, f_ice_raw * dark)
                 if p.sea_ice_melt_days > 0:
                     keep_i = np.exp(-dt_days / p.sea_ice_melt_days)
