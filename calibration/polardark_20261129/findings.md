@@ -20,3 +20,10 @@ Okhotsk 1.063, Nova Scotia 1.050), b30 obj 1.0286. The broad-sea gate removes mo
 Patagonia gone from the worst list). b30w is the largest sentinel gain recorded, but the dev pool scores the polar gain only through a
 few boxes and its 1-8 % mid-latitude cost in full: it cannot pass M3 as the pool stands. Parked pending the owner's decision on
 adding Arctic/Antarctic boxes (spent sets PP-SS) to the dev pool; otherwise into the r70 joint refit with a Nordic ocean-heat term.
+
+## Policy v8 re-score (145 regions, retired_d added)
+b30w: S145 0.9665 (retired_d 0.935, T -9 %, P -4 %), dev6 q95 0.988, but finalist obj 1.0596: tail bk_69n_26w (E Greenland,
+1,200 m) 1.93, bk_63n_47w (SW Greenland, 2,264 m) 1.41, bk_50n_139e (Tatar Strait) 1.22. E Greenland January -32.8 C vs obs
+-15.3 (r65 -13.5): the air over the new sea ice relaxes to the frozen land (the ice sheet); real sea-ice air is milder (ocean
+heat through the ice, leads). Tatar Strait: winter rain 3-4 mm vs 19-21 obs. h40: obj 1.0098 (S145 0.9956).
+Screen 4: b30w with sea_ice 0.7 / 0.5 (ice-air coupling) and 0.7 + broad 1200 km.
