@@ -1,0 +1,14 @@
+{
+ "declared": "29 Nov 2026, before the draw (policy v7 M2_bank_sealed)",
+ "set": "SS",
+ "candidate": "h40 = r65 + e166 sea_ice_evap 0.682, ocean_column_air 0.084, storm_convection 0.573, wet_cooling_cap 6.593, wet_cooling 0.40, sea_ice_land_gate 0.165 (W33 w1_043 with wet_cooling 0.40; calibration/iceevap_20261129/h40_params.json)",
+ "reference": "r65",
+ "bands": ["B1", "B2", "B5"],
+ "why_bands": "wet_cooling/cap and storm_convection act on all wet land (tropical tail s_19s_32e, t_10s_66w in the finalist); e166 and the land gate on boreal freezing seas (B5). B4 has 1 box left.",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9982 (< 1; S97 0.9948, worst Yenisei 1.018, s_19s_32e 1.016, t_10s_66w 1.012); dev6 PASS; fine28 S28 0.9900 PASS; sentinel S 1.0057 (<= 1.01), max box sn_69n_156e 1.078 (<= 1.25) PASS",
+ "choice_note": "h43c6 (r65 wet_cooling 0.4257, cap 6) had obj 0.9999 with Yenisei 1.057; h40 chosen as the lowest objective. Stated before the draw.",
+ "history": "W32 failed finalist (Ungava 1.27-1.39); e166 found (frozen seas supplied moisture); W33 best w1_043 1.0013; hand screen -> h40",
+ "adoption_name": "r66"
+}
