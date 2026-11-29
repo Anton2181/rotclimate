@@ -10831,3 +10831,19 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - POLICY v8 (owner, 29 Nov): spent sets PP-SS -> dev part retired_d (calibration/retired_d_20261129/regions.json, 48 boxes,
   34 at 55+ deg); pool 145. finalist.py / gate_v3 dev6 / screen_v6 include it. Reference: output/ppe_20261129/ref65/r65_retired_d.
   PPE plans must list retired_d in extra_parts. Re-scoring b30w and h40 on the 145-region pool.
+
+## r66 ADOPTED (29 Nov 2026): joint sea-ice refit W34b w2_001
+- W34 (7 sea-ice knobs, 48 points, v8 pool): mean emulator found no finalist pass (best 1.0103; tails Tatar 1.21 from
+  broad_km >= 600, SW Greenland, Bering coast, E Greenland). Wave 2 predicted gain 0.0049 < 0.005 -> not run.
+- W34b: scripts/finalist_emulate.py emulates every tail region (25 that ever exceed 1.03) with its own GP and searches
+  the finalist objective itself. 4 declared points; w2_001 finalist 0.9972, dev6 S145 0.9824 (T -4.0 %, P +0.5 %),
+  fine28 1.0010, sentinel 0.9088 (Kolyma T MAE 11.6 -> 7.3 C), sealed TT (B1/B2/B5 x4) S 0.950 q05 0.880 PASS.
+- r66 = r65 + sea_ice_dark_s 40.04, sea_ice_broad_km 485.7, sea_ice_open_km 19.5, sea_ice_open_share 0.77,
+  sea_ice_air_c -7.84, sea_ice_evap 0.64. r66w = r65w + same. M1 transfer S97 1.0010 (Earth on the same 97: 1.0012;
+  the gain is all polar, absent from the transfer pool). Ref links: output/ppe_20261129/ref66/r66_<part>.
+- Bank left: B1 65, B2 61, B3 16, B4 1, B5 25. Spent: NN OO PP QQ RR SS TT.
+- NEXT: largest pool errors are East Antarctic ice slope (bk_67s_94e T MAE 25.7, bk_68s_84e 18.7, bk_69s_115e 6.0):
+  too warm in both seasons, from the zonal land column (+15 C at 67 S in midsummer: no land ice). e169 perennial land
+  ice (ice_sheet_*; needs seasonal_spinup_years >= 1) is being screened on 12 polar boxes (output/ppe_20261129/ice169).
+  Arctic tundra land still +3-8 C (bk_68n_93w, bk_67n_140e). WorldClim over Antarctica is station-sparse: treat it as
+  approximate (Mirny, sea level 66.5 S 93 E: Jan -2, Jul -17).

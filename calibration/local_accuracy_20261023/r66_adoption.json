@@ -4,17 +4,69 @@
  "base": "r65",
  "naming": "owner 29 Nov 2026: each adoption takes a new number; the full recalibration (incl. planetary parameters, off-map land, rivers) is at r70",
  "change": "joint sea-ice refit (W34b w2_001): e167 polar-night freezing on (sea_ice_dark_s 40.04), e155 broad-sea check 485.7 km, e168 open-sea guard nearly off (sea_ice_open_km 19.5, share 0.77), e127b air gate lowered to -7.84 C, e166 ice shuts sea moisture (sea_ice_evap 0.64)",
- "params": {"sea_ice_dark_s": 40.04, "sea_ice_broad_km": 485.7, "sea_ice_open_km": 19.5, "sea_ice_open_share": 0.77, "sea_ice_air_c": -7.84, "sea_ice_evap": 0.64},
+ "params": {
+  "sea_ice_dark_s": 40.04,
+  "sea_ice_broad_km": 485.7,
+  "sea_ice_open_km": 19.5,
+  "sea_ice_open_share": 0.77,
+  "sea_ice_air_c": -7.84,
+  "sea_ice_evap": 0.64
+ },
  "gates": {
-  "M3_finalist": {"obj": 0.9972, "S145": 0.9824, "penalty": 0.0148, "worst": "bk_64n_177e 1.069, bk_65n_68w 1.067, bk_50n_139e 1.057"},
-  "dev6": {"S": 0.9824, "T": -0.0399, "P": 0.0047, "q95": 0.9934, "passes": true, "n": 145},
-  "fine28": {"S": 1.0010, "passes": true},
-  "sentinel": {"S": 0.9088, "max_box": "sn_53n_128e 1.021", "kolyma_sn_69n_156e_T_mae": "11.6 -> 7.3 C", "passes": true},
-  "sealed_TT": {"bands": ["B1", "B2", "B5"], "N": 12, "S": 0.9502, "T": -0.0847, "P": -0.0150, "q05": 0.880, "q95": 1.0098, "passes": true,
-                "declaration": "calibration/ppe_20261123/W34_records/declaration_TT.json"}
+  "M3_finalist": {
+   "obj": 0.9972,
+   "S145": 0.9824,
+   "penalty": 0.0148,
+   "worst": "bk_64n_177e 1.069, bk_65n_68w 1.067, bk_50n_139e 1.057"
+  },
+  "dev6": {
+   "S": 0.9824,
+   "T": -0.0399,
+   "P": 0.0047,
+   "q95": 0.9934,
+   "passes": true,
+   "n": 145
+  },
+  "fine28": {
+   "S": 1.001,
+   "passes": true
+  },
+  "sentinel": {
+   "S": 0.9088,
+   "max_box": "sn_53n_128e 1.021",
+   "kolyma_sn_69n_156e_T_mae": "11.6 -> 7.3 C",
+   "passes": true
+  },
+  "sealed_TT": {
+   "bands": [
+    "B1",
+    "B2",
+    "B5"
+   ],
+   "N": 12,
+   "S": 0.9502,
+   "T": -0.0847,
+   "P": -0.015,
+   "q05": 0.88,
+   "q95": 1.0098,
+   "passes": true,
+   "declaration": "calibration/ppe_20261123/W34_records/declaration_TT.json"
+  }
  },
  "method": "W34 mean emulator gave no finalist pass (best 1.0103); W34b per-region tail emulator (scripts/finalist_emulate.py) declared 4 points, 2 passed",
  "caveats": "pool rain +0.5 % worse (within gate); SW Greenland ice-sheet box T MAE 2.65 -> 2.84 (model already 3-6 C too cold and ~5x too dry in winter); Nordic Seas still 5-8 C too cold (r70 ocean-heat term)",
  "world": "r66w = r65w + the same values (model sea, model ice and model insolation only: world-legal)",
- "records": "calibration/ppe_20261123/W34_records/, calibration/polardark_20261129/, calibration/iceevap_20261129/"
+ "records": "calibration/ppe_20261123/W34_records/, calibration/polardark_20261129/, calibration/iceevap_20261129/",
+ "M1_transfer": {
+  "world_legal_S97": 1.001,
+  "ci": [
+   0.9989,
+   1.003
+  ],
+  "T": 0.001,
+  "P": 0.0,
+  "earth_S97_same_pool": 1.0012,
+  "share": "n/a (no gain on the 97-region transfer pool, Earth or world: the gain is on polar boxes in retired_d/sentinel/sealed TT, which the transfer pool lacks)",
+  "record": "calibration/transfer_20261128/r66w.txt"
+ }
 }
