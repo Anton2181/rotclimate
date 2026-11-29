@@ -27,3 +27,7 @@ mixed sideways from the Australian interior.
 Any correct warming of the southern sea (e163) will therefore hurt Victoria until its coastal winter is fixed: the real
 Victorian winter is held cold by Southern Ocean fronts and clear-night land cooling, and the model's land column there (3.4 C in July)
 is weighted too little against the eddy and sea air. This is a structural item for r65.
+
+## W31 per-region regression (61 runs, standardised knob effects on s_i; scripts/ppe_region_regress.py)
+victoria: sst_ocean_lat0 -0.045/SD, sst_ocean_offset +0.035; coastal knobs ~0. Ungava: eddy_heat -0.029 (keep 1.0).
+u3_11n_18e: subsidence_warming_land_maxlat -0.020 (low maxlat hurts the Sahel). Next screen: lat0 50-52 (so50).
