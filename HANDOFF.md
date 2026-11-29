@@ -10758,3 +10758,8 @@ leaving Krasnoyarsk 5-7 C too cold in spring. Gates vs r64c: finalist 0.9967, de
 sentinel 0.9992 (max 1.016), sealed NN (B4/B5, 12) 0.9977 [q05 0.9911] - all PASS. calibration/local_accuracy_20261023/r64d_adoption.json.
 Reference runs: output/ppe_20261129/ref64d/r64d_<part> (sealed_MM part not rerun). M1 transfer share 0.98 (world-legal 0.9946). Still open: E Canada / Ungava spring 5-6 C too warm
 (frozen Hudson Bay), NW Ontario winter +5-7 C, Okhotsk inland Oct-Dec still +3-6 C.
+
+## W30 CLOSED (West African rain-belt timing): no adoption, r64d stands
+Best w2_011: S97 0.9871 but finalist obj 1.027 (fails M3). Worst boxes: Mali t_13n_7w, s3_10n_13e, s2_7n_23e at 1.17-1.18.
+Delaying the land ITCZ (lag > 30 d) overshoots the northern rain edge. Needs a mechanism (moisture-limited north edge), not a refit.
+Records: calibration/ppe_20261123/W30_records/.
