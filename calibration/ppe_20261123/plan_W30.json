@@ -1,0 +1,70 @@
+{
+ "version": 1,
+ "date": "2026-11-29",
+ "policy": "v7",
+ "status": "NEW wave, declared before any W30 result",
+ "why": "Under r64d the Gulf of Guinea is 5-7 C colder than WOA18 (Nigeria s2_5n_7e -3 C all year; observed SST fixes it) and the West African rain season is unconfined (Sudan 17N May-Oct 157 mm vs 75 Jul-Sep, 3-5 C cold). Screen vs r64d (calibration/wafrica_20261129/screen1.txt): e134 lag 20 + e136 sharp 2 S97 0.9955 (Sahel/Sudan/Chad/Mali gain; Amazon, N Australia, Zambia rain worse), + e132 0.9935 but P +1.8 %. Refit the rain-belt timing, e132 and the West African rain knobs together.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, emulator waves of 12; close when predicted gain over best observed < 0.005; at most 2 emulator waves. Finalist by M3 (scripts/finalist.py, obj < 1); then dev6, fine28, sentinel vs r64d; a declared bank draw and ONE sealed5 run.",
+ "base": "calibration/local_accuracy_20261023/r64d_params.json",
+ "base_set": {
+  "itcz_land_lag_days": 20.0,
+  "itcz_land_sharp": 2.0,
+  "current_cold_lat0": 1.55,
+  "current_cold_lat1": 14.1
+ },
+ "reference": "output/ppe_20261129/ref64d",
+ "reference_name": "r64d",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json"
+ },
+ "out": "output/ppe_20261129/W30",
+ "seed": 20261230,
+ "wave1": 48,
+ "knobs": {
+  "current_cold_lat0": [
+   1.0,
+   8.0,
+   "lin"
+  ],
+  "current_cold_lat1": [
+   10.0,
+   18.0,
+   "lin"
+  ],
+  "inflow_sst": [
+   26.0,
+   29.0,
+   "lin"
+  ],
+  "inflow_gain": [
+   0.6,
+   1.3,
+   "lin"
+  ],
+  "onset_gap_deg": [
+   3.5,
+   6.5,
+   "lin"
+  ],
+  "rh_threshold": [
+   0.28,
+   0.4,
+   "lin"
+  ],
+  "itcz_land_lag_days": [
+   5.0,
+   40.0,
+   "lin"
+  ],
+  "itcz_land_sharp": [
+   1.0,
+   3.0,
+   "lin"
+  ]
+ },
+ "gates": "policy v7 vs r64d; pass -> r64e",
+ "base_note": "r64d + e134/e136/e132 at the screened values (a candidate, scored paired against r64d)"
+}
