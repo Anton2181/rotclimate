@@ -1321,6 +1321,7 @@ class ClimateModel:
         rain_ann = None                 # e114: running one-year mean rain (mm/day)
         swe = np.zeros(lat.shape)       # e16: snow on the ground (mm of water)
         dinv = 0.0                      # e128: 2 m inversion offset (diagnostic: snowmelt sees the mixed air)
+        ice_slots = ice_seen = None     # e169: last 12 model months of 2 m air (perennial land ice)
         self.t_iterations = []
         self.t_converged = []
         self.t_update_max = []
@@ -2394,6 +2395,25 @@ class ClimateModel:
                     # Krasnoyarsk winters, which e128 cooled though already cold). Last step's cloud cover.
                     dinv = dinv * np.clip(1.0 - p.snow_inversion_cloud * cloud_prev[0], 0.0, 1.0)
                 T = T - dinv
+            if p.ice_sheet_albedo > 0 or p.ice_sheet_dark > 0 or p.ice_sheet_cap > 0:
+                # e169: perennial land ice. Where even the warmest of the last twelve months stays below
+                # ice_sheet_c (the 2 m air before this term), the ground is ice, not seasonal snow: it reflects
+                # most of the sunshine (e16 snow_albedo is a seasonal-snow 2 K), radiates into the polar night
+                # without the snowpack the run never had time to build, and a melting surface holds the air near
+                # 0 C. The East Antarctic slope ran 20-26 C warm in both seasons (r66). Needs a complete year
+                # of model months (seasonal_spinup_years >= 1); inactive until then. Model air and insolation only.
+                m_i = int((d / p.year_days * 12.0) % 12.0)
+                if ice_slots is None:
+                    ice_slots = np.zeros((12,) + np.shape(T)); ice_seen = np.zeros(12, bool)
+                ice_slots[m_i] = T if not ice_seen[m_i] else ice_slots[m_i] + (T - ice_slots[m_i]) * min(dt_days / 10.0, 1.0)
+                ice_seen[m_i] = True
+                if ice_seen.all():
+                    wi = np.where(land, np.clip((p.ice_sheet_c - ice_slots.max(0)) / p.ice_sheet_w, 0.0, 1.0), 0.0)
+                    S_ic = daily_insolation(lat, declination(d, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)
+                    dark_ic = np.clip(1.0 - S_ic / p.ice_sheet_dark_s, 0.0, 1.0)
+                    T = T - wi * (p.ice_sheet_albedo * S_ic / LAND_COUPLING_SREF + p.ice_sheet_dark * dark_ic)
+                    if p.ice_sheet_cap > 0:
+                        T = T - p.ice_sheet_cap * wi * np.maximum(T, 0.0)
             T_rep, Tsl_rep = T, Tsl
             if self.marine_geom is not None:
                 # e4: a two-tile coast: marine air under the inversion (the

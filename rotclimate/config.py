@@ -431,6 +431,12 @@ class Params:
     sea_ice_dark_s: float = 0.0     # e167: daily sunshine (W m-2) below which a sea at freezing freezes regardless of the e127b air gate (none above 2x); 0 = off
     sea_ice_open_km: float = 0.0    # e168: fetch (km) of the equatorward sea share that blocks e167 polar-night freezing; 0 = off
     sea_ice_open_share: float = 0.75 # e168: equatorward sea share above which a sea stays open in the polar night (0.2 fade below)
+    ice_sheet_albedo: float = 0.0    # e169: K of 2 m cooling on perennial land ice per 480 W m-2 of sunshine; 0 = off
+    ice_sheet_dark: float = 0.0      # e169: K of polar-night cooling on perennial land ice (full darkness); 0 = off
+    ice_sheet_dark_s: float = 150.0  # e169: daily sunshine (W m-2) below which the ice counts as dark (linear)
+    ice_sheet_cap: float = 0.0       # e169: share of 2 m air above 0 C removed over melting land ice; 0 = off
+    ice_sheet_c: float = 0.0         # e169: warmest-month 2 m air (C, last 12 months) below which land is ice
+    ice_sheet_w: float = 3.0         # e169: K over which the ice weight ramps in below ice_sheet_c
     sea_ice_evap: float = 0.0       # e166: share of sea-ice cover whose moisture target is saturation at the air temperature (ice shuts evaporation)
     sea_ice_hold: float = 0.0         # e165: winter ice store = this x freezing degree-days of the air over the ice; melted by the sea warmth above -1.8 C; water held at -1.8 C until gone; 0 = off
     sea_ice_hold_enclosed: float = 0.0   # e165b: e165 store grows only where the land share within 400 km exceeds this (full 0.2 above); 0 = everywhere
