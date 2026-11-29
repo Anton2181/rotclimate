@@ -5,3 +5,9 @@ si12c 0.9753 / 1.0672. Arctic tundra boxes gain 16-25 % (bk_66n_124w, bk_66n_114
 already-cold W Siberia and Ungava lose (u2_58n_95e, bk_60n_70e, bk_57n_84e, u2_59n_76w: 1.2-1.8). Same east/west trade
 as 25 Nov. Screen 2 tests a darker gate (snow_inversion_s 45-60 W m-2) so the inversion stays at 64-70 N and fades
 by 57-60 N.
+
+Screen 2 (darker gate, s 45-60): d16n (16, cloud 0.9, s 60) obj 1.0054 S 0.9755; tails moved to the Atlantic-fed
+coasts (bk_69n_20e Lapland, bk_69n_26w E Greenland) and W Siberia bk_60n_70e.
+Screen 3 (+ e170 open-sea gate, model sea and ice): o16b (d16n + snow_inversion_open 0.5) obj 0.9965 S142 0.9755
+(T -4.9 %); o16a (open 0.3) 0.9969; o20a 0.9994; o20c 1.0007. Remaining tails W Siberia bk_60n_70e 1.16,
+u2_58n_95e 1.09 (already cold, -1 to -2 C). o16b -> gates.
