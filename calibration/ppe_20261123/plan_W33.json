@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "date": "2026-11-29",
+ "policy": "v7",
+ "status": "NEW wave, declared before any W33 result",
+ "why": "W32 failed the finalist on Ungava/Yenisei: the wet-cooling cap that fixes the cold western summers overheats Ungava, whose summer soil is dry because its rain season is inverted (Jan 59 vs 18 mm, Jul 26 vs 52). Cause found: frozen seas kept supplying moisture as if open (e166 sea_ice_evap, new; alone 1.0018 finalist: fixes the Ungava winter, dries Okhotsk/Hokkaido/Manitoba winters that were already too dry). Refit e166 with the cold-sea moisture limit (e58 ocean_column_air), summer shower rain (storm_convection), the wet-cooling pair and the land gate. Findings: calibration/westspring_20261129, calibration/iceevap_20261129.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, emulator waves of 12; close when predicted gain over best observed < 0.005; at most 2 emulator waves. Finalist by M3 (scripts/finalist.py, obj < 1); then dev6, fine28, sentinel vs r65; a declared bank draw and ONE sealed5 run.",
+ "base": "calibration/local_accuracy_20261023/r65_params.json",
+ "base_set": {
+  "sea_ice_evap": 0.0
+ },
+ "reference": "output/ppe_20261129/ref65",
+ "reference_name": "r65",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json"
+ },
+ "out": "output/ppe_20261129/W33",
+ "seed": 20261233,
+ "wave1": 48,
+ "knobs": {
+  "sea_ice_evap": [
+   0.0,
+   1.0,
+   "lin"
+  ],
+  "ocean_column_air": [
+   0.08,
+   0.3,
+   "lin"
+  ],
+  "storm_convection": [
+   0.3,
+   0.8,
+   "lin"
+  ],
+  "wet_cooling_cap": [
+   5.0,
+   8.0,
+   "lin"
+  ],
+  "wet_cooling": [
+   0.33,
+   0.48,
+   "lin"
+  ],
+  "sea_ice_land_gate": [
+   0.0,
+   0.6,
+   "lin"
+  ]
+ },
+ "gates": "policy v7 vs r65; pass -> r66",
+ "base_note": "r65 as adopted (sea_ice_evap 0 = the config default, written explicitly)"
+}
