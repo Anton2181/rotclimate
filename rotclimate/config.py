@@ -428,6 +428,7 @@ class Params:
     cold_pool_ice: float = 0.0        # e162: the e31 cold-pool shift also x this x the model's own sea-ice share within cold_pool_ice_km (ice equatorward of cold_pool_ice_lat); 0 = off
     cold_pool_ice_km: float = 600.0
     cold_pool_ice_lat: float = 66.0
+    sea_ice_dark_s: float = 0.0     # e167: daily sunshine (W m-2) below which a sea at freezing freezes regardless of the e127b air gate (none above 2x); 0 = off
     sea_ice_evap: float = 0.0       # e166: share of sea-ice cover whose moisture target is saturation at the air temperature (ice shuts evaporation)
     sea_ice_hold: float = 0.0         # e165: winter ice store = this x freezing degree-days of the air over the ice; melted by the sea warmth above -1.8 C; water held at -1.8 C until gone; 0 = off
     sea_ice_hold_enclosed: float = 0.0   # e165b: e165 store grows only where the land share within 400 km exceeds this (full 0.2 above); 0 = everywhere

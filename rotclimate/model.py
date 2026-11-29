@@ -1889,7 +1889,16 @@ class ClimateModel:
                         near_land = gauss(np.where(land, T_prev, 0.0), self._ice_sig) / np.maximum(self._ice_land_share, 1e-6)
                         wg = np.clip(p.sea_ice_land_gate * self._ice_land_share, 0.0, 1.0)
                         T_gate = T_prev + wg * np.minimum(near_land - T_prev, 0.0)
+                    f_ice_raw = f_ice
                     f_ice = f_ice * np.clip((p.sea_ice_air_c - T_gate) / 10.0, 0.0, 1.0)
+                    if p.sea_ice_dark_s > 0:
+                        # e167: in the polar night a sea at freezing point freezes whatever the air over it: with no sun
+                        # the water only loses heat. The e127b gate (freeze only under air below sea_ice_air_c) locked the
+                        # East Siberian Sea open (ice 0.09 in January, air -2..-4 C over it; Kolyma -9.6 C against -33.8).
+                        # Full below sea_ice_dark_s W m-2 of daily sunshine, none above twice that (never reaches Hudson Bay).
+                        S_i = daily_insolation(lat, declination(d, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)
+                        dark = np.clip((2.0 * p.sea_ice_dark_s - S_i) / p.sea_ice_dark_s, 0.0, 1.0)
+                        f_ice = np.maximum(f_ice, f_ice_raw * dark)
                 if p.sea_ice_melt_days > 0:
                     keep_i = np.exp(-dt_days / p.sea_ice_melt_days)
                     ice_state = f_ice if ice_state is None else np.maximum(f_ice, keep_i * ice_state)
