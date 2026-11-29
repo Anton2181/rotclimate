@@ -112,7 +112,7 @@ BAND_FIELDS_SENTINEL = {"itcz_shift_ocean": lambda v: v < 0, "itcz_mean_land": l
                         "storm_baroclinic_max_deg": lambda v: v <= 0, "storm_plateau_reach_deg": lambda v: v <= 0,
                         "continental_depth_lat": lambda v: v <= 0, "continentality_lat": lambda v: v <= 0,
                         "subsidence_warming_taper": lambda v: v <= 0, "subsidence_branch_gate_lat": lambda v: v <= 0,
-                        "subsidence_warming_gap_land": lambda v: v < 0, "subsidence_warming_land_minlat": lambda v: v <= 0,
+                        "subsidence_warming_gap_land": lambda v: v < 0, "subsidence_warming_land_minlat": lambda v: v <= 0, "subsidence_warming_land_maxlat": lambda v: v <= 0,
                         "maritime_mean_lat": lambda v: v <= 0, "edge_itcz_poleward_width": lambda v: v <= 0}
 DESCENT_LAT = 40.0               # e49: ... from heating within this many degrees of the equator
 
@@ -1497,6 +1497,12 @@ class ClimateModel:
                         # descending branch: e107 warmed them on a bias already
                         # +1.4-1.7 C. The land start stays poleward of this.
                         start_land = np.maximum(start_land, p.subsidence_warming_land_minlat)
+                    if p.subsidence_warming_land_maxlat > 0:
+                        # e161: under the summer heat low the land ITCZ runs to 22-25 N (Arabia, Iran, Thar) and the
+                        # branch's 5-degree ramp left Najd, the hottest desert on Earth (35 C in July-August), at
+                        # +1.6 K against +3.5 K in June: the model peaked in June. Rain still turns it off (e71e),
+                        # so the wet monsoon lands stay cool; the start stays equatorward of this.
+                        start_land = np.minimum(start_land, p.subsidence_warming_land_maxlat)
                     start = start + (start_land - start) * broad_w
                 branch = np.clip((lat - start) / (5.0 * self.f_band), 0.0, 1.0) * (lat <= phi_h_w)
                 if p.subsidence_warming_taper > 0:

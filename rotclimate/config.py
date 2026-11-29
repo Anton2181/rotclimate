@@ -359,6 +359,7 @@ class Params:
     subsidence_branch_gap: float = 8.0  # e70: degrees poleward of the ITCZ where the descending branch's sinking begins
     subsidence_warming_gap_land: float = -1.0  # e107: e71's warming starts this far poleward of the ITCZ over broad land (land_broad blends from subsidence_branch_gap over sea); < 0 = subsidence_branch_gap everywhere
     subsidence_warming_land_minlat: float = 0.0  # e107b: the e107 land start never runs equatorward of this latitude (deg; 0 = no floor)
+    subsidence_warming_land_maxlat: float = 0.0   # e161: e107's land start of the warming branch stays equatorward of this |lat|; 0 = off
     heat_barrier_km: float = 0.0     # e108: heat exchange between neighbouring cells scaled by exp(-|elevation step| / this); 0 = off
     dry_coupling: float = 0.0  # e36: dry ground couples the air to the land faster, sunshine coupling x (1 + this x dryness) (0 = none)
     sea_enclosure: str = "disc"       # inland-sea measure: "disc" (land within 400 km) or "rays" (e3)
