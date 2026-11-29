@@ -10756,5 +10756,5 @@ r64c + continental_mean_season 0.7, lag -60 d, lat 50, inland_km 400 (new knobs 
 The observed-wind test showed the cold-interior dipole is NOT circulation: the cold-pool centre shift was applied year-round,
 leaving Krasnoyarsk 5-7 C too cold in spring. Gates vs r64c: finalist 0.9967, dev6 0.9945 [0.9903, 0.9981], fine28 0.9998,
 sentinel 0.9992 (max 1.016), sealed NN (B4/B5, 12) 0.9977 [q05 0.9911] - all PASS. calibration/local_accuracy_20261023/r64d_adoption.json.
-Reference runs: output/ppe_20261129/ref64d/r64d_<part> (sealed_MM part not rerun). Still open: E Canada / Ungava spring 5-6 C too warm
+Reference runs: output/ppe_20261129/ref64d/r64d_<part> (sealed_MM part not rerun). M1 transfer share 0.98 (world-legal 0.9946). Still open: E Canada / Ungava spring 5-6 C too warm
 (frozen Hudson Bay), NW Ontario winter +5-7 C, Okhotsk inland Oct-Dec still +3-6 C.
