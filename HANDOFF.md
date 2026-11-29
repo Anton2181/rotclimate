@@ -10813,6 +10813,6 @@ e165 sea_ice_hold 0.05 + e165b sea_ice_hold_enclosed 0.4; e163c sst_damping_ocea
 + e163d sst_ocean_lat1 54. Gates vs r64e: finalist 0.9968; dev6 0.9959 (q95 0.9993); fine28 0.9841; sentinel 0.9990;
 sealed RR (B5, declared) S 0.9987 [q05 0.992] PASS. Params r65_params.json / r65w_params.json, record r65_adoption.json.
 Gains: S Patagonia 0.902, Ungava 0.946, NZ 0.946. Refs for r65 not yet built (next screens need output/.../ref65).
-Bank left: B1 73, B2 69, B3 16, B4 1, B5 33 (PP, QQ, RR spent). M1 transfer r64ew -> r65w running (output/transfer_20261129c).
+Bank left: B1 73, B2 69, B3 16, B4 1, B5 33 (PP, QQ, RR spent). M1 transfer r64ew -> r65w: world-legal S97 0.9962 [0.9923, 0.9994], share 0.93.
 G4 (southern maritime) largely addressed; still open: Victoria, polar winter (Kolyma ice lock, Antarctic +20 C),
 west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).

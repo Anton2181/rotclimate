@@ -4,17 +4,66 @@
  "base": "r64e",
  "naming": "owner 29 Nov 2026: each adoption takes a new number; the full recalibration (incl. planetary parameters, off-map land, rivers) is at r70",
  "change": "e165 sea_ice_hold 0.05 (a winter ice store melts before the water warms) on enclosed seas only (e165b sea_ice_hold_enclosed 0.4: land share within 400 km); e163c Southern Ocean all-sea band warmer and damped poleward of 50 S (sst_damping_ocean 0.6, sst_ocean_offset 7.5, sst_ocean_lat0 50) with the e163d fade from 54 S (sst_ocean_lat1 54, none by 60 S)",
- "params": {"sea_ice_hold": 0.05, "sea_ice_hold_enclosed": 0.4, "sst_damping_ocean": 0.6, "sst_ocean_offset": 7.5, "sst_ocean_lat0": 50, "sst_ocean_lat1": 54},
+ "params": {
+  "sea_ice_hold": 0.05,
+  "sea_ice_hold_enclosed": 0.4,
+  "sst_damping_ocean": 0.6,
+  "sst_ocean_offset": 7.5,
+  "sst_ocean_lat0": 50,
+  "sst_ocean_lat1": 54
+ },
  "gates": {
-  "M3_finalist": {"obj": 0.9968, "S97": 0.9959, "penalty": 0.0008, "worst": "canadian_prairies 1.008, victoria 1.006, bc_coast 1.001"},
-  "dev6": {"S": 0.9959, "T": -0.0062, "P": -0.0020, "q95": 0.9993, "regimes_max": 1.0, "passes": true},
-  "fine28": {"S": 0.9841, "passes": true},
-  "sentinel": {"S": 0.9990, "max_box": 1.002, "antarctic_sn_69s_46e": 0.995, "passes": true},
-  "sealed_RR": {"bands": ["B5"], "N": 12, "S": 0.9987, "T": 0.0017, "P": -0.0044, "q05": 0.992, "q95": 1.0048, "passes": true,
-                "declaration": "calibration/seaicehold_20261129/declaration_RR.json"}
+  "M3_finalist": {
+   "obj": 0.9968,
+   "S97": 0.9959,
+   "penalty": 0.0008,
+   "worst": "canadian_prairies 1.008, victoria 1.006, bc_coast 1.001"
+  },
+  "dev6": {
+   "S": 0.9959,
+   "T": -0.0062,
+   "P": -0.002,
+   "q95": 0.9993,
+   "regimes_max": 1.0,
+   "passes": true
+  },
+  "fine28": {
+   "S": 0.9841,
+   "passes": true
+  },
+  "sentinel": {
+   "S": 0.999,
+   "max_box": 1.002,
+   "antarctic_sn_69s_46e": 0.995,
+   "passes": true
+  },
+  "sealed_RR": {
+   "bands": [
+    "B5"
+   ],
+   "N": 12,
+   "S": 0.9987,
+   "T": 0.0017,
+   "P": -0.0044,
+   "q05": 0.992,
+   "q95": 1.0048,
+   "passes": true,
+   "declaration": "calibration/seaicehold_20261129/declaration_RR.json"
+  }
  },
  "gains": "u2_52s_71w (S Patagonia) 0.902 (bias -2.72 -> -1.82), Ungava and NZ 0.946, Manitoba, Nova Scotia, Okhotsk, Hokkaido",
  "history": "i05l failed sealed PP (SW Greenland false ice) -> e165b enclosure; e05_4 failed sealed QQ (Antarctic coast warmed) -> e163d fade",
  "world": "r65w = r64ew + the same values (all terms world-legal: model sea and model ice only)",
- "records": "calibration/seaicehold_20261129/, calibration/southocean_20261129/"
+ "records": "calibration/seaicehold_20261129/, calibration/southocean_20261129/",
+ "M1_transfer": {
+  "world_legal_S97": 0.9962,
+  "ci": [
+   0.9923,
+   0.9994
+  ],
+  "T": -0.006,
+  "P": -0.002,
+  "share": 0.93,
+  "record": "calibration/transfer_20261128/r65w.txt"
+ }
 }
