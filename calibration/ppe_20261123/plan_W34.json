@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "date": "2026-11-29",
+ "policy": "v8",
+ "status": "NEW wave, declared before any W34 result",
+ "why": "Polar winter warm bias (Kolyma January -9.6 C vs -33.8, Antarctic coast +14 C MAE): the e127b air gate locks Arctic seas open. e167 polar-night freezing + e155 broad 800 km (b30w) gives S145 0.9665 and sentinel 0.893 but finalist 1.0596 (E Greenland 1.93, SW Greenland 1.41, Tatar Strait 1.22); e168 (no freezing in seas fed from a continent-walled ocean) fixes E Greenland but moves the harm to the Bering coast (o800 1.0306). The Nordic Seas are 5-8 C too cold underneath. Refit the sea-ice set jointly on the v8 pool (145, retired_d). Findings: calibration/polardark_20261129.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, emulator waves of 12; close when predicted gain over best observed < 0.005; at most 2 emulator waves. Finalist by M3 on the v8 pool (scripts/finalist.py, obj < 1) over the top 8 by S; then dev6, fine28, sentinel vs r65; a declared bank draw and ONE sealed5 run.",
+ "base": "calibration/local_accuracy_20261023/r65_params.json",
+ "base_set": {
+  "sea_ice_dark_s": 0.0,
+  "sea_ice_broad_km": 0.0,
+  "sea_ice_open_km": 0.0,
+  "sea_ice_open_share": 0.75,
+  "sea_ice_evap": 0.0
+ },
+ "reference": "output/ppe_20261129/ref65",
+ "reference_name": "r65",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261129/W34",
+ "seed": 20261234,
+ "wave1": 48,
+ "knobs": {
+  "sea_ice_dark_s": [
+   10.0,
+   45.0,
+   "lin"
+  ],
+  "sea_ice_broad_km": [
+   0.0,
+   1000.0,
+   "lin"
+  ],
+  "sea_ice_open_km": [
+   0.0,
+   1500.0,
+   "lin"
+  ],
+  "sea_ice_open_share": [
+   0.6,
+   0.95,
+   "lin"
+  ],
+  "sea_ice": [
+   0.6,
+   1.0,
+   "lin"
+  ],
+  "sea_ice_air_c": [
+   -9.0,
+   -3.0,
+   "lin"
+  ],
+  "sea_ice_evap": [
+   0.0,
+   1.0,
+   "lin"
+  ]
+ },
+ "gates": "policy v7 vs r65; pass -> r66",
+ "base_note": "r65 as adopted (new sea-ice keys at their off defaults, written explicitly)"
+}
