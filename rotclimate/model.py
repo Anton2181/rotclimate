@@ -1906,6 +1906,14 @@ class ClimateModel:
                         ice_h = np.zeros_like(SST)
                     T_air_i = T_prev if T_prev is not None else np.minimum(Tl, 0.0)
                     grow = p.sea_ice_hold * ice_state * np.maximum(-T_air_i, 0.0)
+                    if p.sea_ice_hold_enclosed > 0:
+                        # e165b: only enclosed seas keep their ice into summer (Hudson / James Bay, Okhotsk, the Bering
+                        # coasts, Bothnia); the open subpolar ocean overturns, and the model's too-cold Labrador Sea froze
+                        # and held SW Greenland 2.5 C cold (sealed PP). Grow the store x a ramp of the land share within
+                        # 400 km, none at sea_ice_hold_enclosed, full 0.2 above.
+                        if getattr(self, '_hold_land', None) is None:
+                            self._hold_land = gauss(land.astype(float), 400.0 / g.cell_km)
+                        grow = grow * np.clip((self._hold_land - p.sea_ice_hold_enclosed) / 0.2, 0.0, 1.0)
                     melt = np.maximum(SST + 1.8, 0.0) * (1.0 - f_ice)
                     ice_h = np.where(ocean, np.maximum(ice_h + (grow - melt) * dt_days, 0.0), 0.0)
                     hold = np.clip(ice_h / 30.0, 0.0, 1.0)
