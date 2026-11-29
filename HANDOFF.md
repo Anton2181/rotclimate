@@ -10825,3 +10825,6 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   bk_66n_114w 1.061, Chukotka 1.016). Records: calibration/iceevap_20261129, calibration/ppe_20261123/W3{2,3}_records.
 - Bank left: B1 69, B2 65, B3 16, B4 1, B5 29. Spent: SS.
 - NEXT: polar warm bias (Arctic/Antarctic winters +15-24 C; tundra MAE 4-14 C) and Arctic boxes for the dev pool.
+- e167 sea_ice_dark_s (polar-night freezing) + e155 broad 800 km = b30w: sentinel S 0.893 (Kolyma T MAE 11.6 -> 5.0 C, January
+  -29 vs -34 obs; Antarctic 14.1 -> 10.8) but finalist 1.0142 (Ungava, Okhotsk, Nova Scotia). Found: Nordic Seas 5-8 C too cold
+  (no North Atlantic Drift); the old air gate hid it. Parked: owner to decide on Arctic boxes in the dev pool. calibration/polardark_20261129.

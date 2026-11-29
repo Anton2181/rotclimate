@@ -14,3 +14,9 @@ Irminger) and -2..+1 at 67 N in the Norwegian Sea; WOA18 +5..+7 and +2..+7. Ice 
 5-8 C too cold (sst_offset -4.4 global; the warm-current term reaches only the Norwegian coast): no North Atlantic Drift into a
 semi-enclosed polar sea. The e127b air gate hid this. For r70: a poleward ocean-heat term into seas open to a large basin.
 Screen 3: e167 + e155 sea_ice_broad_km (freeze only where the broad sea is at freezing): b30 (30 W m-2, 500 km), b15, b30w (800 km).
+Screen 3 (screen3.txt): b15 obj 1.0092 (sentinel 0.991, Kolyma box 2.30: the coastal storm edge again), b30w obj 1.0142
+(sentinel S 0.893, T -19 %; Kolyma T 11.6 -> 5.0, Antarctic 14.1 -> 10.8; max sentinel box Yukon 1.125; dev harm Ungava 1.078,
+Okhotsk 1.063, Nova Scotia 1.050), b30 obj 1.0286. The broad-sea gate removes most of the Nordic/Drake harm (British Isles and
+Patagonia gone from the worst list). b30w is the largest sentinel gain recorded, but the dev pool scores the polar gain only through a
+few boxes and its 1-8 % mid-latitude cost in full: it cannot pass M3 as the pool stands. Parked pending the owner's decision on
+adding Arctic/Antarctic boxes (spent sets PP-SS) to the dev pool; otherwise into the r70 joint refit with a Nordic ocean-heat term.
