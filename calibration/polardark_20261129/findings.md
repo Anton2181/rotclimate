@@ -4,3 +4,8 @@ Kolyma sn_69n_156e T MAE 11.6 -> 4.99 / 4.40 C, Antarctic sn_69s_46e 14.1 -> 10.
 Harm: u2_52s_71w 1.78-1.88 (Drake Passage freezing), British Isles 1.30, Nova Scotia 1.17-1.36, Ungava 1.37; gains Midwest 0.94,
 Amur 0.95, Okhotsk 0.95, Manitoba 0.96. Cause: at 60 deg the December sun is only ~20 W m-2, so 30-80 W m-2 reaches 50-55 deg.
 Screen 2: thresholds 3 / 8 / 15 W m-2 (true polar night).
+Screen 2 (screen2.txt): d3 obj 1.0127, d8 1.0296, d15 1.0603 (FAIL); sentinel S 1.024 / 1.012 / 0.989 but Kolyma box s 2.3-2.6.
+Kolyma monthly: d30 January -29.4 C (obs -33.8, r65 -9.6), winter rain 12 mm (obs 10) -- close to Earth. d3 January -20.3 with
+52 mm of January rain (obs 10, r65 2): the ice edge at the coast makes a false winter storm zone.
+British Isles winter 1.5-3 C colder at every threshold (Jan 3.8 -> 2.3 / 0.9): the Norwegian Sea north of 66 N must be freezing,
+i.e. the model's water there is at freezing point (the e127b air gate hid a too-cold SST). Checking January SST vs WOA (icemap).
