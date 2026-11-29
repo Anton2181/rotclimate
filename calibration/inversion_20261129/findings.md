@@ -26,3 +26,10 @@ The e26 subpolar current is keyed to coast side (self.side): slightly negative w
 from the open west edge), positive toward the Kara side. e171 (subpolar_current_lat1 80 or 84/12) changes nothing.
 The Atlantic-water heat needs a world-legal inflow term (warm water entering from the open ocean upstream), not the
 coast-side current: this is the r70 Nordic/Barents ocean-heat item. Retry e128+e157+e170 inversion (o16b) after it.
+
+## e172 warm inflow from in-map geometry: not viable (code reverted, not committed)
+Tried: up-wind/equatorward open-sea share x downstream land share. On bk_68n_57e (21-88 E at 73 N) the map's west edge
+is already open Barents/Norwegian water and the off-map land share (chi_far) is a direction-free ~0.2, so every
+Barents column looks equally open up-wind (0.67-0.82 west look, 0.42-0.71 east look): the box cannot see where the
+Atlantic water enters. The inflow has to come from the off-map description (beyond_* / chi_far with direction),
+which is the r70 off-map recalibration. Parked there, with the e128/e157/e170 inversion (o16b) to retry after.

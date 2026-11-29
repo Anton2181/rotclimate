@@ -10865,3 +10865,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - Cause: model freezes the whole Barents in January (-1.8 vs WOA +3..+5 west); e26 current is coast-side keyed and
   cannot see Atlantic inflow from the open west edge. NEW e171 (subpolar_current_lat1/fade, default 72/8) no effect.
   -> r70 ocean-heat inflow term first, then retry o16b.
+- e172 (in-map warm inflow) tried and reverted: a 2300 km box cannot see the Atlantic inflow (west edge already open,
+  chi_far direction-free). Needs directional off-map ocean at r70.
