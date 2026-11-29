@@ -34,3 +34,7 @@ Hudson Bay boxes gain in T (bk_60n_95w +3.51 -> +2.79, bk_66n_85w +5.44 -> +4.62
 (+35 / +33 / +19 mm). Fix needed: fade e163c out poleward of the Antarctic sea-ice edge (~60 S).
 LARGER FINDING: r64e is +20..+26 C warm on the Antarctic coast and +5..+9 C on high-Arctic coasts (bk_68n_166e +8.7,
 bk_68n_93w +8.4, bk_67n_140e +6.1, bk_66n_85w +5.4): the polar boxes dominate any B5 draw. This is an open issue.
+
+## e163d poleward fade (sst_ocean_lat1) on e05_4, vs r64e
+f58 (fade 58 -> 64 S): finalist 0.9965, dev6 0.9955 (q95 0.9995) PASS, fine28 0.9786 PASS, sentinel 1.0023 (max 1.005) PASS.
+Antarctic sentinel sn_69s_46e T MAE 14.12 -> 14.55 (e05_4 without fade: -> 14.95): halved, not removed. Screening f54, f52.
