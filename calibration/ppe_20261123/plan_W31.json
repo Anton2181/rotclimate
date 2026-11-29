@@ -1,0 +1,65 @@
+{
+ "version": 1,
+ "date": "2026-11-29",
+ "policy": "v7",
+ "status": "NEW wave, declared before any W31 result",
+ "why": "Under r64e: (1) the Southern Ocean zonal sea is 2-4 C cold with a 5.7 C swing at 50 S (WOA 2.4); e163/e163b/e163c fixes NZ 0.96 and u2_52s_71w 0.91, but Victoria (1.05-1.12) blocks it. Victoria's own winter air follows the sea, not the land (with the observed sea it runs +3.4 C in July), so the coastal-air settings it depends on (maritime_mean, land_stable_rate, eddy_heat) are refit jointly. (2) e161 heat-low start cap: S97 0.998 alone (north India, Iran, Algeria, Mexico, Texas). Findings: calibration/southocean_20261129, calibration/frozensea_20261129.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, emulator waves of 12; close when predicted gain over best observed < 0.005; at most 2 emulator waves. Finalist by M3 (scripts/finalist.py, obj < 1); then dev6, fine28, sentinel vs r64e; a declared bank draw and ONE sealed5 run.",
+ "base": "calibration/local_accuracy_20261023/r64e_params.json",
+ "base_set": {
+  "sst_damping_ocean": 0.4,
+  "sst_ocean_offset": 3.0,
+  "sst_ocean_lat0": 47.0,
+  "subsidence_warming_land_maxlat": 18.0
+ },
+ "reference": "output/ppe_20261129/ref64e",
+ "reference_name": "r64e",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json"
+ },
+ "out": "output/ppe_20261129/W31",
+ "seed": 20261231,
+ "wave1": 48,
+ "knobs": {
+  "sst_damping_ocean": [
+   0.0,
+   0.6,
+   "lin"
+  ],
+  "sst_ocean_offset": [
+   0.0,
+   4.5,
+   "lin"
+  ],
+  "sst_ocean_lat0": [
+   40.0,
+   50.0,
+   "lin"
+  ],
+  "subsidence_warming_land_maxlat": [
+   15.0,
+   24.0,
+   "lin"
+  ],
+  "maritime_mean": [
+   1.5,
+   4.0,
+   "lin"
+  ],
+  "land_stable_rate": [
+   0.07,
+   0.25,
+   "lin"
+  ],
+  "eddy_heat": [
+   0.6,
+   1.2,
+   "lin"
+  ]
+ },
+ "gates": "policy v7 vs r64e; pass -> r64f",
+ "base_note": "r64e + e163c (0.4, +3.0, lat0 47) + e161 (18 deg), the screened values"
+}
