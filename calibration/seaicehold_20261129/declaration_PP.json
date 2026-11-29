@@ -1,0 +1,11 @@
+{
+ "declared": "29 Nov 2026, before the draw (policy v7 M2_bank_sealed)",
+ "set": "PP",
+ "candidate": "i05l = r64e + e165 sea_ice_hold 0.05 + e163c sst_damping_ocean 0.6, sst_ocean_offset 7.5, sst_ocean_lat0 50 (calibration/seaicehold_20261129/i05l_params.json)",
+ "reference": "r64e",
+ "bands": ["B4", "B5"],
+ "why_bands": "e165 acts only on seas that freeze (boreal coasts 45-70 N); e163c only poleward of 50 S: a 45-70 deg change",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9975 (< 1); dev6 S97 0.9960 PASS, T -0.72 %, P -0.07 %, q95 0.9998, all regimes <= 1.0; fine28 S28 0.9783 PASS; sentinel S 1.0013 (<= 1.01), max box sn_53n_128e 1.005 (<= 1.25) PASS"
+}
