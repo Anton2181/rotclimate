@@ -1,0 +1,11 @@
+{
+ "declared": "29 Nov 2026, before the draw (policy v7 M2_bank_sealed)",
+ "set": "NN",
+ "candidate": "i400 = r64c + e130/e159 continental_mean_season 0.7, lag -60 d, lat 50, inland_km 400 (calibration/coldpool_20261129/i400_params.json)",
+ "reference": "r64c",
+ "bands": ["B4", "B5"],
+ "why_bands": "e159 acts only poleward of 50 deg (8-deg ramp) and > 400 km inland: 40-70 deg",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9967 (< 1); dev6 S97 0.9945 [q05 0.9903, q95 0.9981] PASS, T -1.2 %, P +0.1 %; fine28 0.9998 PASS; sentinel S 0.9992 (<= 1.01), max box sn_48n_87e 1.016 (<= 1.25) PASS"
+}
