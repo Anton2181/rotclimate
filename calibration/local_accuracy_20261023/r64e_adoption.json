@@ -1,0 +1,17 @@
+{
+ "adopted": "29 Nov 2026",
+ "name": "r64e",
+ "base": "r64d",
+ "change": "e162 cold_pool_ice 4.0 (cold_pool_ice_km 600, cold_pool_ice_lat 66): the e31 cold-pool shift also counts the model's own sea ice within ~600 km, from ice equatorward of 66 deg only (Hudson Bay, Okhotsk, Bohai; not the Arctic pack)",
+ "gates": {
+  "M3_finalist": {"obj": 0.9920, "S97": 0.9914, "penalty": 0.0006, "worst": "bc_coast 1.007, canadian_prairies 1.002, middle_volga 1.001"},
+  "dev6": {"S": 0.9914, "T": -0.016, "P": -0.0011, "regimes_max": 1.0, "passes": true},
+  "fine28": {"S": 0.9992, "passes": true},
+  "sentinel": {"S": 0.9979, "max_box": "sn_62n_136w 1.0002", "passes": true},
+  "sealed_OO": {"S": 0.9991, "q05": 0.9624, "q95": 1.0449, "T": -0.0185, "P": 0.0167, "n": 12, "bands": "B4,B5", "passes": true, "declaration": "calibration/coldpoolice_20261129/declaration_OO.json"}
+ },
+ "gains": "Ungava u2_59n_76w 0.744 (T MAE 3.10 -> 1.54 C), Manitoba u_53n_92w 0.865, Nova Scotia 0.954, NW Ontario u2_49n_93w 0.970, inland Okhotsk u2_56n_135e 0.971, Hokkaido 0.977",
+ "limit": "weight >= 6 runs away in southern Patagonia on the model's spuriously frozen Southern Ocean (see calibration/southocean_20261129)",
+ "world_params": "r64ew = r64dw + the same e162 values",
+ "M1_transfer": "pending (calibration/transfer_20261128/r64ew.txt)"
+}
