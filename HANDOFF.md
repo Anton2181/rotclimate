@@ -10744,3 +10744,9 @@ Amur 0.91) but BC coast 1.17 / Krasnoyarsk 1.12: their winter land_eq is itself 
 the western cold land_eq (u2_58n_95e, bc_coast); then e128/e157/e158 (east fixes, all off) can be re-screened.
 Rename note (28 Nov): the e156 adoption is r64c (files r64c_params.json, r64cw_params.json, r64c_adoption.json;
 refs output/ppe_20261127/ref64c/r64c_<part>). Later notes saying "on r65"/"vs r65" mean r64c. r65 = big recalibration.
+
+## W29 (r65 big recalibration, Earth part): CLOSED, not adopted (2026-11-29)
+Best development score 0.9872, but every finalist scores >= 1.0024: central Siberia (u2_58n_95e), bc_coast and kazakh_steppe get worse.
+Every winner cools land everywhere (colder land_offset, lower land_coupling_insolation), which deepens the too-cold central-Siberia spring.
+See calibration/ppe_20261123/W29_records/CLOSED.md. Next: a circulation fix (spring westerly warm advection to central Siberia),
+then retry the r65 joint refit with it as a knob.
