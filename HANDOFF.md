@@ -10847,3 +10847,12 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   ice (ice_sheet_*; needs seasonal_spinup_years >= 1) is being screened on 12 polar boxes (output/ppe_20261129/ice169).
   Arctic tundra land still +3-8 C (bk_68n_93w, bk_67n_140e). WorldClim over Antarctica is station-sparse: treat it as
   approximate (Mirny, sea level 66.5 S 93 E: Jan -2, Jul -17).
+
+## POLICY v9 (29 Nov 2026, owner): Antarctic land boxes not scored
+- WorldClim 2.1 vs BAS READER stations: Mirny -32.6 vs -11.2 C annual, Davis -5.7, Syowa -3.9, Vostok +7.1, Dome C
+  +16.4 (calibration/landice_20261129/findings.md; raw pages data/cache/reader). Owner chose "drop from scoring".
+- 18 boxes with lat0 < -60 listed in calibration/local_accuracy_20261023/excluded_regions_v9.json; gate_v3.load
+  skips them (every scorer inherits it) and bank_draw never draws them. Pool 145 -> 142; sentinel 15 -> 14.
+- r66 under v9: finalist 1.0027, dev6 S142 0.9878 PASS, sealed TT (11) 0.9923 q05 0.970 PASS. Kept (adopted under v8).
+- e169 perennial land ice screen 1 negative (over-cools Greenland); the ice-sheet fix belongs in the zonal land
+  column (r70). Arctic tundra land +3-8 C warm remains the largest scored polar error.

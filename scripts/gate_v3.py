@@ -20,12 +20,19 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 
+# policy v9 (29 Nov 2026, owner): land boxes south of 60 S are not scored (WorldClim's Antarctic field is off by up to
+# 21 C against BAS READER stations); every scorer that loads through here drops them.
+EXCLUDED = set(json.loads((Path(__file__).resolve().parents[1] / "calibration/local_accuracy_20261023/excluded_regions_v9.json").read_text())["regions"])
+
+
 def load(folder):
     s = json.loads((folder / "summary.json").read_text())
     if s.get("complete") is not True:
         raise ValueError(f"incomplete run: {folder}")
     rows = {}
     for name, r in s["regions"].items():
+        if name in EXCLUDED:
+            continue
         if r.get("status") != "passed" or r.get("numerics", {}).get("all_checks_passed") is not True:
             raise ValueError(f"unverified result: {folder} {name}")
         rows[name] = r

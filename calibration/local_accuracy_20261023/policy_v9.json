@@ -1,0 +1,19 @@
+{
+ "policy": "v8",
+ "adopted": "29 Nov 2026 (owner: 'Add spent sets' -- move the spent sealed sets PP-SS into the development pool)",
+ "replaces": "policy_v7 (all gates unchanged; the development pool gains part retired_d)",
+ "M3_finalist": "Among the screened / PPE candidates, the finalist is the lowest obj = S97 + 0.25 x mean of the five largest max(0, s_i - 1) (scripts/finalist.py), and must have obj < 1.0 besides passing dev6 (q95 < 1, T, P <= +1 %, worst regime <= 1.02). Backtest: g1525 (failed JJ) obj 1.047 would not have been sent; c06 0.9973 over the judgment pick c10 1.0002.",
+ "M2_sentinel": "Every finalist also runs the 15-box global sentinel set (calibration/sealed_bank_20261128/sentinel.json; 3 per latitude band) paired with the reference: S_sentinel <= 1.01 and no sentinel box s_i > 1.25. The sentinel is a harm check, reused, never sealed.",
+ "M2_bank_sealed": "Sealed sets come from the sealed bank (calibration/sealed_bank_20261128/bank.json, 264 boxes in bands B1 0-12, B2 12-25, B3 25-40, B4 40-55, B5 55-70; SHA-256 in commitment.txt) via scripts/bank_draw.py: the declaration (bands where the change acts, N = 12) is committed before the draw; boxes are handed out in bank order, once each (ledger.json); ONE paired run; pass = S <= 1.0 and bootstrap q05 < 1.0 (sealed5).",
+ "M1_transfer": "Every adoption also reports the world-legal score (scripts/transfer_score.py: ROTCLIMATE_WORLD_LEGAL=1 withholds the Earth-only NCEP fields; world parameter sets). Reported, not gated; transferable share = (1 - S_world) / (1 - S_earth). Before the r70 rebuild, the observation-driven terms with the lowest share are to be replaced by model-diagnosed stand-ins.",
+ "bank_relaxation": "The bank may overlap sealed sets spent once and never tuned on (low/mid-latitude land is otherwise exhausted); it excludes the development pool, fine28, the reference regions and JJ.",
+ "M0_pool": "Development pool = dev31 + retired_a/b/c + tropical_t + sealed_r + sealed_S18 + sealed_U18 (97) + retired_d (48: the spent bank sets PP, QQ, RR, SS, never tuned on before their single sealed run; 34 boxes at 55 deg or more) = 145 regions. finalist.py, gate_v3 dev6 and screen_v6 score all 145. Sealed draws still come only from unused bank boxes; the sentinel stays a reused harm check.",
+ "why": "The pool had few polar boxes, so polar fixes were judged on their mid-latitude side effects alone (e167 b30w: sentinel 0.893, Kolyma January -29 C vs -34 obs, but finalist 1.014), while B5 sealed draws are mostly polar.",
+ "version": "v9",
+ "v9": {
+  "decided": "29 Nov 2026 by the owner (Drop from scoring)",
+  "rule": "land boxes with lat0 < -60 are not scored anywhere (dev pool, sentinel, sealed draws); list in excluded_regions_v9.json, applied in scripts/gate_v3.load and scripts/bank_draw.py",
+  "why": "WorldClim 2.1 Antarctic temperatures differ from BAS READER stations by up to 21 C (calibration/landice_20261129/findings.md)",
+  "pool": "M0 pool 145 -> 142 (retired_d loses bk_67s_94e, bk_68s_84e, bk_69s_115e); sentinel loses sn_69s_46e"
+ }
+}

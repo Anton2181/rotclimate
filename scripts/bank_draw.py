@@ -17,7 +17,9 @@ def main():
     bank = json.loads((bdir / "bank.json").read_text()); led = json.loads((bdir / "ledger.json").read_text())
     if any(d["set"] == setname for d in led["draws"]): raise SystemExit(f"{setname} already drawn")
     used = {b for d in led["draws"] for b in d["boxes"]}
-    queues = {b: [x for x in bank[b] if x[0] not in used] for b in bands}
+    # policy v9: Antarctic land boxes (lat0 < -60) are not scored, so never drawn
+    excl = set(json.loads((ROOT / "calibration/local_accuracy_20261023/excluded_regions_v9.json").read_text())["regions"])
+    queues = {b: [x for x in bank[b] if x[0] not in used and x[0] not in excl] for b in bands}
     pick = {}
     while len(pick) < n and any(queues.values()):
         for b in bands:
