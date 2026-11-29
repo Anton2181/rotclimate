@@ -1468,6 +1468,17 @@ class ClimateModel:
                             a_c = a_c * np.clip((self._e159_inland - p.continental_mean_season_inland_km) / 400.0, 0.0, 1.0)
                         dark = dark * np.maximum(1.0 - a_c * s_c, 0.0)
                     centre = centre - p.continental_mean * dark * self.pole_land * np.clip(chi, 0.0, 1.0)
+                    if p.cold_pool_ice > 0 and ice_state is not None:
+                        # e162: a sea the model itself has frozen over, far south of its latitude's ice edge (Hudson
+                        # Bay, Okhotsk, Bohai), is a cold-air source the zonal land column does not hold: Ungava and
+                        # Manitoba ran 2-3 C warm under r64d. The Arctic pack (Kara Sea) is in the zonal column already;
+                        # WOA's frozen-sea field (e129) counted it too and chilled Krasnoyarsk and the Kazakh steppe.
+                        # Ice share within ~cold_pool_ice_km, from ice equatorward of cold_pool_ice_lat only.
+                        if getattr(self, '_e162_sig', None) is None:
+                            self._e162_sig = p.cold_pool_ice_km / g.cell_km
+                            self._e162_gate = np.clip((p.cold_pool_ice_lat * self.f_band - np.abs(lat)) / (4.0 * self.f_band), 0.0, 1.0)
+                        ice_near = gauss(np.where(land, 0.0, ice_state * self._e162_gate), self._e162_sig)
+                        centre = centre - p.continental_mean * dark * p.cold_pool_ice * ice_near
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium
             if self.tap is not None: self.tap('continental', d, Tl)

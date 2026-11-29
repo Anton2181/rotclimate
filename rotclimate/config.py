@@ -421,6 +421,9 @@ class Params:
     snow_melt_sun: float = 0.0       # e138: mm/day of snowmelt per 480 W m-2 of daily sunshine (radiation melt), ramping in from snow_melt_sun_c; 0 = off
     snow_melt_sun_c: float = -6.0    # e138: air temperature (C) where radiation melt starts (full 3 K above)
     pole_frozen_sea: float = 0.0      # e129: weight of winter-frozen sea in the poleward cold-air source (pole_land); 0 = land only
+    cold_pool_ice: float = 0.0        # e162: the e31 cold-pool shift also x this x the model's own sea-ice share within cold_pool_ice_km (ice equatorward of cold_pool_ice_lat); 0 = off
+    cold_pool_ice_km: float = 600.0
+    cold_pool_ice_lat: float = 66.0
     continental_mean_season: float = 0.0   # e130: continental_mean shift x (1 - this x season index): more in winter, less in summer (0 = year-round)
     continental_mean_season_lag: float = 0.0   # e130: days after the winter solstice of the strongest shift
     continental_mean_season_lat: float = 0.0  # e159: seasonal cold-pool weight only poleward of this latitude (8-deg ramp); 0 = everywhere
