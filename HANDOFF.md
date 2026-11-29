@@ -10750,3 +10750,11 @@ Best development score 0.9872, but every finalist scores >= 1.0024: central Sibe
 Every winner cools land everywhere (colder land_offset, lower land_coupling_insolation), which deepens the too-cold central-Siberia spring.
 See calibration/ppe_20261123/W29_records/CLOSED.md. Next: a circulation fix (spring westerly warm advection to central Siberia),
 then retry the r65 joint refit with it as a knob.
+
+## r64d ADOPTED (29 Nov 2026): e159 seasonal cold-pool timing
+r64c + continental_mean_season 0.7, lag -60 d, lat 50, inland_km 400 (new knobs continental_mean_season_lat/_inland_km, default off).
+The observed-wind test showed the cold-interior dipole is NOT circulation: the cold-pool centre shift was applied year-round,
+leaving Krasnoyarsk 5-7 C too cold in spring. Gates vs r64c: finalist 0.9967, dev6 0.9945 [0.9903, 0.9981], fine28 0.9998,
+sentinel 0.9992 (max 1.016), sealed NN (B4/B5, 12) 0.9977 [q05 0.9911] - all PASS. calibration/local_accuracy_20261023/r64d_adoption.json.
+Reference runs: output/ppe_20261129/ref64d/r64d_<part> (sealed_MM part not rerun). Still open: E Canada / Ungava spring 5-6 C too warm
+(frozen Hudson Bay), NW Ontario winter +5-7 C, Okhotsk inland Oct-Dec still +3-6 C.

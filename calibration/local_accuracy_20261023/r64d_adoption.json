@@ -1,0 +1,19 @@
+{
+ "adopted": "r64d",
+ "date": "29 Nov 2026",
+ "policy": "v7",
+ "change": "r64c + e130/e159 seasonal cold-pool timing: continental_mean_season 0.7, continental_mean_season_lag -60 d (sine-shaped weight: less cold-pool shift in spring, more in late autumn, same annual mean), continental_mean_season_lat 50 (8-deg ramp), continental_mean_season_inland_km 400 (400-km ramp from the nearest sea)",
+ "params": "calibration/local_accuracy_20261023/r64d_params.json (world: r64dw_params.json)",
+ "diagnosis": "observed NCEP winds remove < 1.5 C of Krasnoyarsk's 6-7 C spring cold bias and none of Okhotsk's Oct-Dec warmth: the error is the year-round cold-pool centre shift, not circulation (calibration/wetcool_20261128/findings.md)",
+ "gates_vs_r64c": {
+  "M3_finalist": "obj 0.9967 (i400; i200 0.9972; ungated g50a7 1.0020 failed on E Canada)",
+  "dev6": "S97 0.9945 [q05 0.9903, q95 0.9981] PASS; T -1.2 %, P +0.1 %",
+  "fine28": "0.9998 PASS",
+  "sentinel": "S 0.9992 (<= 1.01), max box sn_48n_87e 1.016 (<= 1.25) PASS",
+  "sealed_NN": "12 bank boxes B4-B5 (declared first): S 0.9977 [q05 0.9911, q95 1.0037], T -0.4 %, P -0.0 % PASS"
+ },
+ "movers": "Krasnoyarsk u2_58n_95e T MAE 1.97 -> 1.45, upper Amur s3_56n_124e 2.52 -> 1.98, Kazakh steppe 1.58 -> 1.39, Okhotsk inland 3.22 -> 3.00, Mongolia, Manchuria; worst NW Ontario u2_49n_93w x1.015, Hokkaido x1.013",
+ "records": "calibration/coldpool_20261129/",
+ "reference_runs": "output/ppe_20261129/ref64d/r64d_<part> (-> output/cp_20261129/i400/candidate_<part>)",
+ "M1_transfer": "pending (calibration/transfer_20261128/r64dw.txt)"
+}
