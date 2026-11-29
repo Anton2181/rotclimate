@@ -10802,3 +10802,8 @@ Polar winter (calibration/polar_20261129): the East Siberian Sea never freezes (
 Polar-night inversion and e139 land gate (+/- e155) all trade the warm east against the cold west (BC, Volga, prairies,
 Yenisei): CLOSED for now. For r65: fix the west's cold bias first or fit jointly; add polar boxes to the dev pool.
 Earth-only terms still in r64e: e148 lw_obs_pw, e150 land_albedo (no world effect) - replace or drop at r65.
+
+## OWNER PLAN UPDATE (29 Nov 2026) — supersedes "r65 = big recalibration"
+Each adoption takes a new number: the next adoption is r65 (not r64f), then r66, r67, ... (r64c/d/e keep their names).
+The full recalibration moves to r70: all settings jointly INCLUDING planetary parameters, off-map land, rivers etc.,
+followed by the full comprehensive atlas rebuild. Items noted "for r65" above now mean "for the r70 recalibration".
