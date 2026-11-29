@@ -18,3 +18,11 @@ Tried (all default off in code):
   Kazakh steppe / central Asia / Mongolia +1-5 % (they were kept warm by the plateau's sea-level-equivalent air).
 PARKED. The transport fix fights the sea-level-reduction framing; the larger, cleaner target is the local column
 (part 1: pre-monsoon heat over dry South Asian soil).
+
+## Re-check under r64e (29 Nov 2026), plains cells < 800 m, sea-level equivalent
+air - obs_sl: Jan -3.8, Mar -4.9, Apr -4.5, May -3.1, Jun -2.2, Jul -2.3, Sep -3.9, Oct -4.1, Dec -4.0.
+land_eq - obs_sl: Jan -1.9, Apr -3.2, May -1.8, Sep -3.5, Oct -2.2. The monsoon wet cooling takes 2.5-2.8 C in Jul-Aug
+(wet_cooling stage), and the zonal column at 27 N in April is 5 C below the observed plain.
+The same two parts as under r52. e161 (heat-low start cap, kept for r65) gives north India 0.977.
+Next structural lead is unchanged: the local column's pre-monsoon heat over dry soil, plus the wet-cooling strength under
+the monsoon trough (cloud vs evaporation split).
