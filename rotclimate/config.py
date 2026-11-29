@@ -119,6 +119,8 @@ class Params:
     current_strength: float = 4.0     # K, boundary current SST anomaly
     current_scale_km: float = 250.0   # e12: smoothing scale (km) of the land that decides which side of a sea a cell is on
     subpolar_current: float = 0.0     # e26: K, warm west-coast / cold east-coast currents of the subpolar gyres (poleward of ~42 deg)
+    subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
+    subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)
     shelf_warm_currents: float = 0.0  # e56: share of the subtropical warm boundary current kept off shallow shelves (x (1 - deep-sea share))
     sst_offset: float = 0.0           # K, global SST tweak

@@ -1226,7 +1226,10 @@ class ClimateModel:
             # coasts of continents (north-west Europe 4-6 C above its
             # latitude), the Labrador and Oyashio cool the east coasts. The
             # band above only reaches its subpolar sign slowly (1-2 C at 50 N)
-            sub = np.clip((np.abs(lat) - 42.0 * fb) / (10.0 * fb), 0.0, 1.0) * np.clip((72.0 * fb - np.abs(lat)) / (8.0 * fb), 0.0, 1.0)
+            # e171: the poleward end is a setting (was 72 deg, full by 64): the Norwegian Atlantic Current keeps the
+            # Barents Sea open to ~75 N and the West Spitsbergen Current to ~80 N in winter (WOA18 +3..+6 C in
+            # January), where the model froze the whole Barents at -1.8 C (r66, bk_68n_57e).
+            sub = np.clip((np.abs(lat) - 42.0 * fb) / (10.0 * fb), 0.0, 1.0) * np.clip((p.subpolar_current_lat1 * fb - np.abs(lat)) / (p.subpolar_current_fade * fb), 0.0, 1.0)
             cur = cur - sign * p.subpolar_current * self.side * sub
         if p.warm_current_seasonality > 0:
             # e66: a warm current's heat reaches the surface through the winter
