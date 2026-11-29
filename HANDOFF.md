@@ -10787,3 +10787,5 @@ Rescreen it vs r64e. Kept for r65: e161 (Najd heat-low start).
 Ungava 1.05-1.08 regress. Records: calibration/ppe_20261123/W31_records/. Victoria needs a structural
 coastal-winter-air change, not knobs. Next: that structural fix, or the other open issues (West African
 north-edge rain, Najd phase, Ungava May-Jul +3 C, North India plains cold).
+Southern Ocean at lat0 50 S (l50xx): M3 obj 0.9975, harmless (Victoria 1.006) but dev6 q95 1.0003 (gain only in S Patagonia/NZ):
+PARKED for r65. See calibration/southocean_20261129/findings.md.

@@ -31,3 +31,10 @@ is weighted too little against the eddy and sea air. This is a structural item f
 ## W31 per-region regression (61 runs, standardised knob effects on s_i; scripts/ppe_region_regress.py)
 victoria: sst_ocean_lat0 -0.045/SD, sst_ocean_offset +0.035; coastal knobs ~0. Ungava: eddy_heat -0.029 (keep 1.0).
 u3_11n_18e: subsidence_warming_land_maxlat -0.020 (low maxlat hurts the Sahel). Next screen: lat0 50-52 (so50).
+
+## Lat0 50 S (screens 4-5 vs r64e): passes M3, fails dev6 on power -> PARKED for r65
+Finalist l50xx (damping_ocean 0.6, offset 7.5, lat0 50): obj 0.9975, S97 0.9970; u2_52s_71w 0.897 (bias -2.72 -> -0.94),
+NZ 0.924 (-0.63 -> +0.07); worst harm Victoria 1.006. dev6: S 0.9970, q95 1.0003 -> FAIL (q95 < 1 needed).
+All six 49-52 S variants: q95 1.0000-1.0002, P <= 0. The gain sits in 2-3 of 97 regions, so the bootstrap cannot pass.
+Side effect: u2_52s_71w rain 692 -> 933 mm (obs 749): the warmer sea over-feeds the Andes' lee; the rain-per-moisture
+there is high. Carry e163c at lat0 50 into the r65 joint refit (where pooled gains can carry it).
