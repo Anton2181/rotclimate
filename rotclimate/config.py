@@ -337,6 +337,7 @@ class Params:
     sst_damping_ocean: float = 0.0    # e163: extra e98 damping x the band's sea-share ramp (0.85 -> 0.95 sea; the Southern Ocean); 0 = off
     sst_ocean_offset: float = 0.0     # e163b: K added to the zonal sea x the same ramp (heat and moisture); 0 = off
     sst_ocean_lat0: float = 0.0       # e163c: e163/e163b only poleward of this |lat| (6-degree ramp); 0 = no limit
+    sst_ocean_lat1: float = 0.0       # e163d: and only equatorward of this |lat| (6-degree fade to 0 at lat1 + 6); 0 = no limit
     sst_tropical: float = 0.0  # e102: K added to the regional zonal sea equatorward of 25 deg, fading to none at sst_tropical_lat; 0 = off
     sst_tropical_lat: float = 40.0  # e102: latitude where sst_tropical has faded out
     ocean_capacity_polar: float = 0.0  # e97: mixed-layer heat capacity x (1 + this x sin^2 lat): deeper winter mixing poleward
