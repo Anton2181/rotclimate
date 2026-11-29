@@ -422,6 +422,7 @@ class Params:
     pole_frozen_sea: float = 0.0      # e129: weight of winter-frozen sea in the poleward cold-air source (pole_land); 0 = land only
     continental_mean_season: float = 0.0   # e130: continental_mean shift x (1 - this x season index): more in winter, less in summer (0 = year-round)
     continental_mean_season_lag: float = 0.0   # e130: days after the winter solstice of the strongest shift
+    continental_mean_season_lat: float = 0.0  # e159: seasonal cold-pool weight only poleward of this latitude (8-deg ramp); 0 = everywhere
     flux_convergence: float = 0.0     # e17: share of column water brought in by low-level convergence into warm columns (0 = off)
     flux_scale_km: float = 300.0      # e44: scale (km) of the low-level convergence that brings water in (e17 used 300)
     slp_large: float = 0.0            # e5: hPa of low pressure per K of warm anomaly, planetary scale (0 with slp_local 0 = off)

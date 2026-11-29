@@ -1450,7 +1450,14 @@ class ClimateModel:
                         # under them is going and the air off them is mild (western Eurasia, western Canada
                         # 3-7 C too cold in spring). Same annual mean shift, weighted toward the dark months.
                         s_c = -np.cos(2 * np.pi * (d - p.winter_solstice_day - p.continental_mean_season_lag) / p.year_days)
-                        dark = dark * max(1.0 - p.continental_mean_season * s_c, 0.0)
+                        a_c = p.continental_mean_season
+                        if p.continental_mean_season_lat > 0:
+                            # e159: the seasonal cold-pool timing (negative lag: less in spring, more in autumn) belongs
+                            # to the high-latitude snow interiors (Krasnoyarsk spring -6 C, Okhotsk Oct-Dec +4-8 C under
+                            # r64c; observed winds remove neither); at 33-43 N it hurt Anatolia, SE US, Hokkaido.
+                            # Ramp in from continental_mean_season_lat over 8 deg.
+                            a_c = a_c * np.clip((np.abs(lat) - p.continental_mean_season_lat) / (8.0 * self.f_band), 0.0, 1.0)
+                        dark = dark * np.maximum(1.0 - a_c * s_c, 0.0)
                     centre = centre - p.continental_mean * dark * self.pole_land * np.clip(chi, 0.0, 1.0)
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium
