@@ -249,6 +249,7 @@ class Params:
     westerly_winter_sea: bool = False  # e185b: the winter widening x (1 - broad land share): over the oceans and their coasts, not inside continents (Hudson Bay, N Ontario, Greenland stay in cold northerlies)
     westerly_winter_max_lat: float = 90.0  # e185c: the widened winter belt ends no further poleward than this |latitude| (the Icelandic/Aleutian lows sit at 55-63; East Greenland at 69 lies in their easterlies); 90 = no cap
     westerly_winter_upwind_km: float = 0.0  # e185d: with e185b, the land share is the larger of the local one and the one this far upwind (west): a winter storm track widens over open ocean, not downwind of the Greenland ice sheet or the Canadian interior (W37: East Greenland range error 5.6 -> 8.8 C); 0 = local only
+    westerly_winter_polar_fixed: bool = False  # e185e: the polar easterlies keep their unwidened profile (start at the 30-deg belt edge); the widened westerlies only replace them up to the new edge (W37: shifting the whole polar band poleward took East Greenland's winter north-easterlies at 69 N, range error 5.6 -> 10.3 C)
     evap_tau_days: float = 2.0
     land_recycling: float = 0.35      # fraction of land P re-evaporated
     precip_tau_days: float = 6.0      # background rain-out time scale

@@ -961,7 +961,8 @@ class ClimateModel:
         v = np.where(m, 0.15 * uw * np.sin(np.pi * xi), v)
         # polar easterlies
         m = lat >= phi_p
-        xi = np.clip((lat - phi_p) / (30.0 * self.f_band), 0, 1)
+        phi_pe = phi_h + 30.0 * self.f_band if p.westerly_winter_polar_fixed else phi_p    # e185e
+        xi = np.clip((lat - phi_pe) / (30.0 * self.f_band), 0, 1)
         u = np.where(m, -p.polar_speed * np.sin(np.pi * xi), u)
         v = np.where(m, -0.3 * p.polar_speed * np.sin(np.pi * xi), v)
         if np.any(lat < np.minimum(phi_hs, 0.0)):
