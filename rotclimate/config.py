@@ -476,6 +476,8 @@ class Params:
     water_land_friction: float = 0.0  # e62: as e57, but only in the wind that carries water, lifts it over terrain and makes convergence (~850 hPa, little slowed by the ground)
     far_fetch: float = 0.0            # e6: weight of the far-field upwind land share at the domain edge (0 = local land)
     wind_cap: float = 0.0             # e6: m/s ceiling of the temperature-driven wind, soft above half of it (0 = none)
+    snow_soil: float = 0.0           # e175: share of snowfall that waits in the snowpack for melt instead of entering the soil at once; 0 = off
+    frozen_runoff: float = 0.0       # e175: share of snowmelt that runs off while the ground is frozen (30-day air < 0 C)
     soil_bucket_mm: float = 0.0       # e8: soil water a land cell holds for energy-limited evaporation (0 = recent-rain recycling)
     soil_wet_cooling: bool = False    # e8b: wet_cooling judges wetness by the bucket's soil water, not recent rain
     ocean_sink: float = 1.0           # e11: fraction of sea uptake kept when air is moister than the sea's equilibrium (1 = symmetric)

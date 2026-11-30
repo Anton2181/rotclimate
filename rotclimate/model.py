@@ -1338,6 +1338,7 @@ class ClimateModel:
         swe = np.zeros(lat.shape)       # e16: snow on the ground (mm of water)
         dinv = 0.0                      # e128: 2 m inversion offset (diagnostic: snowmelt sees the mixed air)
         ice_slots = ice_seen = None     # e169: last 12 model months of 2 m air (perennial land ice)
+        T_ground = None                 # e175: 30-day running 2 m air (frozen ground)
         self.t_iterations = []
         self.t_converged = []
         self.t_update_max = []
@@ -3475,7 +3476,24 @@ class ClimateModel:
                     A=cell(A_dyn), gain=cell(0.0 if gain is None else gain * DAY), sinkd=cell(0.0 if sink is None else sink * DAY), conv_rate=cell(0.0 if closure is None else closure['conv'] * np.exp(11.4 * (np.minimum(W / np.maximum(Ws, 1e-6), 1.5) - closure['r0'])) * closure['fT'])))
             soilP = soil_keep * soilP + (1 - soil_keep) * P
             if p.soil_bucket_mm > 0:
-                soil_w = np.where(land, np.clip(soil_w + (P - E) * dt_days, 0.0, cap), 0.0)
+                if p.snow_soil > 0 and p.snow_albedo > 0:
+                    # e175: snow lies on the ground until it melts; the soil takes rain at once and snowmelt when it
+                    # comes, and melt on still-frozen ground (30-day air below 0 C) partly runs off (the spring floods
+                    # of the Ob, Volga and Mackenzie). Adding all snowfall to the bucket in winter left the spring soil
+                    # full and wet_cooling took 2-7 C off May-July in the snowy interiors (Middle Volga May -5.9,
+                    # Yukon, Alaska, Alberta -4 to -8 C in Apr-Jun, r66). Same snowfall and melt as the e16 pack below.
+                    snowf = np.clip((1.5 - T_rep) / 3.0, 0.0, 1.0) * p.snow_soil
+                    melt_s = 3.5 * np.maximum(T_rep + dinv, 0.0)
+                    if p.snow_melt_sun > 0:
+                        S_ms = daily_insolation(lat, declination(d, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)
+                        melt_s = melt_s + p.snow_melt_sun * (S_ms / LAND_COUPLING_SREF) * np.clip((T_rep + dinv - p.snow_melt_sun_c) / 3.0, 0.0, 1.0)
+                    melted = np.minimum(swe + snowf * P * dt_days, melt_s * dt_days)
+                    T_ground = T_rep if T_ground is None else T_ground + (T_rep - T_ground) * min(dt_days / 30.0, 1.0)
+                    frozen = np.clip(-T_ground / 2.0, 0.0, 1.0)
+                    inflow = (1.0 - snowf) * P * dt_days + melted * (1.0 - p.frozen_runoff * frozen)
+                    soil_w = np.where(land, np.clip(soil_w + inflow - E * dt_days, 0.0, cap), 0.0)
+                else:
+                    soil_w = np.where(land, np.clip(soil_w + (P - E) * dt_days, 0.0, cap), 0.0)
                 soil_ann = soil_ann + (soil_w - soil_ann) * min(dt_days / p.year_days, 1.0)
                 if p.root_gain > 0:
                     # e114: rain-forest roots reach several metres (Amazon root zones 300-1,000 mm of water;
