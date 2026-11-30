@@ -10872,3 +10872,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - Siberian winter dryness (DJF 2-3 vs 22-25 mm): supply-limited (saturated 2 mm columns). Storm width/Sverdrup screens
   and NEW e174 cold-column saturation all fail (finalist >= 1.015) and leave DJF unchanged. Moisture arrives across the
   west edge: r70 off-map/edge item. calibration/siberiawinter_20261130/.
+- G3 cold spring: NEW e175 (snow waits in the pack, frozen-ground runoff) + e175b (snow counts as wet): T up to -1.4 %
+  but P +1.6 %; best finalist 1.0225. Not adopted. calibration/snowsoil_20261130/. Retry jointly at r70.
