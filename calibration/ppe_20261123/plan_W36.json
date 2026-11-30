@@ -1,0 +1,59 @@
+{
+ "version": 1,
+ "date": "2026-11-30",
+ "policy": "v9",
+ "status": "NEW wave, declared before any W36 result",
+ "why": "NE Siberia winter 12-17 C too warm in r67 (bk_67n_140e Jan +13.6, bk_62n_126e +12.7): no surface inversion (snow_inversion 0). e128+e157+e170 on r67 (i200) gains 2.5 % mean but cools the West Siberian plain (bk_60n_70e 1.19). NEW e176 weights the inversion by depth below surrounding ridges (valley cold pools); screen v1 (inv 16, s 60, basin_m 1000, flat 0.3) finalist 0.9916. Refit the inversion settings jointly.",
+ "method": "scripts/ppe.py: Sobol wave 1 (30 + base), GP emulators; finalist by M3 on the v9 pool over the top 8 by S and points from scripts/finalist_emulate.py (v1 is the fallback, already screened); then dev6, fine28, sentinel vs r67; a declared bank draw and ONE sealed5 run.",
+ "base": "calibration/local_accuracy_20261023/r67_params.json",
+ "base_set": {
+  "snow_inversion_open": 0.5,
+  "snow_inversion_open_km": 200.0
+ },
+ "reference": "output/ppe_20261130/ref67",
+ "reference_name": "r67",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261130/W36",
+ "seed": 20261236,
+ "wave1": 30,
+ "knobs": {
+  "snow_inversion": [
+   8.0,
+   26.0,
+   "lin"
+  ],
+  "snow_inversion_s": [
+   40.0,
+   100.0,
+   "lin"
+  ],
+  "snow_inversion_basin_m": [
+   500.0,
+   1500.0,
+   "lin"
+  ],
+  "snow_inversion_flat": [
+   0.0,
+   0.6,
+   "lin"
+  ],
+  "snow_inversion_basin_km": [
+   200.0,
+   500.0,
+   "lin"
+  ],
+  "snow_inversion_cloud": [
+   0.6,
+   1.0,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r67; pass -> r68",
+ "base_note": "r67 + e170 open-sea gate 0.5 at 200 km (o16b setting); base point has snow_inversion 0 so it equals r67"
+}
