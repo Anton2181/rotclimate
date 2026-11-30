@@ -1002,7 +1002,15 @@ class ClimateModel:
         2009): cross-isobar angle atan(eps / f) from the surface friction (sea
         ~20 deg, land ~45 deg at 40 deg latitude), regular at the equator."""
         p, g = self.p, self.g
-        big = gauss(T_anom, p.slp_scale_km / g.cell_km)
+        if p.cold_dome_share > 0:
+            # e179: a winter cold dome over land is shallow (1-2 km) and ends at the ranges that dam it: the BC
+            # and Yukon interior high does not cross the Coast Mountains, so the coast lies in the Aleutian low
+            # (r68 bc_coast +7.6 hPa in Dec-Feb, winter rain a quarter of observed). That share of the cold land
+            # anomaly makes its pressure over cold_dome_km, not the planetary slp_scale_km.
+            cold = np.where(g.land, np.minimum(T_anom, 0.0), 0.0) * p.cold_dome_share
+            big = gauss(T_anom - cold, p.slp_scale_km / g.cell_km) + gauss(cold, p.cold_dome_km / g.cell_km)
+        else:
+            big = gauss(T_anom, p.slp_scale_km / g.cell_km)
         local = gauss(T_anom, p.slp_local_km / g.cell_km) - big
         pres = -100.0 * (p.slp_large * big + p.slp_local * local)              # Pa
         self.last_pres = pres                                                 # e10: highs dry the column

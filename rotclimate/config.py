@@ -466,6 +466,8 @@ class Params:
     slp_local: float = 0.0            # e5: hPa/K at the boundary-layer scale (sea breezes, heat lows)
     slp_scale_km: float = 2000.0      # e5: smoothing of the planetary-scale pressure
     slp_local_km: float = 150.0       # e5: smoothing of the boundary-layer-scale pressure
+    cold_dome_share: float = 0.0     # e179: share of the cold land anomaly (T* < 0 over land) whose planetary-scale pressure is smoothed over cold_dome_km instead of slp_scale_km: shallow cold domes end at the mountains; 0 = off
+    cold_dome_km: float = 500.0      # e179: smoothing (km) of that share
     bl_drag_ocean: float = 3.5e-5     # e5: boundary-layer friction over sea (1/s)
     bl_drag_land: float = 1.0e-4      # e5: boundary-layer friction over land (1/s)
     divergence_drying: float = 0.0    # e5: rain x exp(-this * low-level divergence index)
