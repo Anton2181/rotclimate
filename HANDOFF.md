@@ -10926,3 +10926,8 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   NEXT: declare and build a new high-latitude sealed bank (fresh seed, land boxes 45-75 deg, none in any pool) before
   testing boreal changes; h20 and the e176-era Feb-Mar work wait for it or for r70.
 - Bank left: B1 61, B2 49, B3 4, B4 1, B5 5 (Antarctic, unusable). Spent: NN..XX.
+- Owner 30 Nov: new high-latitude sealed bank calibration/sealed_bank_hl_20261130 (scripts/make_sealed_bank_hl.py,
+  seed 20261130; 64 boxes H1 45-55 9, H2 55-65 25, H3 65-75 30; draw with bank_draw.py on that dir). YY (H2,H3 x12)
+  retest of h20: S 1.112 FAIL, all from Novaya Zemlya hl_71n_54e (2.7 -> 6.0 C): e180 heats the whole eastern Barents.
+  h20 NOT adopted; r68 stands. r70: decay the inflow heat along its path from the basin entrance.
+  HL bank left: H1 9, H2 19, H3 24. Spent: YY.

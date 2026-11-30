@@ -7,3 +7,12 @@ Sealed XX declared B5,B3 x12, but the 5 B5 boxes left are Antarctic (excluded by
 Lesson: bank_draw skipped excluded boxes; the bank has NO unspent scored box poleward of 48 deg. A new high-latitude
 bank (declared before use) is needed before any boreal/Arctic change can be sealed-tested. h20 stays a component for
 the r70 joint recalibration. lat0 55 versions (g6/g10/g14) failed on Western Europe (North Sea heat -> rain +19 %).
+
+## Retest on the new high-latitude bank: sealed YY FAIL (30 Nov 2026)
+Owner chose a new high-latitude reserve and one retest. calibration/sealed_bank_hl_20261130 (seed 20261130, 64 boxes:
+H1 9, H2 25, H3 30), YY = H2,H3 x12. h20 vs r68: S 1.112, T +7.2 %, P +15.2 %, q05 0.986, q95 1.359 -> FAIL.
+All from one box: hl_71n_54e (Novaya Zemlya) T MAE 2.73 -> 6.04 C, rain loss 0.35 -> 1.16; the other 11 are 0.89-1.00
+(Yukon hl_63n_130w 0.89). Novaya Zemlya lies on the eastern side of the pole-open Barents, so e180 heats it fully;
+on Earth the Atlantic water cools and sinks eastward and that sea freezes in winter. NOT ADOPTED; r68 stands.
+A next version would decay the heat along the inflow path from the basin's equatorward entrance (distance from open
+sea equatorward), not by east-side x pole-openness alone: r70 item.
