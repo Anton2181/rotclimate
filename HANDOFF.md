@@ -10974,3 +10974,5 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 3. Sealed reserve: when the HL bank (H1 9, H2 13, H3 18 left) or the old bank runs short, build and declare a new bank
    (new seed, excluding every box ever used), commit it before drawing.
 4. If the joint recalibration passes all gates: rebuild the atlas, post the new maps in chat, commit and push.
+5. UPDATE (owner, same evening): rebuild the atlas after the NEXT accepted adoption, whatever it is (W38 or another
+   mechanism) — do not wait for the joint recalibration. Post maps, commit, push. (4 still applies afterwards.)
