@@ -10900,4 +10900,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - r68 = r67 + snow_inversion 19.4, snow_inversion_s 40, snow_inversion_cloud 0.6, snow_inversion_open 0.5 (200 km),
   snow_inversion_basin_m 500, snow_inversion_basin_km 209.5, snow_inversion_flat 0.13. r68w = r67w + same.
   Records calibration/ppe_20261123/W36_records/, r68_adoption.json. Ref links output/ppe_20261130/ref68/r68_<part>.
+- M1 transfer r68w vs r67w S97 1.0005 [1.0000, 1.0014] (T +0.001 P +0.000).
 - Bank left: B1 61, B2 49, B3 16, B4 1, B5 5. Spent: NN..WW.
