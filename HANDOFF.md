@@ -10945,3 +10945,7 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   inflow reach, heat-low moisture convergence) next. e182 desert_vent (moisture sink) removes the Saharan excess
   (76 -> 19 mm) but strips W Australia/Mongolia/Algeria (finalist >= 1.027); e182b desert extent does not separate
   them (Algeria > Sahara at 700 km). Open: needs the inflow-reach (circulation) mechanism.
+- After r69: N Norway much improved (bias -1.3..-4.4 C, rain 205 -> 365 of 587). Worst rain boxes now the subpolar N
+  Atlantic coasts (Iceland 244/1192, SE Greenland 177/1163, E Greenland 140/906): model sea frozen around Iceland
+  (WOA +5..+9.5). gateway_lat0 60/58 NEGATIVE (Iceland unchanged, W Europe wetter): the whole subpolar Atlantic lacks
+  overturning heat; basin-scale AMOC term needed (r70). gateway_records/RESULT.md.

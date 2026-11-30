@@ -16,3 +16,10 @@ All from one box: hl_71n_54e (Novaya Zemlya) T MAE 2.73 -> 6.04 C, rain loss 0.3
 on Earth the Atlantic water cools and sinks eastward and that sea freezes in winter. NOT ADOPTED; r68 stands.
 A next version would decay the heat along the inflow path from the basin's equatorward entrance (distance from open
 sea equatorward), not by east-side x pole-openness alone: r70 item.
+
+## After r69: gateway_lat0 60/58 (Iceland) — NEGATIVE (30 Nov 2026)
+Iceland bk_64n_19w: model sea -1.5 C all year (WOA +5..+9.5), rain 244 vs 1192 mm; SE/E Greenland 177/1163, 140/906.
+Lowering gateway_lat0 to 60/58 (and 60 at 30 K): finalist 1.0361 / 1.0672 / 1.0493. Iceland unchanged (an island with
+land on both sides is not an "eastern basin side"); W Europe rain 1021 -> 1199-1349 (obs 875), British Isles wetter, and
+N Norway worse (the entrance moved). The subpolar North Atlantic as a whole (the Irminger/North Atlantic Current, AMOC
+heat) is too cold; needs a basin-scale overturning term, not the east-side gateway. r70 item.
