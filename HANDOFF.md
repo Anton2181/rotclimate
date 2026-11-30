@@ -10904,3 +10904,6 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - Bank left: B1 61, B2 49, B3 16, B4 1, B5 5. Spent: NN..WW.
 - e177 permafrost_evap (wet_cooling x frozen share of slow ground air) NEGATIVE on r68: best finalist 1.0241; rain worse
   (less recycling), Arctic Canada too warm. calibration/permafrost_20261130/. NE Siberia summer cold stays open.
+- e178/e178b dry sub-cloud layer (subcloud_dry_bl_m, subcloud_dry_annual) NEGATIVE on r68: best finalist 1.0059; it
+  delays savanna/Amazon-fringe onset. Sahel rain too early/too far north (May onset, 21-22 N Jul-Sep rain) is a
+  rain-belt position problem. calibration/drylayer_20261130/.
