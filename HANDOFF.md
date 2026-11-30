@@ -10977,3 +10977,6 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 5. UPDATE (owner, same evening, supersedes 2 and 4): after W38 is gated (adopted as r70 if it passes), go straight to
    the FULL joint recalibration (no separate Sahel / Iceland attempts; their knobs join the joint fit), and once that
    is accepted, rebuild the atlas, post maps, commit, push.
+6. UPDATE (owner): at least ONE more mechanism must be adopted (r70) before the joint recalibration. If W38 fails,
+   keep trying other mechanisms (Sahel/Sahara rain reach, Iceland/Greenland coastal rain, BC winter westerlies with a
+   winter-ice-aware fetch, ...) through the normal gates until one passes; then the joint recalibration, then the atlas.
