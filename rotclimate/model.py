@@ -865,6 +865,11 @@ class ClimateModel:
             # e185b: only over the oceans (Aleutian/Icelandic lows); the continents keep their winter northerlies
             # (e185 alone warmed Hudson Bay, N Ontario and East Greenland 17-24 %)
             lb = self.land_broad if self.land_broad is not None else ndi.gaussian_filter(self.g.land.astype(float), 1500.0 / self.g.cell_km, mode="nearest")
+            if p.westerly_winter_upwind_km > 0:
+                # e185d: the land share upwind (west; east if retrograde), not just around the cell
+                th = np.radians(p.north_bearing)
+                L = (p.westerly_winter_upwind_km / self.g.cell_km) * (-1.0 if p.retrograde else 1.0)
+                lb = np.maximum(lb, ndi.shift(lb, (L * np.sin(th), L * np.cos(th)), order=1, mode="nearest"))
             wid = wid * (1.0 - lb)
         phi_p = phi_h + (30.0 + wid) * self.f_band
         if p.westerly_winter_max_lat < 90.0 and np.any(wid > 0):
