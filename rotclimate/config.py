@@ -291,6 +291,8 @@ class Params:
     subcloud_evaporation: float = 0.0  # e2: rain evaporating below the cloud base: x exp(-this * z_LCL / 3 km)
     subcloud_dry_bl_m: float = 0.0   # e178: extra sub-cloud depth (m) over hot dry land (dry soil x clip((T - 20) / 10)): the 4-5 km desert mixed layer evaporates the rain of shallow heat-low ascent; 0 = off
     subcloud_dry_annual: bool = False  # e178b: use the one-year running soil water (deserts, not savannas before their rains)
+    arid_rain_cut: float = 0.0       # e181: large-scale (dynamic) rain over land x (1 - this x clip((arid_rain_mm - model one-year rain) / arid_rain_mm, 0, 1)): shallow heat-low ascent over deserts does not rain; 0 = off
+    arid_rain_mm: float = 300.0      # e181: one-year model rain (mm/yr) below which the cut grows
     land_coupling_insolation: float = 0.0  # e2: land air coupling x (sunshine / 480 W m-2)^this (+ 1/30 d)
     ebm_land: str = "uniform"         # planet's land by latitude: uniform 30 %, or "earth" (Earth mode)
     wet_sun: float = 0.0              # e69: K of land cooling per unit of soil wetness above wet_sun_ref at 480 W m-2 of sunshine (drier: warming)

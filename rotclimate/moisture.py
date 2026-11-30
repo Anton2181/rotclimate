@@ -21,6 +21,8 @@ def rain_coefficient(W, saturation, dynamics, instability, rh_threshold, tau_day
         d = np.sqrt(3.0) * spread
         gate = (g(rh - d) + 4.0 * gate + g(rh + d)) / 6.0
     rate = dynamics * gate * instability / (tau_days * DAY)
+    if closure is not None and closure.get("arid") is not None:
+        rate = rate * closure["arid"]                 # e181: no large-scale rain from desert heat-low ascent
     if closure is not None:
         # physics e2: convective rain rising exponentially with column relative
         # humidity, P = conv * exp(11.4 (r - r0)) * fT mm/day (Bretherton et al.

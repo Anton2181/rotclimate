@@ -1373,6 +1373,7 @@ class ClimateModel:
         # keep the land evaporating at full rate for longer instead of diluting the same water over a deeper store.
         capb = p.soil_bucket_mm if p.root_abs_beta else cap
         rain_ann = None                 # e114: running one-year mean rain (mm/day)
+        rain_yr = None                  # e181: running one-year mean rain (mm/day), always kept when e181 is on
         swe = np.zeros(lat.shape)       # e16: snow on the ground (mm of water)
         dinv = 0.0                      # e128: 2 m inversion offset (diagnostic: snowmelt sees the mixed air)
         ice_slots = ice_seen = None     # e169: last 12 model months of 2 m air (perennial land ice)
@@ -3145,6 +3146,13 @@ class ClimateModel:
             if p.convective_rain > 0 or p.subcloud_evaporation > 0:     # physics e2 rain closure
                 closure = dict(conv=p.convective_rain, r0=p.convective_rh, evap=p.subcloud_evaporation, T=T,
                                fT=np.clip((T_col - 15.0) / 10.0, 0.0, 1.0))
+                if p.arid_rain_cut > 0 and rain_yr is not None:
+                    # e181: over deserts the heat low's ascent is shallow and capped by the dry layer above; it
+                    # carries no large-scale rain (r68: 13-33 mm/month at 21-22 N in the Sahara Jul-Sep, Sahel May
+                    # onset). Desert = the model's own one-year rain below arid_rain_mm: a savanna's dry season
+                    # (e178's soil gate harmed Zambia, the S Amazon, N Australia) is not a desert.
+                    arid = np.clip((p.arid_rain_mm - rain_yr * p.year_days) / p.arid_rain_mm, 0.0, 1.0)
+                    closure['arid'] = np.where(g.land, 1.0 - p.arid_rain_cut * arid, 1.0)
                 if p.subcloud_dry_bl_m > 0 and p.soil_bucket_mm > 0:
                     # e178: over hot dry ground the afternoon mixed layer reaches 4-5 km (Sahara, Arabia, Thar): rain
                     # from the shallow heat-low ascent falls through it and evaporates (virga). The column-RH cloud
@@ -3544,6 +3552,8 @@ class ClimateModel:
                     Teq=cell(T_eq), Tsl=cell(Tsl), SST=cell(SST), chi=cell(0.0 if chi is None else chi),
                     A=cell(A_dyn), gain=cell(0.0 if gain is None else gain * DAY), sinkd=cell(0.0 if sink is None else sink * DAY), conv_rate=cell(0.0 if closure is None else closure['conv'] * np.exp(11.4 * (np.minimum(W / np.maximum(Ws, 1e-6), 1.5) - closure['r0'])) * closure['fT'])))
             soilP = soil_keep * soilP + (1 - soil_keep) * P
+            if p.arid_rain_cut > 0:
+                rain_yr = P.copy() if rain_yr is None else rain_yr + (P - rain_yr) * min(dt_days / p.year_days, 1.0)
             if p.permafrost_evap > 0:
                 T_pf = T_rep if T_pf is None else T_pf + (T_rep - T_pf) * min(dt_days / p.permafrost_lag_days, 1.0)
             if p.soil_bucket_mm > 0:
