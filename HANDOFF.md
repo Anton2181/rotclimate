@@ -10869,3 +10869,6 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   chi_far direction-free). Needs directional off-map ocean at r70.
 - e173 basin heat (open-sea share -> SST) NEGATIVE: best finalist 1.021; warms E Greenland/Bering cold coasts and W
   Europe. calibration/basinheat_20261130/. Nordic warmth needs a directional ocean-heat (overturning) term at r70.
+- Siberian winter dryness (DJF 2-3 vs 22-25 mm): supply-limited (saturated 2 mm columns). Storm width/Sverdrup screens
+  and NEW e174 cold-column saturation all fail (finalist >= 1.015) and leave DJF unchanged. Moisture arrives across the
+  west edge: r70 off-map/edge item. calibration/siberiawinter_20261130/.
