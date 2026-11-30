@@ -3142,6 +3142,16 @@ class ClimateModel:
                 # Ganges plain in July) converges over 1,000 km and more
                 cv = np.clip(-ndi.gaussian_filter(div, p.flux_scale_km / g.cell_km), 0.0, FLUX_DIV_MAX)
                 gain = p.flux_convergence * cv * np.clip((T_col - 15.0) / 10.0, 0.0, 1.0)
+            if p.desert_vent > 0 and rain_yr is not None:
+                # e182: over a hot desert the afternoon mixed layer reaches 4-5 km and hands the column's water to the
+                # easterly flow aloft (the Saharan Air Layer leaves for the Atlantic): it is exported, not rained.
+                # The Saharan rain is supply-limited (e181: a 90 % rain-rate cut removed only 25 %), so the moisture
+                # itself must go. Desert = the model's own one-year rain below arid_rain_mm, in hot air.
+                arid182 = np.clip((p.arid_rain_mm - rain_yr * p.year_days) / p.arid_rain_mm, 0.0, 1.0)
+                if p.arid_rain_hot_c > -90:
+                    arid182 = arid182 * np.clip((T - p.arid_rain_hot_c) / 8.0, 0.0, 1.0)
+                vent = np.where(g.land, p.desert_vent * arid182 / DAY, 0.0)
+                sink = vent if sink is None else sink + vent
             closure = None
             if p.convective_rain > 0 or p.subcloud_evaporation > 0:     # physics e2 rain closure
                 closure = dict(conv=p.convective_rain, r0=p.convective_rh, evap=p.subcloud_evaporation, T=T,
@@ -3556,7 +3566,7 @@ class ClimateModel:
                     Teq=cell(T_eq), Tsl=cell(Tsl), SST=cell(SST), chi=cell(0.0 if chi is None else chi),
                     A=cell(A_dyn), gain=cell(0.0 if gain is None else gain * DAY), sinkd=cell(0.0 if sink is None else sink * DAY), conv_rate=cell(0.0 if closure is None else closure['conv'] * np.exp(11.4 * (np.minimum(W / np.maximum(Ws, 1e-6), 1.5) - closure['r0'])) * closure['fT'])))
             soilP = soil_keep * soilP + (1 - soil_keep) * P
-            if p.arid_rain_cut > 0:
+            if p.arid_rain_cut > 0 or p.desert_vent > 0:
                 rain_yr = P.copy() if rain_yr is None else rain_yr + (P - rain_yr) * min(dt_days / p.year_days, 1.0)
             if p.permafrost_evap > 0:
                 T_pf = T_rep if T_pf is None else T_pf + (T_rep - T_pf) * min(dt_days / p.permafrost_lag_days, 1.0)

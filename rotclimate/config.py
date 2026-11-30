@@ -294,6 +294,7 @@ class Params:
     arid_rain_cut: float = 0.0       # e181: large-scale (dynamic) rain over land x (1 - this x clip((arid_rain_mm - model one-year rain) / arid_rain_mm, 0, 1)): shallow heat-low ascent over deserts does not rain; 0 = off
     arid_rain_mm: float = 300.0      # e181: one-year model rain (mm/yr) below which the cut grows
     arid_rain_hot_c: float = -99.0   # e181b: the cut only where the air is above this (C), full 8 C warmer: hot deserts (frontal rain of cold dry lands kept); -99 = off
+    desert_vent: float = 0.0         # e182: column moisture sink (per day) over hot deserts (model one-year rain < arid_rain_mm, air above arid_rain_hot_c; -99 = no heat gate): the deep dry mixed layer lifts water into the easterly export aloft (the Saharan Air Layer); 0 = off
     land_coupling_insolation: float = 0.0  # e2: land air coupling x (sunshine / 480 W m-2)^this (+ 1/30 d)
     ebm_land: str = "uniform"         # planet's land by latitude: uniform 30 %, or "earth" (Earth mode)
     wet_sun: float = 0.0              # e69: K of land cooling per unit of soil wetness above wet_sun_ref at 480 W m-2 of sunshine (drier: warming)
