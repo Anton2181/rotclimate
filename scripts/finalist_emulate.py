@@ -8,7 +8,7 @@ knobs=list(plan['knobs']); lo=np.array([plan['knobs'][k][0] for k in knobs]); hi
 X=[];Y=[];Sv=[];names=None
 for d in sorted(runs.iterdir()):
     if d.name=='w1_base' or not (d/'candidate_params.json').exists(): continue
-    try: R,C=paired(d,'r65',None,PARTS)
+    try: R,C=paired(d,plan.get('reference_name','r65'),None,PARTS)
     except Exception as e: continue
     p=json.load(open(d/'candidate_params.json'))
     names=names or sorted(R)
