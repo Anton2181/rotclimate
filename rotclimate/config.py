@@ -134,6 +134,10 @@ class Params:
     gateway_lat1: float = 80.0       # e180: |latitude| where it ends
     gateway_path_km: float = 0.0     # e180b: the inflow heat fades as exp(-distance / this) from the basin entrance (open sea equatorward of gateway_lat0): the Atlantic water cools and sinks on its way east (Novaya Zemlya froze over in sealed YY); 0 = off
     gateway_entry_share: float = 0.6  # e180b: sea share (Gaussian, gateway_km/2) that marks open sea at the entrance
+    subpolar_heat: float = 0.0       # e183: K of overturning heat in the OPEN subpolar sea (pole-open basins, beyond subpolar_offshore_km from land, |lat| subpolar_lat0..subpolar_lat1, fading from the basin entrance as e180b); coasts keep their own currents; 0 = off
+    subpolar_offshore_km: float = 200.0  # e183: distance from land (km) for the full weight (none at the coast)
+    subpolar_lat0: float = 52.0      # e183: |latitude| where it starts (full 6 deg poleward)
+    subpolar_lat1: float = 72.0      # e183: |latitude| where it ends
     subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
     subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)

@@ -1293,6 +1293,34 @@ class ClimateModel:
                     else:
                         self._gateway_w = self._gateway_w * 0.0
             cur = cur + p.gateway_heat * self._gateway_w
+        if p.subpolar_heat > 0:
+            # e183: the overturning carries Atlantic heat across the whole open subpolar basin that connects to the
+            # polar sea (the Irminger and Iceland seas run +5..+9 C; r69 froze the sea round Iceland at -1.5 and
+            # Iceland and SE Greenland got a fifth of their rain). Open water only, beyond subpolar_offshore_km
+            # from land, so the cold coastal currents (East Greenland, Labrador) stay; basins closed poleward
+            # (Gulf of Alaska, Bering, Hudson) get none; fades from the basin entrance (Novaya Zemlya, sealed YY).
+            if getattr(self, '_subpolar_w', None) is None:
+                g = self.g
+                sea_f = (~g.land).astype(float)
+                r = p.gateway_km / g.cell_km
+                share = ndi.gaussian_filter(sea_f, r / 2.0, mode="nearest")
+                drow = np.sign(np.nanmean(np.gradient(np.asarray(g.lat, float), axis=0))) or 1.0
+                north = ndi.shift(share, (-drow * r, 0.0), order=1, mode="nearest")
+                south = ndi.shift(share, (drow * r, 0.0), order=1, mode="nearest")
+                pole = np.where(lat >= 0, north, south)
+                openp = np.clip((pole - p.gateway_share) / max(1.0 - p.gateway_share, 1e-6), 0.0, 1.0)
+                al = np.abs(lat)
+                bands = np.clip((al - p.subpolar_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.subpolar_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
+                off = np.clip(ndi.distance_transform_edt(~g.land) * g.cell_km / p.subpolar_offshore_km, 0.0, 1.0)
+                w = np.where(g.land, 0.0, openp * bands * off)
+                if p.gateway_path_km > 0:
+                    entry = (~g.land) & (al < (p.subpolar_lat0 + 6.0) * fb) & (share >= p.gateway_entry_share)
+                    if entry.any():
+                        w = w * np.exp(-ndi.distance_transform_edt(~entry) * g.cell_km / p.gateway_path_km)
+                    else:
+                        w = w * 0.0
+                self._subpolar_w = w
+            cur = cur + p.subpolar_heat * self._subpolar_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
         if p.sea_winter_mixing > 0:
             # e19: a sea cooled from above turns over: the dense cold surface
