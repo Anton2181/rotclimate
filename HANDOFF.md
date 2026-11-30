@@ -10907,10 +10907,12 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - e178/e178b dry sub-cloud layer (subcloud_dry_bl_m, subcloud_dry_annual) NEGATIVE on r68: best finalist 1.0059; it
   delays savanna/Amazon-fringe onset. Sahel rain too early/too far north (May onset, 21-22 N Jul-Sep rain) is a
   rain-belt position problem. calibration/drylayer_20261130/.
-- LEAD (not started): mountain-dammed cold air in the diagnosed pressure. bc_coast rain season inverted since <= r52
+- LEAD tested NEGATIVE (e179, calibration/colddome_20261130): mountain-dammed cold air in the diagnosed pressure. bc_coast rain season inverted since <= r52
   (r68 Jan-Mar 24-30 vs obs 86-128 mm, peak Aug-Sep; 738 vs 1281 mm/yr): winter column saturated but only 5-7 mm (cold),
   model pressure over the coast +7.6 hPa in Dec-Feb (British Isles -8: Icelandic low right). pressure_wind() smooths T*
   over slp_scale_km, so the cold BC/Yukon interior high spreads across the Coast Mountains; on Earth the range dams the
   shallow cold pool and the coast sits in the Aleutian low. Same family likely: N Norway (bk_69n_20e -6 C all year),
   Chile (257 vs 489 mm). Candidate e179: weight land T* in the pressure by clip(1 - ridge-above-cell / cold-pool depth)
   seen from the sea side, or a barrier-aware smoothing. Earth-legal (model terrain + model T only).
+  e179 lowered the coast's winter pressure but left its rain unchanged and moved winds everywhere (best finalist 1.071).
+  The limit is the cold, 5-7 mm winter coastal column (r70: column temperature / Pacific supply).
