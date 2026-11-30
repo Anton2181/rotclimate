@@ -10938,4 +10938,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   sentinel 0.9989, sealed ZZ (high-latitude bank H2/H3 x12) S 0.9915 q05 0.973 PASS (10 boxes unchanged; W Alaska
   hl_63n_159w 0.869 with rain better and T worse; overall T +0.9 %, P -2.6 %).
 - Records calibration/ppe_20261123/gateway_records/, r69_adoption.json. Ref links output/ppe_20261130/ref69/r69_<part>.
+- M1 transfer r69w vs r68w S97 0.9994 [0.9981, 1.0000] (T -0.001 P -0.000).
 - HL bank left: H1 9, H2 13, H3 18. Spent: YY ZZ. Next adoption is r70 = the full recalibration.
