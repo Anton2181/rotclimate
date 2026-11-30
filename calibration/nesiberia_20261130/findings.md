@@ -19,3 +19,13 @@ Candidate separators tested and rejected:
   distance to winter-open sea (WOA18 min SST > -0.5): no relation (Altai 2000 km +7.7, Yakutia 1200-1600 km -10..-15).
 Next lead: an east-Siberian-High winter term (a world-legal anticyclone strength from the model's own winter cold
 pool over the largest landmass), or leave to the r70 joint refit. Not a transferable gain for small world maps.
+
+## Sea-side follow-ups (30 Nov 2026), all no adoption
+Model seas on NE Siberian maps are far too warm (Laptev map Aug 14.2 C vs WOA 4.0, Nov 7.5 vs -0.4; Okhotsk Oct-Dec
++4..+6 C; Anadyr never freezes). Sources: e180 gateway heat (+3 C on the Laptev map: gateway_lat0 64 x f_band 1.14 = 73 N,
+so the Laptev Sea is its own "entrance") and the enclosed-sea land pull (Tl over the sea 36.8 C in August).
+New terms, all default off: e187 chi_ice (frozen sea as land in chi; Bering boxes < 0.1 C, Baffin better, Ungava worse),
+e188 inland_sea_polar_lat (no land effect), e189 gateway_sea_path / e189b gateway_entry_eq (0.5 zeroes the Laptev weight).
+BUT the scored land does not respond to those sea temperatures: bk_67n_140e T mae 5.27 with gateway_heat 0, 45 or 90
+(N Norway 6.09 -> 2.43 between 0 and 90). Screen e189b q4/q5 vs r69: S142 1.0000 exactly. The sea warmth is not what
+keeps Yakutia/Kolyma warm; the cause is on the land side (continental winter cold at 60-67 N).
