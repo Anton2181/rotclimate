@@ -10949,3 +10949,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   Atlantic coasts (Iceland 244/1192, SE Greenland 177/1163, E Greenland 140/906): model sea frozen around Iceland
   (WOA +5..+9.5). gateway_lat0 60/58 NEGATIVE (Iceland unchanged, W Europe wetter): the whole subpolar Atlantic lacks
   overturning heat; basin-scale AMOC term needed (r70). gateway_records/RESULT.md.
+- e183 subpolar_heat (offshore overturning heat) NEGATIVE: Iceland rain 244 -> 267 at most (obs 1191); British Isles /
+  W Europe much wetter. The Iceland/Greenland deficit is storm/orographic rain on steep coasts, not sea moisture.

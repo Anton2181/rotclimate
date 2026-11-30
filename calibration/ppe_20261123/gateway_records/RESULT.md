@@ -23,3 +23,11 @@ Lowering gateway_lat0 to 60/58 (and 60 at 30 K): finalist 1.0361 / 1.0672 / 1.04
 land on both sides is not an "eastern basin side"); W Europe rain 1021 -> 1199-1349 (obs 875), British Isles wetter, and
 N Norway worse (the entrance moved). The subpolar North Atlantic as a whole (the Irminger/North Atlantic Current, AMOC
 heat) is too cold; needs a basin-scale overturning term, not the east-side gateway. r70 item.
+
+## e183 offshore subpolar heat — NEGATIVE (30 Nov 2026, base r69)
+subpolar_heat 4/8/12 (open sea > 200 km offshore, pole-open, 52-72 deg, fading from a 58 deg entrance): finalist
+1.0161 / 1.0467 / 1.0886. Iceland rain barely moves (244 -> 251/259/267, obs 1191) though its air warms (-4.7 -> -3.4
+C); SE Greenland 176 -> 212 (obs 1162); British Isles 1154 -> 1268-1555 (obs 1082), W Europe 1021 -> 1090-1239 (obs
+875). The Iceland/Greenland rain deficit is NOT sea-moisture limited: it is the storm/orographic rain on steep coasts
+(model dyn and rh at Iceland moderate, Ws 5-15 mm). Next lead: orographic lift from the storm-track wind on steep
+coasts (e34 subgrid_orographic / e3 crest cap) at high latitude. Not adopted; code default off.
