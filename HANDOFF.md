@@ -10884,6 +10884,7 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - r67 = r66 + snow_soil 0.30, frozen_runoff 0.0, snow_wet 0.02, wet_cooling 0.36 (was 0.4257), wet_cooling_cap 5.83
   (was 8.0), soil_bucket_mm 67.32 (was 69.24). r67w = r66w + same. Records calibration/ppe_20261123/W35_records/,
   calibration/local_accuracy_20261023/r67_adoption.json. Ref links: output/ppe_20261130/ref67/r67_<part>.
+- M1 transfer r67w vs r66w S97 0.9938 [0.9905, 0.9970] (T -1.5 %): the gain carries to the world-legal model.
 - Bank left: B1 61, B2 57, B3 16, B4 1, B5 9. Spent: NN OO PP QQ RR SS TT UU VV.
 - Remaining worst pool boxes: bk_62n_126e (Yakutia), Arctic Canada bk_66n_85w / bk_68n_93w (+4..+6 C warm bias, winter).
   Next numbers: r68, r69; r70 = full recalibration (off-map/edge items above).
