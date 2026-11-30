@@ -10964,3 +10964,13 @@ Transfer (world-legal M1) cumulative since the 28 Nov Earth-only finding, r64b->
 ## NE Siberia winter warm bias: diagnosed, no fix (30 Nov 2026) — calibration/nesiberia_20261130/findings.md
 Range 8-15 C too small in Yakutia (model ~41-45 C vs obs 50-57); amplitude knobs help Yakutia but hurt Mackenzie and
 Mongolia; west fetch (any length) and distance to winter-open sea do not separate them. Parked for r70 / a Siberian-High term.
+
+## OWNER DECISIONS (30 Nov 2026, before overnight run) — standing, do not re-ask
+1. Numbering: any adoption takes the next free number (a mechanism passing before the joint recalibration becomes r70;
+   the full joint recalibration takes whatever number is next when it starts).
+2. Order: finish W38 (continental refit, NE Siberia) through gates; then ONE attempt each at Sahel/Sahara rain reach and
+   Iceland/Greenland coastal rain; then start the full joint recalibration (all settings incl. planetary params, off-map
+   land, rivers; parked e185 b-e, e184, e187-e190 as free knobs).
+3. Sealed reserve: when the HL bank (H1 9, H2 13, H3 18 left) or the old bank runs short, build and declare a new bank
+   (new seed, excluding every box ever used), commit it before drawing.
+4. If the joint recalibration passes all gates: rebuild the atlas, post the new maps in chat, commit and push.
