@@ -10960,3 +10960,7 @@ Details calibration/ppe_20261123/W37_records/RESULT.md. Best obj 1.0185 (e185e c
 Ungava/NWT/Baffin lose 6-13 %; no land-share fade separates them (Hudson Bay is open water in the mask). Code committed,
 all off by default: e185 width, e185b sea, e185c max_lat, e185d upwind_km, e185e polar_fixed. Candidate free knobs for r70.
 Transfer (world-legal M1) cumulative since the 28 Nov Earth-only finding, r64b->r69: 0.9614 (-3.9 %), mostly r64c-e.
+
+## NE Siberia winter warm bias: diagnosed, no fix (30 Nov 2026) — calibration/nesiberia_20261130/findings.md
+Range 8-15 C too small in Yakutia (model ~41-45 C vs obs 50-57); amplitude knobs help Yakutia but hurt Mackenzie and
+Mongolia; west fetch (any length) and distance to winter-open sea do not separate them. Parked for r70 / a Siberian-High term.
