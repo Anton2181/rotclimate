@@ -860,7 +860,13 @@ class ClimateModel:
         phi_h = (p.hadley_edge + p.hadley_shift * s) * hr
         # e185: in winter the westerlies reach further poleward (r69: 2.9 m/s at 55 N in January and polar easterlies
         # from 57.6 N, so the BC coast had offshore winter winds and a quarter of its winter rain)
-        phi_p = phi_h + (30.0 + p.westerly_winter_width * max(-s, 0.0)) * self.f_band
+        wid = p.westerly_winter_width * max(-s, 0.0)
+        if p.westerly_winter_sea and wid > 0:
+            # e185b: only over the oceans (Aleutian/Icelandic lows); the continents keep their winter northerlies
+            # (e185 alone warmed Hudson Bay, N Ontario and East Greenland 17-24 %)
+            lb = self.land_broad if self.land_broad is not None else ndi.gaussian_filter(self.g.land.astype(float), 1500.0 / self.g.cell_km, mode="nearest")
+            wid = wid * (1.0 - lb)
+        phi_p = phi_h + (30.0 + wid) * self.f_band
         u = np.zeros_like(lat)
         v = np.zeros_like(lat)
         # northern trades (e4b: weaker over big land masses in summer, where

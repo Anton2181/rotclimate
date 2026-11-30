@@ -246,6 +246,7 @@ class Params:
     column_upwind: float = 0.0       # e184: share of the column temperature taken from the sea-level air column_upwind_km upwind (along the smoothed surface wind) instead of the all-round average: the BC coast column is Pacific air in winter, not the interior; 0 = off
     column_upwind_km: float = 500.0  # e184: how far upwind (km)
     westerly_winter_width: float = 0.0  # e185: degrees the westerly belt reaches further poleward in its own winter (the polar easterlies shrink; the Aleutian and Icelandic lows sit at 55-60 deg): 0 = off (belt 30 deg wide all year)
+    westerly_winter_sea: bool = False  # e185b: the winter widening x (1 - broad land share): over the oceans and their coasts, not inside continents (Hudson Bay, N Ontario, Greenland stay in cold northerlies)
     evap_tau_days: float = 2.0
     land_recycling: float = 0.35      # fraction of land P re-evaporated
     precip_tau_days: float = 6.0      # background rain-out time scale
