@@ -37,6 +37,8 @@ def rain_coefficient(W, saturation, dynamics, instability, rh_threshold, tau_day
             rate = rate + conv_mm / (np.maximum(W, 0.1) * DAY)
         if closure["evap"] > 0:
             z_lcl = (20.0 + closure["T"] / 5.0) * (100.0 - 100.0 * np.clip(rh, 0.0, 1.0))
+            if closure.get("z_extra") is not None:
+                z_lcl = z_lcl + closure["z_extra"]      # e178: deep dry desert mixed layer
             rate = rate * np.exp(-closure["evap"] * np.maximum(z_lcl, 0.0) / 3000.0)
     # The supersaturation term is zero at RH=0; avoid the legacy 0/0 there.
     overflow = np.divide(np.maximum(rh - 1, 0), rh, out=np.zeros_like(rh), where=rh > 0)

@@ -3107,6 +3107,13 @@ class ClimateModel:
             if p.convective_rain > 0 or p.subcloud_evaporation > 0:     # physics e2 rain closure
                 closure = dict(conv=p.convective_rain, r0=p.convective_rh, evap=p.subcloud_evaporation, T=T,
                                fT=np.clip((T_col - 15.0) / 10.0, 0.0, 1.0))
+                if p.subcloud_dry_bl_m > 0 and p.soil_bucket_mm > 0:
+                    # e178: over hot dry ground the afternoon mixed layer reaches 4-5 km (Sahara, Arabia, Thar): rain
+                    # from the shallow heat-low ascent falls through it and evaporates (virga). The column-RH cloud
+                    # base alone put it near 1.4 km, and r68 rained 13-33 mm/month at 21-22 N in the Sahara in Jul-Sep
+                    # (observed 0-6), and the Sahel monsoon started in May. Dry share of the soil bucket x heat.
+                    dry_s = 1.0 - np.clip(soil_w / (0.75 * capb), 0.0, 1.0)
+                    closure['z_extra'] = np.where(g.land, p.subcloud_dry_bl_m * dry_s * np.clip((T - 20.0) / 10.0, 0.0, 1.0), 0.0)
                 if p.convective_descent > 0 and p.monsoon_descent > 0:
                     closure['conv'] = p.convective_rain * (1.0 - p.convective_descent * descent_cap)      # e94
                 if omega_cap is not None:
