@@ -3150,6 +3150,12 @@ class ClimateModel:
                 arid182 = np.clip((p.arid_rain_mm - rain_yr * p.year_days) / p.arid_rain_mm, 0.0, 1.0)
                 if p.arid_rain_hot_c > -90:
                     arid182 = arid182 * np.clip((T - p.arid_rain_hot_c) / 8.0, 0.0, 1.0)
+                if p.desert_vent_share > 0:
+                    # e182b: only inside a hot desert thousands of km wide (the Sahara, Arabia) does the mixed layer
+                    # reach the easterly export aloft; e182 alone dried the W Australian desert, the Gobi and the
+                    # Algerian margin, whose hot-season rain is real
+                    wide = gauss(np.where(g.land, arid182, 0.0), p.desert_vent_km / g.cell_km)
+                    arid182 = arid182 * np.clip((wide - p.desert_vent_share) / max(1.0 - p.desert_vent_share, 1e-6), 0.0, 1.0)
                 vent = np.where(g.land, p.desert_vent * arid182 / DAY, 0.0)
                 sink = vent if sink is None else sink + vent
             closure = None
