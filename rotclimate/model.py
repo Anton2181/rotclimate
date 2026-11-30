@@ -867,6 +867,10 @@ class ClimateModel:
             lb = self.land_broad if self.land_broad is not None else ndi.gaussian_filter(self.g.land.astype(float), 1500.0 / self.g.cell_km, mode="nearest")
             wid = wid * (1.0 - lb)
         phi_p = phi_h + (30.0 + wid) * self.f_band
+        if p.westerly_winter_max_lat < 90.0 and np.any(wid > 0):
+            # e185c: the widening stops at the lows (e185b dried East Greenland at 69 N with offshore westerlies)
+            phi_p0 = phi_h + 30.0 * self.f_band
+            phi_p = np.maximum(phi_p0, np.minimum(phi_p, p.westerly_winter_max_lat * self.f_band))
         u = np.zeros_like(lat)
         v = np.zeros_like(lat)
         # northern trades (e4b: weaker over big land masses in summer, where
