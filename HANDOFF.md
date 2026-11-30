@@ -10916,3 +10916,13 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   seen from the sea side, or a barrier-aware smoothing. Earth-legal (model terrain + model T only).
   e179 lowered the coast's winter pressure but left its rain unchanged and moved winds everywhere (best finalist 1.071).
   The limit is the cold, 5-7 mm winter coastal column (r70: column temperature / Pacific supply).
+
+## e180 gateway heat (30 Nov 2026): h20 passes finalist/dev6/fine28/sentinel, sealed XX uninformative -> not adopted
+- NEW e180 (gateway_heat/_km/_share/_side/_lat0/_lat1): ocean heat on the eastern side of high-latitude basins open to
+  the pole (Norwegian/Barents inflow). r68 froze the sea off N Norway Jan-Apr (WOA +2..+3). h20 (20 K, lat0 64):
+  finalist 0.9871, dev6 0.9865, fine28 1.0002, sentinel 0.9984; N Norway Jan -9.5 -> about -6 C at strength 10.
+- Sealed XX: the B5 boxes left are Antarctic (v9-excluded), so the draw was all B3 (inactive): S 1.0, q05 1.0 FAIL.
+  calibration/ppe_20261123/gateway_records/. BANK: no unspent scored box poleward of 48 deg (B4 1 box at 47.5).
+  NEXT: declare and build a new high-latitude sealed bank (fresh seed, land boxes 45-75 deg, none in any pool) before
+  testing boreal changes; h20 and the e176-era Feb-Mar work wait for it or for r70.
+- Bank left: B1 61, B2 49, B3 4, B4 1, B5 5 (Antarctic, unusable). Spent: NN..XX.
