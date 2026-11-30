@@ -1517,6 +1517,12 @@ class ClimateModel:
                     # (chi below 0.5) is unchanged.
                     ramp = np.clip((np.abs(lat) - p.continentality_lat) / (20.0 * self.f_band), 0.0, 1.0)
                     amp = 1.0 + p.continentality * (np.minimum(chi - 0.5, 0.0) + ramp * np.maximum(chi - 0.5, 0.0))
+                if p.continentality_highland_m > 0:
+                    # e190: highland basins already swing as wide as observed; fade the continental widening there
+                    if getattr(self, '_e122_hs', None) is None:
+                        self._e122_hs = ndi.gaussian_filter(np.where(g.land, g.elev, 0.0), 150.0 / g.cell_km, mode="nearest")
+                    hf = np.clip(1.0 - (self._e122_hs - p.continentality_highland_m) / 1000.0, 0.0, 1.0)
+                    amp = 1.0 + np.minimum(amp - 1.0, 0.0) + hf * np.maximum(amp - 1.0, 0.0)
                 if p.continentality_maritime != 1.0:
                     # e125: the maritime damping (chi below 0.5) on its own slope; maritime mid-latitude
                     # land swung too little (range -1.0..-1.7 C in W Europe, Britain, NZ, Patagonia, Japan)

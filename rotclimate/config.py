@@ -136,6 +136,7 @@ class Params:
     gateway_entry_share: float = 0.6  # e180b: sea share (Gaussian, gateway_km/2) that marks open sea at the entrance
     gateway_sea_path: bool = False  # e189: e180b distance measured through the sea only (an entrance must be water-connected: r69 fed the Laptev/East Siberian Sea from the Sea of Okhotsk across Siberia, +3 C year-round, August 14 C vs WOA18 4)
     gateway_entry_eq: float = 0.0  # e189b: an entrance counts only where the sea share along the meridian toward the equator (1500 km memory) exceeds this (0.2 ramp): the inflow comes from a warm ocean equatorward (the Atlantic into the Barents Sea), not from a shelf sea backed by land (the Laptev Sea counted itself as the entrance at f_band 1.14); 0 = off
+    continentality_highland_m: float = 0.0  # e190: the continental (chi > 0.5) widening of e1/e33 fades to 0 from this smoothed elevation (150 km) to +1,000 m, as e122 does for continental_depth (continentality 0.9 widened the Altai/Zaisan and Mongolian basins by +11 C); 0 = off
     subpolar_heat: float = 0.0       # e183: K of overturning heat in the OPEN subpolar sea (pole-open basins, beyond subpolar_offshore_km from land, |lat| subpolar_lat0..subpolar_lat1, fading from the basin entrance as e180b); coasts keep their own currents; 0 = off
     subpolar_offshore_km: float = 200.0  # e183: distance from land (km) for the full weight (none at the coast)
     subpolar_lat0: float = 52.0      # e183: |latitude| where it starts (full 6 deg poleward)

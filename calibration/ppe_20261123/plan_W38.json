@@ -1,0 +1,53 @@
+{
+ "version": 1,
+ "date": "2026-11-30",
+ "policy": "v9",
+ "status": "NEW wave, declared before any W38 result",
+ "why": "NE Siberia interior seasonal range 8-15 C too small under r69 (Yakutsk/Aldan Jan -27..-29 vs -39..-40); continentality / continental_depth help Yakutia but widen the Altai/Zaisan and Mongolian basins and the Mackenzie; NEW e190 continentality_highland_m fades the e1/e33 continental widening over high ground (as e122). Single-box probes: continentality 0.9 + e190 300 m: Yakutia 5.45->4.61, 4.17->3.06; prairies 2.68->2.40; Mongolia 1.31->1.44; Altai 2.37->4.11. Joint refit on all 142.",
+ "method": "scripts/ppe.py Sobol wave 1 (32 + base), then scripts/finalist_emulate.py; finalist M3 on the v9 pool vs r69; then dev6, fine28, sentinel; sealed draw from the high-latitude bank (H1/H2) for adoption.",
+ "base": "calibration/local_accuracy_20261023/r69_params.json",
+ "base_set": {
+  "continentality_highland_m": 0.0
+ },
+ "reference": "output/ppe_20261130/ref69",
+ "reference_name": "r69",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261130/W38",
+ "seed": 20261238,
+ "wave1": 32,
+ "knobs": {
+  "continentality": [
+   0.2,
+   1.0,
+   "lin"
+  ],
+  "continentality_highland_m": [
+   200.0,
+   1500.0,
+   "lin"
+  ],
+  "continental_depth": [
+   0.2,
+   0.9,
+   "lin"
+  ],
+  "continental_depth_lat": [
+   25.0,
+   50.0,
+   "lin"
+  ],
+  "land_amplitude": [
+   0.88,
+   1.05,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r69; pass -> r70 candidate component (owner: mechanisms first, then the r70 joint recalibration)",
+ "base_note": "r69 as adopted; e190 off at highland_m 0 (base point keeps r69)"
+}
