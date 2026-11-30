@@ -10931,3 +10931,11 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   retest of h20: S 1.112 FAIL, all from Novaya Zemlya hl_71n_54e (2.7 -> 6.0 C): e180 heats the whole eastern Barents.
   h20 NOT adopted; r68 stands. r70: decay the inflow heat along its path from the basin entrance.
   HL bank left: H1 9, H2 19, H3 24. Spent: YY.
+
+## r69 ADOPTED (30 Nov 2026): e180b gateway heat (Norwegian Atlantic inflow, fading from the basin entrance)
+- r69 = r68 + gateway_heat 45, gateway_lat0 64, gateway_path_km 1200. r69w = r68w + same.
+- Gates vs r68: finalist 0.9884 (S142 0.9877, worst bk_67n_176w 1.013), dev6 0.9877 (T -1.5 %, P -1.0 %), fine28 1.0004,
+  sentinel 0.9989, sealed ZZ (high-latitude bank H2/H3 x12) S 0.9915 q05 0.973 PASS (10 boxes unchanged; W Alaska
+  hl_63n_159w 0.869 with rain better and T worse; overall T +0.9 %, P -2.6 %).
+- Records calibration/ppe_20261123/gateway_records/, r69_adoption.json. Ref links output/ppe_20261130/ref69/r69_<part>.
+- HL bank left: H1 9, H2 13, H3 18. Spent: YY ZZ. Next adoption is r70 = the full recalibration.

@@ -1,0 +1,20 @@
+{
+ "adopted": "30 Nov 2026",
+ "name": "r69",
+ "base": "r68",
+ "naming": "owner 29 Nov 2026: each adoption takes a new number; the full recalibration (incl. planetary parameters, off-map land, rivers) is at r70",
+ "change": "NEW e180/e180b gateway heat: ocean heat on the eastern side of high-latitude basins open to the pole (the Norwegian Atlantic inflow), fading from the basin entrance: gateway_heat 45, gateway_lat0 64, gateway_path_km 1200 (others default)",
+ "params": {"gateway_heat": 45, "gateway_lat0": 64, "gateway_path_km": 1200},
+ "gates": {
+  "M3_finalist": {"obj": 0.9884, "S142": 0.9877, "penalty": 0.0007, "worst": "bk_67n_176w 1.013, bk_65n_68w 1.000"},
+  "dev6": {"S": 0.9877, "T": -0.0148, "P": -0.0097, "passes": true},
+  "fine28": {"S": 1.0004, "passes": true},
+  "sentinel": {"S": 0.9989, "max_box": "sn_14s_130e 1.000", "passes": true},
+  "sealed_ZZ": {"bank": "calibration/sealed_bank_hl_20261130", "bands": ["H2", "H3"], "N": 12, "S": 0.9915, "T": 0.0088, "P": -0.0258,
+                "q05": 0.9733, "q95": 1.0010, "passes": true, "declaration": "calibration/ppe_20261123/gateway_records/declaration_ZZ.json",
+                "note": "10 of 12 boxes unchanged; hl_63n_159w 0.869 (rain better, T MAE 4.01 -> 4.42), hl_72n_99w 1.003"}
+ },
+ "history": "e180 (no fade) h20 failed: sealed XX uninformative (old bank had no scored high-latitude box), sealed YY on the new high-latitude bank S 1.112 from Novaya Zemlya. e180b fade designed after YY; ZZ fresh boxes.",
+ "policy": "v9",
+ "M1_transfer": "pending"
+}
