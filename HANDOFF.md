@@ -10888,3 +10888,16 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - Bank left: B1 61, B2 57, B3 16, B4 1, B5 9. Spent: NN OO PP QQ RR SS TT UU VV.
 - Remaining worst pool boxes: bk_62n_126e (Yakutia), Arctic Canada bk_66n_85w / bk_68n_93w (+4..+6 C warm bias, winter).
   Next numbers: r68, r69; r70 = full recalibration (off-map/edge items above).
+
+## r68 ADOPTED (30 Nov 2026): valley-weighted winter snow inversion W36
+- r67 NE Siberia winter 12-17 C too warm (bk_67n_140e Jan +13.6, bk_62n_126e +12.7; summer 4-7 C cold), snow_inversion
+  off. o16b settings on r67 (i200) finalist 0.9974 but cool the West Siberian plain (bk_60n_70e 1.19); a wider e170
+  open-sea gate (600/1000 km) did not help. NEW e176 (snow_inversion_basin_m/_km/_flat): inversion x weight from depth
+  below the smoothed highest land within _km (valley cold pools); 300 km depth: W Siberia 80 m, Yakutia 900, Verkhoyansk
+  970, Kolyma 830. Extending into Feb-Mar (snow_inversion_s 120) harms Sayan/Okhotsk boxes.
+- W36 (plan_W36.json, 31 points) best w1_028 0.9851; GP tail search fa1: finalist 0.9830 (S142 0.9707), dev6 PASS,
+  fine28 1.0000 PASS, sentinel 0.9597 PASS, sealed WW (B2/B5 x12) S 0.9663 q05 0.899 PASS.
+- r68 = r67 + snow_inversion 19.4, snow_inversion_s 40, snow_inversion_cloud 0.6, snow_inversion_open 0.5 (200 km),
+  snow_inversion_basin_m 500, snow_inversion_basin_km 209.5, snow_inversion_flat 0.13. r68w = r67w + same.
+  Records calibration/ppe_20261123/W36_records/, r68_adoption.json. Ref links output/ppe_20261130/ref68/r68_<part>.
+- Bank left: B1 61, B2 49, B3 16, B4 1, B5 5. Spent: NN..WW.

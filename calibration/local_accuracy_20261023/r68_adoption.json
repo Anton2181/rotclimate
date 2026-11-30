@@ -1,0 +1,20 @@
+{
+ "adopted": "30 Nov 2026",
+ "name": "r68",
+ "base": "r67",
+ "naming": "owner 29 Nov 2026: each adoption takes a new number; the full recalibration (incl. planetary parameters, off-map land, rivers) is at r70",
+ "change": "valley-weighted winter snow inversion (W36 fa1): e128 snow_inversion 19.4 K over snow in the dark (snow_inversion_s 40 W/m2), e157 clear-sky gate 0.6, e170 open-sea gate 0.5 within 200 km, NEW e176 weight by depth below surrounding ridges (full at 500 m, ridge radius 209.5 km, open plains 0.13)",
+ "params": {"snow_inversion": 19.4, "snow_inversion_s": 40.0, "snow_inversion_cloud": 0.6, "snow_inversion_open": 0.5, "snow_inversion_open_km": 200.0,
+            "snow_inversion_basin_m": 500.0, "snow_inversion_basin_km": 209.5, "snow_inversion_flat": 0.13},
+ "gates": {
+  "M3_finalist": {"obj": 0.9830, "S142": 0.9707, "penalty": 0.0123, "worst": "bk_69n_20e 1.072, u2_59n_76w 1.052, bk_63n_47w 1.049"},
+  "dev6": {"S": 0.9707, "passes": true, "n": 142},
+  "fine28": {"S": 1.0000, "passes": true, "note": "inversion inactive in the four temperate fine regions"},
+  "sentinel": {"S": 0.9597, "T": -0.0806, "max_box": "sn_53n_128e 1.000", "passes": true},
+  "sealed_WW": {"bands": ["B2", "B5"], "N": 12, "S": 0.9663, "T": -0.0673, "P": 0.0, "q05": 0.8988, "q95": 1.0309, "passes": true,
+                "declaration": "calibration/ppe_20261123/W36_records/declaration_WW.json"}
+ },
+ "method": "r67 i200 screen (e128+e157+e170, no e176): finalist 0.9974, West Siberian plain bk_60n_70e 1.19. NEW e176 valley weighting: v1 0.9916. W36 Sobol wave (31 points, 6 knobs) best w1_028 0.9851; per-region GP tail search gave fa1 0.9830, fa2 0.9832.",
+ "policy": "v9",
+ "M1_transfer": "pending"
+}
