@@ -10940,3 +10940,6 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - Records calibration/ppe_20261123/gateway_records/, r69_adoption.json. Ref links output/ppe_20261130/ref69/r69_<part>.
 - M1 transfer r69w vs r68w S97 0.9994 [0.9981, 1.0000] (T -0.001 P -0.000).
 - HL bank left: H1 9, H2 13, H3 18. Spent: YY ZZ. Next adoption is r70 = the full recalibration.
+- e181/e181b arid rain cut NEGATIVE on r69 (calibration/aridrain_20261130): Saharan rain is supply-limited (90 % rate
+  cut -> -25 % rain). Rain-rate gates cannot fix the Sahel/Sahara excess; target the moisture convergence (monsoon
+  inflow reach, heat-low moisture convergence) next.

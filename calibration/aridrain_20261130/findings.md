@@ -1,0 +1,10 @@
+# e181 / e181b arid large-scale rain cut — NEGATIVE (30 Nov 2026, base r69)
+e181 cuts the large-scale (dynamics x RH gate) rain over land where the model's own one-year rain < arid_rain_mm.
+Alone (a5/a9/b9/c9): finalist 1.091-1.422; strips the real frontal rain of cold dry lands (Mongolia bk_46n_93e 1.5-3.2,
+Verkhoyansk, Yakutia, Iran plateau). e181b adds a hot-air gate (arid_rain_hot_c 24/27): finalist h5 1.0016, k9 1.0017,
+h9 1.0040; neutral overall.
+Key result: even a 90 % cut of the hot-desert large-scale rate removes only a quarter of the Saharan rain (u_21n_21e
+76 -> 57 mm/yr, obs 2; Sudan s3_17n_34e 160 -> 152, obs 74): the rain is SUPPLY-limited. With a lower rate the column
+holds more water until the same convergence rains out. Rain-rate and sub-cloud gates (e178, e178b, e181, e181b) cannot
+fix the Sahel/Sahara excess; the moisture convergence into the Sahara (monsoon inflow reach / heat-low convergence of
+moisture) must change. Not adopted; code default off.
