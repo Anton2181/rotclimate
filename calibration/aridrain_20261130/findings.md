@@ -17,3 +17,10 @@ confirming supply control. But it strips real hot-season rain elsewhere: W Austr
 123). The Saharan Air Layer export is specific to the African/Arabian easterly-jet setting; a world-legal
 discriminator is still needed (candidate: desert fetch upstream in the easterlies, or the shallow heat-low depth).
 Not adopted; code default off.
+
+# e182b wide-desert gate — NEGATIVE (30 Nov 2026)
+desert_vent_share 0.4/0.6 at 1500 km: no effect (Sahara 76 mm unchanged): on the 56 km regional maps the 1500 km
+hot-desert share peaks at 0.56 in the central Sahara. At 700 km (in-map mean / max): Sahara 0.39/0.71, Sudan 0.27/0.87,
+Najd 0.34/0.60 (targets) vs W Australia 0.31/0.57, Algeria 0.59/0.71, Mongolia 0.06/0.11 (to spare). No threshold
+separates them: desert extent is not the discriminator. The Sahel/Sahara excess stays open (circulation: how far the
+monsoon inflow carries moisture; W30 history).
