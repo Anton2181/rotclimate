@@ -3152,6 +3152,10 @@ class ClimateModel:
                     # onset). Desert = the model's own one-year rain below arid_rain_mm: a savanna's dry season
                     # (e178's soil gate harmed Zambia, the S Amazon, N Australia) is not a desert.
                     arid = np.clip((p.arid_rain_mm - rain_yr * p.year_days) / p.arid_rain_mm, 0.0, 1.0)
+                    if p.arid_rain_hot_c > -90:
+                        # e181b: hot deserts only: the frontal rain of the cold dry lands (Mongolia, Yakutia, the
+                        # Iranian plateau in winter) is large-scale and real (e181 alone: bk_46n_93e 1.5-3.2)
+                        arid = arid * np.clip((T - p.arid_rain_hot_c) / 8.0, 0.0, 1.0)
                     closure['arid'] = np.where(g.land, 1.0 - p.arid_rain_cut * arid, 1.0)
                 if p.subcloud_dry_bl_m > 0 and p.soil_bucket_mm > 0:
                     # e178: over hot dry ground the afternoon mixed layer reaches 4-5 km (Sahara, Arabia, Thar): rain
