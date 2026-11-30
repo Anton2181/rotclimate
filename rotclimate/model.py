@@ -1242,6 +1242,19 @@ class ClimateModel:
             # mid-summer, -1 at mid-winter; cold currents unchanged
             s_cur = self.season_index(day, p.circulation_lag_days) * np.sign(lat)
             cur = np.where(cur > 0, cur * (1.0 - p.warm_current_seasonality * s_cur), cur)
+        if p.basin_heat > 0:
+            # e173: the overturning carries heat into broad, deep high-latitude basins (the Norwegian Sea at +5..+8 C in
+            # January, the Gulf of Alaska), not into enclosed shelf seas (Kara, Hudson, Okhotsk at -1.6). The coast-side
+            # e26 current is 3-5 C short there even doubled (r66, Nordic check). Weight: the open-sea share within
+            # basin_heat_km above basin_heat_share (full 0.2 higher), between basin_heat_lat0 and basin_heat_lat1
+            # (each faded over 6 deg). Model land and sea only.
+            if getattr(self, '_basin_w', None) is None:
+                sea_f = (~self.g.land).astype(float)
+                sh = ndi.gaussian_filter(sea_f, p.basin_heat_km / self.g.cell_km, mode="nearest")
+                al = np.abs(lat)
+                bandb = np.clip((al - p.basin_heat_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.basin_heat_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
+                self._basin_w = np.where(self.g.land, 0.0, np.clip((sh - p.basin_heat_share) / 0.2, 0.0, 1.0) * bandb)
+            cur = cur + p.basin_heat * self._basin_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
         if p.sea_winter_mixing > 0:
             # e19: a sea cooled from above turns over: the dense cold surface

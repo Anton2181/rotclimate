@@ -119,6 +119,11 @@ class Params:
     current_strength: float = 4.0     # K, boundary current SST anomaly
     current_scale_km: float = 250.0   # e12: smoothing scale (km) of the land that decides which side of a sea a cell is on
     subpolar_current: float = 0.0     # e26: K, warm west-coast / cold east-coast currents of the subpolar gyres (poleward of ~42 deg)
+    basin_heat: float = 0.0          # e173: K of ocean heat into broad open high-latitude basins; 0 = off
+    basin_heat_km: float = 800.0     # e173: Gaussian radius (km) of the open-sea share
+    basin_heat_share: float = 0.5    # e173: open-sea share above which the basin warms (full 0.2 higher)
+    basin_heat_lat0: float = 52.0    # e173: |latitude| where it starts (full 6 deg poleward)
+    basin_heat_lat1: float = 78.0    # e173: |latitude| where it ends (full 6 deg equatorward)
     subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
     subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)
