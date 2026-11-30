@@ -10942,4 +10942,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - HL bank left: H1 9, H2 13, H3 18. Spent: YY ZZ. Next adoption is r70 = the full recalibration.
 - e181/e181b arid rain cut NEGATIVE on r69 (calibration/aridrain_20261130): Saharan rain is supply-limited (90 % rate
   cut -> -25 % rain). Rain-rate gates cannot fix the Sahel/Sahara excess; target the moisture convergence (monsoon
-  inflow reach, heat-low moisture convergence) next.
+  inflow reach, heat-low moisture convergence) next. e182 desert_vent (moisture sink) removes the Saharan excess
+  (76 -> 19 mm) but strips W Australia/Mongolia/Algeria (finalist >= 1.027): needs an SAL-specific discriminator.

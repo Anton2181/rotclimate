@@ -8,3 +8,12 @@ Key result: even a 90 % cut of the hot-desert large-scale rate removes only a qu
 holds more water until the same convergence rains out. Rain-rate and sub-cloud gates (e178, e178b, e181, e181b) cannot
 fix the Sahel/Sahara excess; the moisture convergence into the Sahara (monsoon inflow reach / heat-low convergence of
 moisture) must change. Not adopted; code default off.
+
+# e182 desert vent (column moisture sink over hot deserts) — NEGATIVE but the right lever (30 Nov 2026)
+desert_vent 0.3 / 1 / 3 per day (arid_rain_mm 300, hot gate 24 C): finalist 1.0273 / 1.0600 / 1.1046.
+It does remove the Saharan excess (u_21n_21e 76 -> 19 -> 5 mm/yr, obs 2; Sudan s3_17n_34e 160 -> 89 -> 34, obs 74),
+confirming supply control. But it strips real hot-season rain elsewhere: W Australian desert u_24s_124e 1.29-1.63
+(monsoon storms), algeria_sahara 1.10-1.20, Mongolia bk_46n_93e 1.06-1.48 (summer), Najd drier still (84 -> 54, obs
+123). The Saharan Air Layer export is specific to the African/Arabian easterly-jet setting; a world-legal
+discriminator is still needed (candidate: desert fetch upstream in the easterlies, or the shallow heat-low depth).
+Not adopted; code default off.
