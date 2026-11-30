@@ -1305,8 +1305,18 @@ class ClimateModel:
                     # e180b: heat fades from the basin entrance (open sea equatorward of gateway_lat0); with no
                     # entrance on the map nothing is added (conservative on small regional maps)
                     entry = (~g.land) & (al < p.gateway_lat0 * fb) & (share >= p.gateway_entry_share)
+                    if p.gateway_entry_eq > 0:
+                        # e189b: the entrance must open equatorward onto the ocean
+                        entry = entry & (self._equatorward_sea(1500.0) >= p.gateway_entry_eq)
                     if entry.any():
-                        dist_km = ndi.distance_transform_edt(~entry) * g.cell_km
+                        if p.gateway_sea_path:
+                            # e189: path through water only (land impassable)
+                            from skimage.graph import MCP_Geometric
+                            cost = np.where(g.land, 1e9, 1.0)
+                            dist_c, _ = MCP_Geometric(cost).find_costs(np.argwhere(entry))
+                            dist_km = np.where(dist_c >= 1e8, np.inf, dist_c) * g.cell_km
+                        else:
+                            dist_km = ndi.distance_transform_edt(~entry) * g.cell_km
                         self._gateway_w = self._gateway_w * np.exp(-dist_km / p.gateway_path_km)
                     else:
                         self._gateway_w = self._gateway_w * 0.0
@@ -1340,6 +1350,11 @@ class ClimateModel:
                 self._subpolar_w = w
             cur = cur + p.subpolar_heat * self._subpolar_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
+        if p.inland_sea_polar_lat > 0:
+            # e188: ice-choked polar seas do not take the land's summer heat
+            fb = getattr(self, 'f_band', 1.0)
+            pf = np.clip((np.abs(self.g.lat) - p.inland_sea_polar_lat * fb) / (10.0 * fb), 0.0, 1.0)
+            pull = np.where(Tl > To, (1.0 - pf) * pull, pull)
         if p.sea_winter_mixing > 0:
             # e19: a sea cooled from above turns over: the dense cold surface
             # water sinks and mixes down 100-200 m, so the surface draws on
@@ -1465,7 +1480,11 @@ class ClimateModel:
                 edge = g.land_frac
                 if p.far_fetch > 0 and g.chi_far is not None:
                     edge = g.land_frac + p.far_fetch * (g.chi_far - g.land_frac)
-                chi = self.solver.solve(uc, vc, p.heat_diffusion, lamC, lamC * g.land_frac, edge,
+                src_l = g.land_frac
+                if p.chi_ice > 0 and ice_state is not None:
+                    # e187: winter ice is a land surface to the air crossing it (last step's cover)
+                    src_l = g.land_frac + p.chi_ice * (1.0 - g.land_frac) * np.clip(ice_state, 0.0, 1.0)
+                chi = self.solver.solve(uc, vc, p.heat_diffusion, lamC, lamC * src_l, edge,
                                         guess=edge if chi is None else chi)
                 if p.convective_rh_chi_dry > 0 and p.soil_bucket_mm > 0:
                     # e103: the land the air crossed, weighted by how dry its soil runs over the year

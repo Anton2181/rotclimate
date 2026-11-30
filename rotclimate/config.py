@@ -134,6 +134,8 @@ class Params:
     gateway_lat1: float = 80.0       # e180: |latitude| where it ends
     gateway_path_km: float = 0.0     # e180b: the inflow heat fades as exp(-distance / this) from the basin entrance (open sea equatorward of gateway_lat0): the Atlantic water cools and sinks on its way east (Novaya Zemlya froze over in sealed YY); 0 = off
     gateway_entry_share: float = 0.6  # e180b: sea share (Gaussian, gateway_km/2) that marks open sea at the entrance
+    gateway_sea_path: bool = False  # e189: e180b distance measured through the sea only (an entrance must be water-connected: r69 fed the Laptev/East Siberian Sea from the Sea of Okhotsk across Siberia, +3 C year-round, August 14 C vs WOA18 4)
+    gateway_entry_eq: float = 0.0  # e189b: an entrance counts only where the sea share along the meridian toward the equator (1500 km memory) exceeds this (0.2 ramp): the inflow comes from a warm ocean equatorward (the Atlantic into the Barents Sea), not from a shelf sea backed by land (the Laptev Sea counted itself as the entrance at f_band 1.14); 0 = off
     subpolar_heat: float = 0.0       # e183: K of overturning heat in the OPEN subpolar sea (pole-open basins, beyond subpolar_offshore_km from land, |lat| subpolar_lat0..subpolar_lat1, fading from the basin entrance as e180b); coasts keep their own currents; 0 = off
     subpolar_offshore_km: float = 200.0  # e183: distance from land (km) for the full weight (none at the coast)
     subpolar_lat0: float = 52.0      # e183: |latitude| where it starts (full 6 deg poleward)
@@ -250,6 +252,8 @@ class Params:
     westerly_winter_max_lat: float = 90.0  # e185c: the widened winter belt ends no further poleward than this |latitude| (the Icelandic/Aleutian lows sit at 55-63; East Greenland at 69 lies in their easterlies); 90 = no cap
     westerly_winter_upwind_km: float = 0.0  # e185d: with e185b, the land share is the larger of the local one and the one this far upwind (west): a winter storm track widens over open ocean, not downwind of the Greenland ice sheet or the Canadian interior (W37: East Greenland range error 5.6 -> 8.8 C); 0 = local only
     westerly_winter_polar_fixed: bool = False  # e185e: the polar easterlies keep their unwidened profile (start at the 30-deg belt edge); the widened westerlies only replace them up to the new edge (W37: shifting the whole polar band poleward took East Greenland's winter north-easterlies at 69 N, range error 5.6 -> 10.3 C)
+    chi_ice: float = 0.0  # e187: frozen sea counts as land in the continentality fetch chi by this share of its ice cover (the Bering, Okhotsk and East Siberian Seas damped Chukotka/Alaska winters as open water: range 5-10 C too small); 0 = off
+    inland_sea_polar_lat: float = 0.0  # e188: the enclosed-sea summer warming (land warmer than the sea) fades out over 10 deg poleward of this |latitude|: polar marginal seas spend the summer melting ice (r69 Laptev/East Siberian Sea 14.7 C in August vs WOA18 4.0; Okhotsk +3..+6 C into winter); 0 = off
     evap_tau_days: float = 2.0
     land_recycling: float = 0.35      # fraction of land P re-evaporated
     precip_tau_days: float = 6.0      # background rain-out time scale
