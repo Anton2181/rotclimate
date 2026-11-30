@@ -1,0 +1,13 @@
+{
+ "declared": "30 Nov 2026, before the draw (policy v9 M2_bank_sealed)",
+ "set": "VV",
+ "candidate": "W35 fe1 = r66 + snow_soil 0.30, frozen_runoff 0.0, snow_wet 0.02, wet_cooling 0.36, wet_cooling_cap 5.83, soil_bucket_mm 67.32 (calibration/ppe_20261123/W35_records/fe1_params.json)",
+ "reference": "r66",
+ "bands": ["B1", "B2", "B5"],
+ "why_bands": "snow-in-soil and wet-ground terms act on snowy interiors (B5, boreal); B1/B2 guard against remote harm on warm and mid-latitude land. B4 has 1 box left.",
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9978 (S142 0.9894; worst bk_62n_126e 1.045, bk_66n_85w 1.036, bk_68n_93w 1.031); dev6 PASS; fine28 PASS; sentinel S 0.9898, max box sn_10s_47w 1.046 PASS",
+ "choice_note": "fe1 is the lowest finalist objective of W35 + the per-region GP search (fe2 0.9980 next, w1_010 1.0017). Stated before the draw.",
+ "adoption_name": "r67"
+}
