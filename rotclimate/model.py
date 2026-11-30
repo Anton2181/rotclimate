@@ -2508,6 +2508,14 @@ class ClimateModel:
                 Ws = w_sat(T_col - column_lapse * hfrac)
             else:
                 Ws = w_sat(T_col - column_lapse * h_km) * np.exp(-h_km / 6.0)
+            if p.cold_column_pw > 0:
+                # e174: over cold winter land the air above the ground is warmer than the 2 m air (the inversion
+                # under the Siberian and Canadian highs), so the column holds more vapour than a 2.2 km scale
+                # height above the surface temperature gives: W Siberia's January column 1-2 mm against NCEP 4,
+                # its winter snow 2-3 mm a month against 22-25. Ws x (1 + cold_column_pw x ramp), the ramp over
+                # 15 K below cold_column_c of the sea-level column air (cold air, not high ground). Land only.
+                cold_r = np.clip((p.cold_column_c - T_col) / 15.0, 0.0, 1.0)
+                Ws = Ws * (1.0 + p.cold_column_pw * np.where(land, cold_r, 0.0))
             if p.column_saturation_scheme=='legacy':ocean_saturation=w_sat(SST)
             if p.ocean_column_air > 0:
                 # e58: the sea saturates its boundary layer, not the column above
