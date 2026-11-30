@@ -1339,6 +1339,7 @@ class ClimateModel:
         dinv = 0.0                      # e128: 2 m inversion offset (diagnostic: snowmelt sees the mixed air)
         ice_slots = ice_seen = None     # e169: last 12 model months of 2 m air (perennial land ice)
         T_ground = None                 # e175: 30-day running 2 m air (frozen ground)
+        T_pf = None                     # e177: slow running 2 m air (active layer)
         self.t_iterations = []
         self.t_converged = []
         self.t_update_max = []
@@ -1614,6 +1615,12 @@ class ClimateModel:
                     # with e175 holding the winter's snow out of the bucket, the Greenland ice slope (perennial
                     # snow, empty bucket) lost its wet cooling and ran 2-4 C warm in May-August.
                     wet = np.maximum(wet, p.snow_wet * np.where(land, 1.0 - np.exp(-swe / SNOW_COVER_MM), 0.0))
+                if p.permafrost_evap > 0 and T_pf is not None:
+                    # e177: over ground still frozen beneath a thin thawed layer (the early summer of the permafrost
+                    # basins: Verkhoyansk, Yakutsk, Kolyma), snowmelt runs off or ponds over ice and the shallow
+                    # active layer evaporates little; the sun heats the air (r68: June 4-7 C cold, wet_cooling took
+                    # 4-5 C off June-July at 180-250 mm/yr). Frozen share of a slow (permafrost_lag_days) running air.
+                    wet = wet * (1.0 - p.permafrost_evap * np.clip(-T_pf / p.permafrost_c, 0.0, 1.0))
                 cool = p.wet_cooling * wet * np.maximum(Tl - Tl_mean, 0.0)
                 if p.wet_cooling_cap > 0:
                     # e156: evaporation is energy-limited: the cooling cannot exceed what the day's sunshine can
@@ -3492,6 +3499,8 @@ class ClimateModel:
                     Teq=cell(T_eq), Tsl=cell(Tsl), SST=cell(SST), chi=cell(0.0 if chi is None else chi),
                     A=cell(A_dyn), gain=cell(0.0 if gain is None else gain * DAY), sinkd=cell(0.0 if sink is None else sink * DAY), conv_rate=cell(0.0 if closure is None else closure['conv'] * np.exp(11.4 * (np.minimum(W / np.maximum(Ws, 1e-6), 1.5) - closure['r0'])) * closure['fT'])))
             soilP = soil_keep * soilP + (1 - soil_keep) * P
+            if p.permafrost_evap > 0:
+                T_pf = T_rep if T_pf is None else T_pf + (T_rep - T_pf) * min(dt_days / p.permafrost_lag_days, 1.0)
             if p.soil_bucket_mm > 0:
                 if p.snow_soil > 0 and p.snow_albedo > 0:
                     # e175: snow lies on the ground until it melts; the soil takes rain at once and snowmelt when it

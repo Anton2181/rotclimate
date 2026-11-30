@@ -482,6 +482,9 @@ class Params:
     snow_soil: float = 0.0           # e175: share of snowfall that waits in the snowpack for melt instead of entering the soil at once; 0 = off
     snow_wet: float = 0.0            # e175b: snow cover counts as this much wet ground for wet_cooling (melt energy); 0 = off
     frozen_runoff: float = 0.0       # e175: share of snowmelt that runs off while the ground is frozen (30-day air < 0 C)
+    permafrost_evap: float = 0.0     # e177: wet_cooling x (1 - this x frozen share of the slow ground temperature); 0 = off
+    permafrost_lag_days: float = 60.0  # e177: e-folding time (days) of the running 2 m air that stands for the active layer
+    permafrost_c: float = 3.0        # e177: ground this many C below 0 counts fully frozen
     soil_bucket_mm: float = 0.0       # e8: soil water a land cell holds for energy-limited evaporation (0 = recent-rain recycling)
     soil_wet_cooling: bool = False    # e8b: wet_cooling judges wetness by the bucket's soil water, not recent rain
     ocean_sink: float = 1.0           # e11: fraction of sea uptake kept when air is moister than the sea's equilibrium (1 = symmetric)
