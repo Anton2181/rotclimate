@@ -31,3 +31,10 @@ C); SE Greenland 176 -> 212 (obs 1162); British Isles 1154 -> 1268-1555 (obs 108
 875). The Iceland/Greenland rain deficit is NOT sea-moisture limited: it is the storm/orographic rain on steep coasts
 (model dyn and rh at Iceland moderate, Ws 5-15 mm). Next lead: orographic lift from the storm-track wind on steep
 coasts (e34 subgrid_orographic / e3 crest cap) at high latitude. Not adopted; code default off.
+
+## orographic_gust_ms (existing opt-in, never screened) — NEGATIVE (30 Nov 2026, base r69)
+2 / 4 / 7 m/s: S142 0.9990 / 0.9968 / 0.9937 but finalist 1.0027 / 1.0053 / 1.0132 (dry interior mountains wetter:
+bk_46n_93e, r_40n_94e, great_basin). The stormy steep coasts barely move: Iceland 244 -> 259 (obs 1191), SE Greenland
+176 -> 233 (1162), BC 737 -> 751 (1281). Neither sea warmth (e183) nor storm gust lift fills the high-latitude coastal
+rain deficit: the moisture supply reaching these coasts (column 5-15 mm, model low-level onshore flow) needs a wind /
+PW comparison with reanalysis before the next mechanism.

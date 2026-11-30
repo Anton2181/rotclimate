@@ -10951,3 +10951,6 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   overturning heat; basin-scale AMOC term needed (r70). gateway_records/RESULT.md.
 - e183 subpolar_heat (offshore overturning heat) NEGATIVE: Iceland rain 244 -> 267 at most (obs 1191); British Isles /
   W Europe much wetter. The Iceland/Greenland deficit is storm/orographic rain on steep coasts, not sea moisture.
+- orographic_gust_ms 2/4/7 (never screened before): S142 down to 0.9937 but finalist >= 1.0027 (dry interior
+  mountains wetter); Iceland/Greenland/BC coasts barely move. Next: compare model onshore wind and PW with reanalysis
+  at Iceland / SE Greenland / BC before designing the coastal-rain mechanism.
