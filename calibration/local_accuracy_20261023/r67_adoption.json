@@ -1,0 +1,19 @@
+{
+ "adopted": "30 Nov 2026",
+ "name": "r67",
+ "base": "r66",
+ "naming": "owner 29 Nov 2026: each adoption takes a new number; the full recalibration (incl. planetary parameters, off-map land, rivers) is at r70",
+ "change": "joint snow/soil refit (W35 fe1): e175 snowfall held in a soil snowpack before reaching the bucket (snow_soil 0.30), e175 frozen-ground runoff off (0.0), e175b snow-cover wetness nearly off (0.02); wet_cooling 0.4257 -> 0.36, wet_cooling_cap 8.0 -> 5.83, soil_bucket_mm 69.24 -> 67.32",
+ "params": {"snow_soil": 0.30, "frozen_runoff": 0.0, "snow_wet": 0.02, "wet_cooling": 0.36, "wet_cooling_cap": 5.83, "soil_bucket_mm": 67.32},
+ "gates": {
+  "M3_finalist": {"obj": 0.9978, "S142": 0.9894, "penalty": 0.0084, "worst": "bk_62n_126e 1.045, bk_66n_85w 1.036, bk_68n_93w 1.031"},
+  "dev6": {"S": 0.9894, "T": -0.0177, "P": -0.0035, "passes": true, "n": 142},
+  "fine28": {"S": 0.9873, "T": -0.0236, "P": -0.0018, "passes": true},
+  "sentinel": {"S": 0.9898, "max_box": "sn_10s_47w 1.046", "passes": true},
+  "sealed_VV": {"bands": ["B1", "B2", "B5"], "N": 12, "S": 0.9964, "T": -0.0123, "P": 0.0051, "q05": 0.9801, "q95": 1.0123, "passes": true,
+                "declaration": "calibration/ppe_20261123/W35_records/declaration_VV.json"}
+ },
+ "method": "W35 Latin-hypercube wave (41 points, 6 knobs): best mean-screen point w1_010 finalist 1.0017 (fails on bk_62n_126e 1.096). Per-region GP tail search (scripts/finalist_emulate.py) proposed fe1/fe2; fe1 0.9978, fe2 0.9980.",
+ "policy": "v9 (Antarctic land boxes lat0 < -60 unscored)",
+ "M1_transfer": "pending"
+}

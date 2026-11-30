@@ -10874,3 +10874,16 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   west edge: r70 off-map/edge item. calibration/siberiawinter_20261130/.
 - G3 cold spring: NEW e175 (snow waits in the pack, frozen-ground runoff) + e175b (snow counts as wet): T up to -1.4 %
   but P +1.6 %; best finalist 1.0225. Not adopted. calibration/snowsoil_20261130/. Retry jointly at r70.
+
+## r67 ADOPTED (30 Nov 2026): joint snow/soil refit W35
+- W35 (plan calibration/ppe_20261123/plan_W35.json; 41 points, knobs snow_soil, frozen_runoff, snow_wet, wet_cooling,
+  wet_cooling_cap, soil_bucket_mm) refit e175/e175b jointly with wet-ground cooling and the soil bucket. Best mean
+  point w1_010 finalist 1.0017 (bk_62n_126e 1.096). Per-region GP tail search (scripts/finalist_emulate.py, now reads
+  reference_name from the plan) gave fe1: finalist 0.9978 (S142 0.9894), dev6 0.9894 PASS, fine28 0.9873 PASS,
+  sentinel 0.9898 (max sn_10s_47w 1.046) PASS, sealed VV (B1/B2/B5 x12) S 0.9964 q05 0.980 PASS.
+- r67 = r66 + snow_soil 0.30, frozen_runoff 0.0, snow_wet 0.02, wet_cooling 0.36 (was 0.4257), wet_cooling_cap 5.83
+  (was 8.0), soil_bucket_mm 67.32 (was 69.24). r67w = r66w + same. Records calibration/ppe_20261123/W35_records/,
+  calibration/local_accuracy_20261023/r67_adoption.json. Ref links: output/ppe_20261130/ref67/r67_<part>.
+- Bank left: B1 61, B2 57, B3 16, B4 1, B5 9. Spent: NN OO PP QQ RR SS TT UU VV.
+- Remaining worst pool boxes: bk_62n_126e (Yakutia), Arctic Canada bk_66n_85w / bk_68n_93w (+4..+6 C warm bias, winter).
+  Next numbers: r68, r69; r70 = full recalibration (off-map/edge items above).
