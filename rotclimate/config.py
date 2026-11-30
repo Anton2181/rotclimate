@@ -477,6 +477,7 @@ class Params:
     far_fetch: float = 0.0            # e6: weight of the far-field upwind land share at the domain edge (0 = local land)
     wind_cap: float = 0.0             # e6: m/s ceiling of the temperature-driven wind, soft above half of it (0 = none)
     snow_soil: float = 0.0           # e175: share of snowfall that waits in the snowpack for melt instead of entering the soil at once; 0 = off
+    snow_wet: float = 0.0            # e175b: snow cover counts as this much wet ground for wet_cooling (melt energy); 0 = off
     frozen_runoff: float = 0.0       # e175: share of snowmelt that runs off while the ground is frozen (30-day air < 0 C)
     soil_bucket_mm: float = 0.0       # e8: soil water a land cell holds for energy-limited evaporation (0 = recent-rain recycling)
     soil_wet_cooling: bool = False    # e8b: wet_cooling judges wetness by the bucket's soil water, not recent rain

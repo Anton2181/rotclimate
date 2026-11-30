@@ -1609,6 +1609,11 @@ class ClimateModel:
                     # after a rainy winter evaporates instead of heating; a soil
                     # dried by a rainless summer heats)
                     wet = np.clip(soil_w / (0.75 * capb), 0.0, 1.0)
+                if p.snow_wet > 0 and p.snow_albedo > 0:
+                    # e175b: snow on the ground spends sunshine on melting as wet soil spends it on evaporation:
+                    # with e175 holding the winter's snow out of the bucket, the Greenland ice slope (perennial
+                    # snow, empty bucket) lost its wet cooling and ran 2-4 C warm in May-August.
+                    wet = np.maximum(wet, p.snow_wet * np.where(land, 1.0 - np.exp(-swe / SNOW_COVER_MM), 0.0))
                 cool = p.wet_cooling * wet * np.maximum(Tl - Tl_mean, 0.0)
                 if p.wet_cooling_cap > 0:
                     # e156: evaporation is energy-limited: the cooling cannot exceed what the day's sunshine can
