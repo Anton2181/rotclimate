@@ -1,0 +1,52 @@
+{
+ "version": 1,
+ "date": "2026-11-30",
+ "policy": "v9",
+ "status": "NEW wave, declared before any W37 result",
+ "why": "BC coast rain season inverted (r69 Jan 26 vs 128 mm; 737 vs 1281 mm/yr): the westerly belt is 30 deg wide all year, so in winter 55 N sits at its edge (2.9 m/s) and the coast has offshore winds; winter column 4.4 vs NCEP 7.0 mm. NEW e185 (winter widening), e185b (oceans only), e185c (cap), e184 (upwind column). Screens: w15 S142 0.9913 but East Greenland/Hudson/Ontario 1.17-1.38; s30 (sea) 0.9909, East Greenland 1.54; caps 62-66: finalist 1.016-1.031. Refit jointly with a tail-aware search.",
+ "method": "scripts/ppe.py Sobol wave 1 (32 + base), then scripts/finalist_emulate.py; finalist M3 on the v9 pool vs r69; then dev6, fine28, sentinel; sealed draw from the high-latitude bank (H1/H2) for adoption.",
+ "base": "calibration/local_accuracy_20261023/r69_params.json",
+ "base_set": {
+  "westerly_winter_width": 0.0,
+  "westerly_winter_sea": true,
+  "westerly_winter_max_lat": 90.0,
+  "column_upwind": 0.0,
+  "column_upwind_km": 500.0
+ },
+ "reference": "output/ppe_20261130/ref69",
+ "reference_name": "r69",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261130/W37",
+ "seed": 20261237,
+ "wave1": 32,
+ "knobs": {
+  "westerly_winter_width": [
+   0.0,
+   30.0,
+   "lin"
+  ],
+  "westerly_winter_max_lat": [
+   60.0,
+   72.0,
+   "lin"
+  ],
+  "column_upwind": [
+   0.0,
+   0.5,
+   "lin"
+  ],
+  "column_upwind_km": [
+   200.0,
+   800.0,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r69; pass -> r70 candidate component (owner: mechanisms first, then the r70 joint recalibration)",
+ "base_note": "r69 as adopted; e185b ocean-only on (inactive at width 0)"
+}
