@@ -858,7 +858,9 @@ class ClimateModel:
         if self.itcz_anchor is not None and s > 0:
             phi_i = phi_i + p.itcz_plateau_gain * self.itcz_anchor * s * hr      # e85 (summer only)
         phi_h = (p.hadley_edge + p.hadley_shift * s) * hr
-        phi_p = phi_h + 30.0 * self.f_band
+        # e185: in winter the westerlies reach further poleward (r69: 2.9 m/s at 55 N in January and polar easterlies
+        # from 57.6 N, so the BC coast had offshore winter winds and a quarter of its winter rain)
+        phi_p = phi_h + (30.0 + p.westerly_winter_width * max(-s, 0.0)) * self.f_band
         u = np.zeros_like(lat)
         v = np.zeros_like(lat)
         # northern trades (e4b: weaker over big land masses in summer, where
@@ -951,7 +953,7 @@ class ClimateModel:
             # Padding can reach the southern extratropics. Its belts have
             # the opposite season and meridional direction to the north;
             # retain the original northern fields, including on mixed grids.
-            phi_ps = phi_hs - 30.0
+            phi_ps = phi_hs - 30.0 - p.westerly_winter_width * max(s, 0.0)
             m = (lat < 0.0) & (lat <= phi_hs) & (lat > phi_ps)
             xi = (phi_hs - lat) / (phi_hs - phi_ps)
             uw_s = p.westerly_speed * (1.0 + 0.25 * s)
@@ -2551,6 +2553,22 @@ class ClimateModel:
             # which is smoother than the surface (boundary-layer) temperature
             T_col = (0.4 * np.where(land, Tsl, SST)
                      + 0.6 * gauss(Tsl, self.col_sigma))
+            if p.column_upwind > 0:
+                # e184: the column is the air the wind brought in, not an all-round average: in winter the BC coast
+                # column is Pacific air (r69: saturated at 4.4 mm vs NCEP 7.0, a quarter of the winter rain) and in
+                # summer it is cooler sea air (20.5 vs 16.7 mm). Sea-level air column_upwind_km up the smoothed wind.
+                sw = 300.0 / g.cell_km
+                us, vs_ = gauss(u, sw), gauss(v, sw)
+                spd = np.maximum(np.hypot(us, vs_), 0.5)
+                L = p.column_upwind_km / g.cell_km
+                drow = np.sign(np.nanmean(np.gradient(np.asarray(lat, float), axis=0))) or 1.0
+                th = np.radians(p.north_bearing)
+                ue_, vn_ = us / spd, vs_ / spd          # map-right / north components (u, v already map-rotated)
+                jj, ii = np.meshgrid(np.arange(g.nx), np.arange(g.ny))
+                src_i = ii - drow * L * vn_
+                src_j = jj - L * ue_
+                T_up = ndi.map_coordinates(Tsl, [src_i, src_j], order=1, mode="nearest")
+                T_col = (1.0 - p.column_upwind) * T_col + p.column_upwind * T_up
             # Keep historical fits reproducible. The optional consistent
             # column profile must be tested against Earth before promotion.
             column_lapse = lapse if p.seasonal_column_lapse else p.lapse_rate
