@@ -10954,3 +10954,9 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
 - orographic_gust_ms 2/4/7 (never screened before): S142 down to 0.9937 but finalist >= 1.0027 (dry interior
   mountains wetter); Iceland/Greenland/BC coasts barely move. Next: compare model onshore wind and PW with reanalysis
   at Iceland / SE Greenland / BC before designing the coastal-rain mechanism.
+
+## e185 winter westerly widening line PARKED (30 Nov 2026): W37 + e185d + e185e all fail finalist vs r69
+Details calibration/ppe_20261123/W37_records/RESULT.md. Best obj 1.0185 (e185e cap 64). BC coast, Alaska, Chukotka gain;
+Ungava/NWT/Baffin lose 6-13 %; no land-share fade separates them (Hudson Bay is open water in the mask). Code committed,
+all off by default: e185 width, e185b sea, e185c max_lat, e185d upwind_km, e185e polar_fixed. Candidate free knobs for r70.
+Transfer (world-legal M1) cumulative since the 28 Nov Earth-only finding, r64b->r69: 0.9614 (-3.9 %), mostly r64c-e.
