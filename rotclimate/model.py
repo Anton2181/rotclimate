@@ -1283,6 +1283,15 @@ class ClimateModel:
                 bandg = np.clip((al - p.gateway_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.gateway_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
                 openp = np.clip((pole - p.gateway_share) / max(1.0 - p.gateway_share, 1e-6), 0.0, 1.0)
                 self._gateway_w = np.where(g.land, 0.0, east * openp * bandg)
+                if p.gateway_path_km > 0:
+                    # e180b: heat fades from the basin entrance (open sea equatorward of gateway_lat0); with no
+                    # entrance on the map nothing is added (conservative on small regional maps)
+                    entry = (~g.land) & (al < p.gateway_lat0 * fb) & (share >= p.gateway_entry_share)
+                    if entry.any():
+                        dist_km = ndi.distance_transform_edt(~entry) * g.cell_km
+                        self._gateway_w = self._gateway_w * np.exp(-dist_km / p.gateway_path_km)
+                    else:
+                        self._gateway_w = self._gateway_w * 0.0
             cur = cur + p.gateway_heat * self._gateway_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
         if p.sea_winter_mixing > 0:

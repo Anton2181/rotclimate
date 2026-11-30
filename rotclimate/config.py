@@ -132,6 +132,8 @@ class Params:
     gateway_side: float = 0.3        # e180: e12 side value (land to the east) for the full weight
     gateway_lat0: float = 55.0       # e180: |latitude| where it starts (full 6 deg poleward)
     gateway_lat1: float = 80.0       # e180: |latitude| where it ends
+    gateway_path_km: float = 0.0     # e180b: the inflow heat fades as exp(-distance / this) from the basin entrance (open sea equatorward of gateway_lat0): the Atlantic water cools and sinks on its way east (Novaya Zemlya froze over in sealed YY); 0 = off
+    gateway_entry_share: float = 0.6  # e180b: sea share (Gaussian, gateway_km/2) that marks open sea at the entrance
     subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
     subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)
