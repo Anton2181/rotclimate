@@ -3112,7 +3112,7 @@ class ClimateModel:
                     # from the shallow heat-low ascent falls through it and evaporates (virga). The column-RH cloud
                     # base alone put it near 1.4 km, and r68 rained 13-33 mm/month at 21-22 N in the Sahara in Jul-Sep
                     # (observed 0-6), and the Sahel monsoon started in May. Dry share of the soil bucket x heat.
-                    dry_s = 1.0 - np.clip(soil_w / (0.75 * capb), 0.0, 1.0)
+                    dry_s = 1.0 - np.clip((soil_ann if p.subcloud_dry_annual else soil_w) / (0.75 * capb), 0.0, 1.0)
                     closure['z_extra'] = np.where(g.land, p.subcloud_dry_bl_m * dry_s * np.clip((T - 20.0) / 10.0, 0.0, 1.0), 0.0)
                 if p.convective_descent > 0 and p.monsoon_descent > 0:
                     closure['conv'] = p.convective_rain * (1.0 - p.convective_descent * descent_cap)      # e94
