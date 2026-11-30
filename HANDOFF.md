@@ -10902,3 +10902,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   Records calibration/ppe_20261123/W36_records/, r68_adoption.json. Ref links output/ppe_20261130/ref68/r68_<part>.
 - M1 transfer r68w vs r67w S97 1.0005 [1.0000, 1.0014] (T +0.001 P +0.000).
 - Bank left: B1 61, B2 49, B3 16, B4 1, B5 5. Spent: NN..WW.
+- e177 permafrost_evap (wet_cooling x frozen share of slow ground air) NEGATIVE on r68: best finalist 1.0241; rain worse
+  (less recycling), Arctic Canada too warm. calibration/permafrost_20261130/. NE Siberia summer cold stays open.
