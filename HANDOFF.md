@@ -10867,3 +10867,5 @@ west-interior spring cold (G3), hot-dry cold (C1), dry-place rain (G2).
   -> r70 ocean-heat inflow term first, then retry o16b.
 - e172 (in-map warm inflow) tried and reverted: a 2300 km box cannot see the Atlantic inflow (west edge already open,
   chi_far direction-free). Needs directional off-map ocean at r70.
+- e173 basin heat (open-sea share -> SST) NEGATIVE: best finalist 1.021; warms E Greenland/Bering cold coasts and W
+  Europe. calibration/basinheat_20261130/. Nordic warmth needs a directional ocean-heat (overturning) term at r70.
