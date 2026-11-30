@@ -126,6 +126,12 @@ class Params:
     basin_heat_share: float = 0.5    # e173: open-sea share above which the basin warms (full 0.2 higher)
     basin_heat_lat0: float = 52.0    # e173: |latitude| where it starts (full 6 deg poleward)
     basin_heat_lat1: float = 78.0    # e173: |latitude| where it ends (full 6 deg equatorward)
+    gateway_heat: float = 0.0        # e180: K of ocean heat on the eastern side of a high-latitude basin open to the pole (the Norwegian and Barents seas, the Atlantic inflow): x east-side x poleward sea share x band; 0 = off
+    gateway_km: float = 800.0        # e180: how far poleward (km) the sea share is taken (Gaussian sigma half this)
+    gateway_share: float = 0.5       # e180: poleward sea share at which it starts (full at 1)
+    gateway_side: float = 0.3        # e180: e12 side value (land to the east) for the full weight
+    gateway_lat0: float = 55.0       # e180: |latitude| where it starts (full 6 deg poleward)
+    gateway_lat1: float = 80.0       # e180: |latitude| where it ends
     subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
     subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)

@@ -1263,6 +1263,27 @@ class ClimateModel:
                 bandb = np.clip((al - p.basin_heat_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.basin_heat_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
                 self._basin_w = np.where(self.g.land, 0.0, np.clip((sh - p.basin_heat_share) / 0.2, 0.0, 1.0) * bandb)
             cur = cur + p.basin_heat * self._basin_w
+        if p.gateway_heat > 0:
+            # e180: the eastern side of a high-latitude basin that opens to the pole carries the warm inflow north
+            # (the Norwegian Atlantic Current, the West Spitsbergen and Barents inflow): r68 froze the sea off
+            # northern Norway Jan-Apr (-1.8 against WOA +2 to +3, Aug 0.9 vs 7.8; base To -10 C, e26/e171 +2.4).
+            # The western sides (East Greenland, Labrador) and basins closed poleward (Bering, Okhotsk, the Gulf
+            # of Alaska) stay as they are. Model geography only: e12 side x sea share poleward x latitude band.
+            if getattr(self, '_gateway_w', None) is None:
+                g = self.g
+                sea_f = (~g.land).astype(float)
+                r = p.gateway_km / g.cell_km
+                share = ndi.gaussian_filter(sea_f, r / 2.0, mode="nearest")
+                drow = np.sign(np.nanmean(np.gradient(np.asarray(g.lat, float), axis=0))) or 1.0
+                north = ndi.shift(share, (-drow * r, 0.0), order=1, mode="nearest")
+                south = ndi.shift(share, (drow * r, 0.0), order=1, mode="nearest")
+                pole = np.where(lat >= 0, north, south)
+                east = np.clip((-self.side if p.retrograde else self.side) / p.gateway_side, 0.0, 1.0)
+                al = np.abs(lat)
+                bandg = np.clip((al - p.gateway_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.gateway_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
+                openp = np.clip((pole - p.gateway_share) / max(1.0 - p.gateway_share, 1e-6), 0.0, 1.0)
+                self._gateway_w = np.where(g.land, 0.0, east * openp * bandg)
+            cur = cur + p.gateway_heat * self._gateway_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
         if p.sea_winter_mixing > 0:
             # e19: a sea cooled from above turns over: the dense cold surface
