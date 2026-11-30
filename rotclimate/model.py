@@ -2424,6 +2424,18 @@ class ClimateModel:
                     open_sea = np.where(ocean, 1.0 - (ice_state if ice_state is not None else 0.0), 0.0)
                     open_sh = gauss(open_sea, p.snow_inversion_open_km / g.cell_km)
                     dinv = dinv * np.clip(1.0 - open_sh / p.snow_inversion_open, 0.0, 1.0)
+                if p.snow_inversion_basin_m > 0:
+                    # e176: the deepest winter inversions pool in valleys ringed by ridges (Verkhoyansk, Oymyakon,
+                    # the Kolyma and Yukon basins: -45 to -50 C), where drained cold air cannot be mixed away; on
+                    # open plains (West Siberia, r67 screen: e128 cooled bk_60n_70e 3-4 C too cold) the wind keeps
+                    # the ground layer shallower. Depth below the smoothed highest land within snow_inversion_basin_km.
+                    if getattr(self, "_valley_w", None) is None:
+                        r = max(1, int(round(p.snow_inversion_basin_km / g.cell_km)))
+                        el = np.where(g.land, g.elev, 0.0)
+                        rim = ndi.gaussian_filter(ndi.maximum_filter(el, size=2 * r + 1, mode="nearest"), r / 2.0, mode="nearest")
+                        depth = np.clip(rim - el, 0.0, None)
+                        self._valley_w = p.snow_inversion_flat + (1.0 - p.snow_inversion_flat) * np.clip(depth / p.snow_inversion_basin_m, 0.0, 1.0)
+                    dinv = dinv * self._valley_w
                 T = T - dinv
             if p.ice_sheet_albedo > 0 or p.ice_sheet_dark > 0 or p.ice_sheet_cap > 0:
                 # e169: perennial land ice. Where even the warmest of the last twelve months stays below

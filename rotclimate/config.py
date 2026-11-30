@@ -431,6 +431,9 @@ class Params:
     snow_albedo: float = 0.0          # e16: K of land cooling under full snow cover per 480 W m-2 of sunshine
     snow_inversion_open: float = 0.0     # e170: share of unfrozen sea nearby at which the e128 inversion vanishes (linear); 0 = off
     snow_inversion_open_km: float = 200.0  # e170: radius (Gaussian sigma, km) over which open sea counts
+    snow_inversion_basin_m: float = 0.0  # e176: depth (m) of the ground below its surrounding ridges at which the inversion takes its full weight (valley cold pools: Verkhoyansk, Kolyma, Yukon); 0 = off
+    snow_inversion_basin_km: float = 300.0  # e176: radius (km) of the ridge search
+    snow_inversion_flat: float = 1.0  # e176: inversion weight on open plains (no surrounding ridge); 1 = as e128
     snow_inversion: float = 0.0       # e128: K of 2 m cooling under full snow cover in full darkness (surface inversion)
     snow_inversion_s: float = 200.0   # e128: daily-mean insolation (W m-2) above which no inversion persists
     snow_melt_sun: float = 0.0       # e138: mm/day of snowmelt per 480 W m-2 of daily sunshine (radiation melt), ramping in from snow_melt_sun_c; 0 = off
