@@ -1874,8 +1874,13 @@ class ClimateModel:
                     # ramping in over 8 K above dry_heating_hot_c). The hot plains run 2-4 C cold all year (Ganges
                     # -3.5, Sahel May -4, Najd -2.6) while a stronger dry_heating everywhere warmed the cold steppes
                     # (Kazakh steppe, Hokkaido: the r40 dry-heat refit failed its sealed set).
-                    Tl = Tl + np.where(land, p.dry_heating_hot * dry * S_dry / LAND_COUPLING_SREF
-                                       * np.clip((annual_eq - p.dry_heating_hot_c) / 8.0, 0.0, 1.0), 0.0)
+                    hot153 = np.clip((annual_eq - p.dry_heating_hot_c) / 8.0, 0.0, 1.0)
+                    if p.dry_heating_hot_highland_m > 0:
+                        # e153b: lowlands only (the warm plateaus are not the cold hot-dry plains)
+                        if getattr(self, '_e122_hs', None) is None:
+                            self._e122_hs = ndi.gaussian_filter(np.where(g.land, g.elev, 0.0), 150.0 / g.cell_km, mode="nearest")
+                        hot153 = hot153 * np.clip(1.0 - (self._e122_hs - p.dry_heating_hot_highland_m) / 500.0, 0.0, 1.0)
+                    Tl = Tl + np.where(land, p.dry_heating_hot * dry * S_dry / LAND_COUPLING_SREF * hot153, 0.0)
                 if p.desert_albedo > 0 and getattr(self, '_e194_rain', None) is not None:
                     # e194: bright bare sand where the model itself hardly rains (one-year memory)
                     bright = np.clip((p.desert_albedo_mm - self._e194_rain * p.year_days) / p.desert_albedo_mm, 0.0, 1.0)

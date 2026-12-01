@@ -458,6 +458,7 @@ class Params:
     dry_heating_hot_c: float = 15.0  # e153: ... ramping in over 8 K above this annual-mean land equilibrium (C)
     desert_albedo: float = 0.0       # e194: K of land cooling under 480 W/m2 of sunshine on bright sand: x clip((desert_albedo_mm - the model's own one-year rain) / desert_albedo_mm, 0, 1). Bare sand and rock reflect 35-45 % (savanna 15-20 %); the model had no land albedo, so the hyper-arid deserts (eastern Sahara +1.5, Tibesti +1.75 C) ran warm while e153 is needed for the moderate monsoon-margin deserts (Najd, Sudan, Deccan); world-legal (model rain); 0 = off
     desert_albedo_mm: float = 80.0   # e194: one-year model rain (mm) below which the ground turns bright (fully at 0)
+    dry_heating_hot_highland_m: float = 0.0  # e153b: e153 fades out from this smoothed elevation (150 km) to +500 m: the warm-biased plateaus (Zambia/Tanzania +1.0-1.1 C, Altiplano, Tibesti) are not the cold hot-dry lowlands (Najd, Sudan, Deccan, Sahel); 0 = off
     convective_omega_source: str = "observed"  # e154: "observed" (NCEP, Earth) or "wtg" (own-rain weak-temperature-gradient stand-in); without obs_omega the stand-in is used if omega_wtg_max > 0
     omega_div_dp: float = 30000.0  # T10b: depth (Pa) of the diverging low-level layer: omega_500 = this x low-level divergence
     omega_div_km: float = 500.0    # T10b: smoothing of the divergence (km)
