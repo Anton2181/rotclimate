@@ -11099,3 +11099,10 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   has no land albedo (e150 NCEP albedo fixed E Sahara/Tibesti but is Earth-only, not world-legal). Next: a world-legal
   albedo from the model's own long-term dryness / vegetation (bright where rain < ~100 mm/yr), paired with e153 - the two
   act on opposite groups. Testable on the 28 Nov bank (B1/B2).
+- NEW e194 desert_albedo (world-legal bright sand from the model's own one-year rain < desert_albedo_mm) and e153b
+  dry_heating_hot_highland_m (e153 on lowlands only), both off. Box tests on r71 (24 boxes, calibration/hotdry_20261201/):
+  e153 + e194 4.0 fixes the eastern Sahara (0.80) but over-cools Algeria (1.25) and wets Sudan; e153b at 800 m leaves the
+  Zambia/Tanzania plateaus warm (1.09-1.18: heated lowland air advected up) and the low eastern Sahara 1.11. Box means
+  1.012-1.022: NEGATIVE. The cold group (Najd, Sudan, Deccan, N India) and the warm group (E Sahara, Tibesti, Zambia,
+  Tanzania, Altiplano) are not separated by heat, brightness or height. Untried discriminator: the two groups' rain
+  error (cold group too WET, warm group about right or too dry) - i.e. fix the spurious rain itself first.
