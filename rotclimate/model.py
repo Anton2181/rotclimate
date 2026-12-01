@@ -1643,7 +1643,13 @@ class ClimateModel:
                     if p.cold_pool_pack > 0 and ice_state is not None:
                         # e193: the Arctic pack itself, felt only on the coasts that face it (short radius)
                         gate_p = np.clip((p.cold_pool_ice_lat * self.f_band - np.abs(lat)) / (4.0 * self.f_band), 0.0, 1.0)
-                        pack = gauss(np.where(land, 0.0, ice_state * (1.0 - gate_p)), p.cold_pool_pack_km / g.cell_km)
+                        ice_p = ice_state
+                        if p.cold_pool_pack_perennial:
+                            # e193b: ice that has lasted through the summer minimum
+                            per = getattr(self, '_e193_per', None)
+                            self._e193_per = ice_state.copy() if per is None else np.minimum(ice_state, per + dt_days / p.year_days)
+                            ice_p = self._e193_per
+                        pack = gauss(np.where(land, 0.0, ice_p * (1.0 - gate_p)), p.cold_pool_pack_km / g.cell_km)
                         centre = centre - p.continental_mean * dark * p.cold_pool_pack * pack
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium
