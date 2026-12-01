@@ -11133,3 +11133,9 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - Fourth sealed bank built (1 Dec 2026): calibration/sealed_bank_hl3_20261201, looser declared rule (100 km boxes,
   >= 250 km apart, clear of all three earlier banks), seed 20261202, 97 boxes (H1 20, H2 38, H3 39). High-latitude
   candidates (Iceland, NE Siberia) can now be sealed-tested.
+- NEW e183b subpolar_west (e183 heat only where land lies to the west), off. Box test on r71: the British Isles,
+  W Europe and N Norway are now untouched, SW Greenland 3.53 -> 3.09, but Iceland only 4.95 -> 4.68 (strength 20) and SE
+  Greenland (already +2.4 C) 2.09 -> 2.60. Iceland's air barely follows its sea: its continental land column (cause 2) is
+  the main missing piece; the ocean term is a necessary but small part. Next: a small-island term that limits the land
+  swing (Jan land_eq -18.7) by the island's land share within ~300 km, then pair with e183b; sealed-testable on the
+  fourth bank. calibration/ppe_20261123/gateway_records/boxes_e183b_west_r71.txt.

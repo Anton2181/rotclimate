@@ -1358,6 +1358,10 @@ class ClimateModel:
                 bands = np.clip((al - p.subpolar_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.subpolar_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
                 off = np.clip(ndi.distance_transform_edt(~g.land) * g.cell_km / p.subpolar_offshore_km, 0.0, 1.0)
                 w = np.where(g.land, 0.0, openp * bands * off)
+                if p.subpolar_west:
+                    # e183b: western side of the basin only (land to the west: Greenland for the Irminger Sea)
+                    sd = -self.side if p.retrograde else self.side
+                    w = w * np.clip(-sd / p.gateway_side, 0.0, 1.0)
                 if p.gateway_path_km > 0:
                     entry = (~g.land) & (al < (p.subpolar_lat0 + 6.0) * fb) & (share >= p.gateway_entry_share)
                     if entry.any():

@@ -143,6 +143,7 @@ class Params:
     subpolar_offshore_km: float = 200.0  # e183: distance from land (km) for the full weight (none at the coast)
     subpolar_lat0: float = 52.0      # e183: |latitude| where it starts (full 6 deg poleward)
     subpolar_lat1: float = 72.0      # e183: |latitude| where it ends
+    subpolar_west: bool = False      # e183b: the e183 heat only where land lies to the WEST (e12 side < 0, full at -gateway_side): the Irminger current runs east of Greenland round Iceland; the seas off the British Isles (open ocean to the west) take none (e183 made them 1.8 C warmer and 34 % wetter)
     subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
     subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)
