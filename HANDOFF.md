@@ -11117,3 +11117,11 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - W43 (e153 + e194 + e195 + longwave + dry_heating, 49 pts vs r71) FAIL: emulated optimum 1.0025 with all new terms ~0.
   calibration/ppe_20261123/W43_records/RESULT.md. Hot-dry stays open; lead: the dry-season column water of the
   monsoon-margin plains (model below NCEP), not a surface term.
+- Column-water check (r71 vs NCEP PW, calibration/hotdry_20261201/pwcheck.py): NOT a separator either. Summer column too
+  MOIST in both groups (Najd 32 vs 19 mm, Iran 20 vs 14, Sudan May-Jun 37 vs 25 | Tibesti 40 vs 15, Zambia 39-40 vs 29-34);
+  only Deccan / N India are too dry in their monsoon (35 vs 49). The cold group's radiative deficit is not low column
+  water. Every surface, albedo, evaporation, onset and column-water lever tried on 1 Dec fails to separate the cold group
+  (Najd, Sudan, Deccan, N India, Iran) from the warm group (E Sahara, Tibesti, Zambia/Tanzania, Altiplano). Remaining
+  untested idea: per-box diagnosis of the 'zonal' (latitude-band) column itself - the cold group sits at 15-30 N where the
+  EBM band includes the cool ocean; a land-ocean contrast in the zonal reference may be the root (cf. e43 cloud_reference
+  'earth' fixing N India vs S China).
