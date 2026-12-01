@@ -11147,3 +11147,6 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   too cold (<-1.5 C): N Norway 0.87 is all that is left (15-box mean 0.990). Iceland itself never moves (4.95). The
   subpolar North Atlantic sea temperature is the root of both Iceland and SW Greenland; e183b (west side) is the
   British-Isles-safe way to warm it but is too weak alone.
+- W44 (e183b + e197 joint, 41 pts vs r71) FAIL: emulated 0.999 with the island term off; screened s20 (west-side subpolar
+  heat 19 K from 58 deg) S142 0.9992, finalist 1.0013 (Kolyma coast 1.032). Iceland 4.95 -> 4.46 only.
+  calibration/ppe_20261123/W44_records/.
