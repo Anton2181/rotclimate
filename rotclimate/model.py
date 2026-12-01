@@ -1367,6 +1367,11 @@ class ClimateModel:
                 self._subpolar_w = w
             cur = cur + p.subpolar_heat * self._subpolar_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
+        if p.inland_sea_warm_lat > 0:
+            # e196: low-latitude enclosed seas are not chilled by their winter land
+            fb196 = getattr(self, 'f_band', 1.0)
+            low = np.clip((p.inland_sea_warm_lat * fb196 - np.abs(self.g.lat)) / (5.0 * fb196), 0.0, 1.0)
+            pull = np.where(Tl < To, (1.0 - low) * pull, pull)
         if p.inland_sea_polar_lat > 0:
             # e188: ice-choked polar seas do not take the land's summer heat
             fb = getattr(self, 'f_band', 1.0)

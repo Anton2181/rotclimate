@@ -461,6 +461,7 @@ class Params:
     dry_heating_hot_highland_m: float = 0.0  # e153b: e153 fades out from this smoothed elevation (150 km) to +500 m: the warm-biased plateaus (Zambia/Tanzania +1.0-1.1 C, Altiplano, Tibesti) are not the cold hot-dry lowlands (Najd, Sudan, Deccan, Sahel); 0 = off
     sparse_evap: float = 0.0         # e195: land evaporation x (1 - this x clip((sparse_evap_mm - model one-year rain) / sparse_evap_mm, 0, 1)): sparse dry-land vegetation draws only the top of the soil, a crusted surface stops evaporating (Sudan r71: evaporation = rain Jun-Sep, 28 mm in Oct, the column recycled its own soil and the rains ran May-Oct); world-legal; 0 = off
     sparse_evap_mm: float = 600.0    # e195: one-year model rain (mm) below which evaporation is cut (fully at 0)
+    inland_sea_warm_lat: float = 0.0  # e196: equatorward of this |latitude| an enclosed sea is pulled only toward WARMER land (the e2 inland_sea_warming): the Red Sea and the Gulf stay warm in winter (fed by the Indian Ocean; WOA Jan 25.6 C) while the pull chilled them toward the cooler winter land (r71 21.3 C; Sudan -2.5 C in Jan, Najd -1.7); 0 = off
     convective_omega_source: str = "observed"  # e154: "observed" (NCEP, Earth) or "wtg" (own-rain weak-temperature-gradient stand-in); without obs_omega the stand-in is used if omega_wtg_max > 0
     omega_div_dp: float = 30000.0  # T10b: depth (Pa) of the diverging low-level layer: omega_500 = this x low-level divergence
     omega_div_km: float = 500.0    # T10b: smoothing of the divergence (km)

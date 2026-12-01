@@ -11125,3 +11125,8 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   untested idea: per-box diagnosis of the 'zonal' (latitude-band) column itself - the cold group sits at 15-30 N where the
   EBM band includes the cool ocean; a land-ocean contrast in the zonal reference may be the root (cf. e43 cloud_reference
   'earth' fixing N India vs S China).
+- Nearby-sea check: model seas by the cold group are too cold (Red Sea Jan 21.3 vs WOA 25.6, 2-5 C all year; Gulf
+  1-2 C in winter). NEW e196 inland_sea_warm_lat (low-latitude enclosed seas pulled only toward warmer land), off:
+  Red Sea Jan 21.3 -> 22.7, but land boxes barely move (16-box mean 0.999 at 30 deg, 1.001 at 38). Not the lever.
+  The latitude-reference idea is also dead: the EBM already has a separate land column and both groups share latitudes
+  (Najd 25 N cold, E Sahara 27 N warm).
