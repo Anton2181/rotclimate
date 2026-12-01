@@ -11006,3 +11006,19 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - HL bank left: H1 9, H2 1, H3 6. Spent: YY ZZ AAA BBB. A new high-latitude bank is needed for the next boreal test.
 - NEXT (owner rule 6): the FULL joint recalibration (r71): all settings incl. planetary params, off-map land, rivers;
   free knobs incl. e185-e185g, e184, e187-e193. Then the atlas rebuild, post maps, commit, push.
+
+## r71 ADOPTED (1 Dec 2026): Earth part of the FULL joint recalibration (W41)
+- r71 = r70 + W41 e1: cold_pool_ice 2.73, continental_mean 6.58, continentality 0.29, land_amplitude 0.93,
+  land_offset -1.88, snow_inversion 24.12, wet_cooling 0.31, gateway_heat 67.7, cold_pool_pack_surface 19.5,
+  cold_pool_pack_km 491, winter westerly widening ON (sea, polar_fixed, core, ice 0.03, width 11.7, max_lat 67.9,
+  land_max 0.83), column_upwind 0.12 (255 km). r71w = r70w + same.
+- W41: Sobol 72 + base on 14 knobs vs r70 (plan_W41.json), emulator LOO corr 0.996; design best finalist 1.026;
+  emulated e1 finalist 0.9993 (S142 0.9834), dev6 0.9834 [0.9745, 0.9915] (T -2.5 %, P -0.8 %, regime max 1.007),
+  fine28 0.9947, sentinel 1.0087 (max sn_69n_156e 1.121), sealed CCC (third bank, all H2/H3 x12) S 0.9891 q05 0.957 PASS.
+- Gains: N Norway bk_69n_20e 0.54, W Alaska 0.82, Alaska interior 0.84, BC coast 0.87, Arctic Canada 0.88.
+  Losses: W Mongolia bk_46n_93e 1.08 (rain), British Isles 1.07 (+0.4 C), Ungava 1.07.
+- Records calibration/ppe_20261123/W41_records/, r71_adoption.json. Ref links output/ppe_20261201/ref71/r71_<part>.
+- Third bank calibration/sealed_bank_hl2_20261201 (13 boxes; H1 1 left). High latitudes now exhausted under the
+  current box rules: the next boreal test needs a declared looser rule (smaller boxes / spacing).
+- NEXT: world part of the recalibration (planet params, off-map land, rivers on r71w), Earth corrections retrained,
+  atlas rebuild (copy scripts/world_campaign_r58.py / select_world_r58.py / release_r59.sh to r71 versions).

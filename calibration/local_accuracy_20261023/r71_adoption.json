@@ -1,0 +1,72 @@
+{
+ "adopted": "1 Dec 2026",
+ "name": "r71",
+ "base": "r70",
+ "naming": "owner 30 Nov 2026 rule 6: one mechanism (r70) before the full joint recalibration; this is its Earth part (W41)",
+ "change": "Joint refit of 14 high-latitude / continental settings around r70, incl. the parked e185/e185b/e185e/e185f/e185g winter westerly widening and e184 column_upwind as free knobs",
+ "params": {
+  "cold_pool_ice": 2.73,
+  "continental_mean": 6.58,
+  "continentality": 0.29,
+  "land_amplitude": 0.93,
+  "land_offset": -1.88,
+  "snow_inversion": 24.12,
+  "wet_cooling": 0.31,
+  "gateway_heat": 67.71,
+  "cold_pool_pack_surface": 19.48,
+  "cold_pool_pack_km": 490.59,
+  "westerly_winter_sea": true,
+  "westerly_winter_polar_fixed": true,
+  "westerly_winter_core": true,
+  "westerly_winter_ice": 0.03,
+  "westerly_winter_width": 11.72,
+  "westerly_winter_max_lat": 67.86,
+  "westerly_winter_land_max": 0.83,
+  "column_upwind": 0.12,
+  "column_upwind_km": 255.0
+ },
+ "gates": {
+  "M3_finalist": {
+   "obj": 0.9993,
+   "S142": 0.9834,
+   "worst": "bk_46n_93e 1.076, british_isles 1.068, u2_59n_76w 1.066"
+  },
+  "dev6": {
+   "S": 0.9834,
+   "q05": 0.9745,
+   "q95": 0.9915,
+   "T": -0.0252,
+   "P": -0.0081,
+   "regime_max": 1.007,
+   "passes": true
+  },
+  "fine28": {
+   "S": 0.9947,
+   "passes": true
+  },
+  "sentinel": {
+   "S": 1.0087,
+   "max_box": "sn_69n_156e 1.121",
+   "passes": true,
+   "note": "limits 1.01 / 1.25"
+  },
+  "sealed_CCC": {
+   "bank": "calibration/sealed_bank_hl2_20261201",
+   "bands": [
+    "H2",
+    "H3"
+   ],
+   "N": 12,
+   "S": 0.9891,
+   "T": 0.0002,
+   "P": -0.022,
+   "q05": 0.9571,
+   "q95": 1.0203,
+   "passes": true,
+   "declaration": "calibration/ppe_20261123/W41_records/declaration_CCC.json",
+   "note": "Lena delta h2_69n_112e 0.854, h2_73n_91w 0.938; worst h2_69n_84e 1.068, h2_61n_52e 1.054"
+  }
+ },
+ "policy": "v9",
+ "M1_transfer": "pending"
+}
