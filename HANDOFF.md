@@ -11025,3 +11025,20 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   current box rules: the next boreal test needs a declared looser rule (smaller boxes / spacing).
 - NEXT: world part of the recalibration (planet params, off-map land, rivers on r71w), Earth corrections retrained,
   atlas rebuild (copy scripts/world_campaign_r58.py / select_world_r58.py / release_r59.sh to r71 versions).
+
+## r71 ATLAS BUILT (1 Dec 2026): full joint recalibration complete (owner rule 6 done)
+- World part W7 (scripts/world_campaign_r71.py; calibration/map_world_r71_planet): 241 guarded evaluations at ds32, planet
+  levers + latitude/bearing + off-map land free; only the start world passes the guards (0.252); selection (native ds8)
+  keeps it: r58/r59 geometry and planet levers on r71w (calibration/map_world_r71/selection.json). Figure of fit by
+  latitude: reports/figures/w7_world_search_latitude.png (raw fit flat 39-44.5 N, every other world loses a zone).
+- Corrections retrained for r71w (calibration/earth_correction_r71_20261201, not tracked, as r58): 31-region held-out
+  T 1.475 C (r58w 1.509), rain loss 0.400 (0.438).
+- Release chain scripts/run_r71_atlas.sh -> release_r71.sh complete (output/atlas_r71/run.log); browser smoke + 8 suites
+  pass (output/atlas_r71/browser_r71.json). atlases/earth_fit is now r71 (previous r58 atlas in
+  output/atlas_r71/previous_atlases/earth_fit_r58). Report reports/RELEASE_R71_20261201.md; maps r58 vs r71
+  reports/figures/r71/ (posted in chat). Corrected Koppen: hot steppe 10.7 -> 16.1 %, Csa 9.6 -> 11.7 %, Dfa 29 -> 24 %.
+- NOT DONE: the Claude copy (https://claude.ai/artifact/XypoZqva951RWZm4ni6FiP) still shows r58; republishing it
+  (scripts/package_atlas_artifact.py, ~220 files in several publishes) awaits the owner.
+- Open climate issues: NE Siberia winter range, subpolar N Atlantic coast rain (Iceland/Greenland), Sahel rain reach,
+  hot-dry cold bias, dry interiors. High-latitude sealed banks exhausted under current box rules (declare a looser rule
+  before the next boreal test).
