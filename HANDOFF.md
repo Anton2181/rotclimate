@@ -11046,3 +11046,16 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - Open climate issues: NE Siberia winter range, subpolar N Atlantic coast rain (Iceland/Greenland), Sahel rain reach,
   hot-dry cold bias, dry interiors. High-latitude sealed banks exhausted under current box rules (declare a looser rule
   before the next boreal test).
+
+## Next issue diagnosed on r71 (1 Dec 2026): hot-dry cold bias = monsoon rain reach (C1 + G2 + Sahel are one problem)
+- r71 hot cells (obs annual >= 22 C, 3,463 cells): obs rain < 250 mm: annual bias -1.9 C, hottest month -3.1 C, model rain x1.21;
+  250-500 mm: -2.3 / -3.3 C, x1.29; 500-1000 mm: -1.7 / -2.5 C, x1.13; 1000-1500 mm -1.2 C x0.89; > 1500 mm ~0. Humid tropics fine.
+  Not elevation (lowlands 0-200 m -1.2..-1.6 C; lapse_rate already 4.35).
+- Stage trace (r71, model taps): Najd July land_eq 35.2 (sea level) vs obs ~37.8 sea-level equivalent; the 'cloud' step costs
+  -1.0..-1.3 C because model cloud is 0.16-0.21 in Jul-Aug (Earth ~0.05) from spurious summer rain (14 mm vs 1-4).
+  Sudan s3_17n_34e rain season May-Oct 21-39 mm/month (obs May-Jun 3, Sep-Oct 10/3); Sahel 722 vs 521 mm, cloud 0.55-0.60.
+- So the hot-dry cold bias, the Sahel/Sudan/Najd excess and the 'rain belt to 21-22 N' are ONE problem: the monsoon rain
+  reaches too far poleward and too early/late over hot land. Earlier rate gates (e181), vents (e182), dry layer (e178) and
+  edge-humidity changes (e133) failed. Next candidate: limit the land ITCZ's poleward excursion by the model's own
+  low-level moisture convergence / heat-low depth, scored on the arid + tropical_dry regimes. Testable on the old bank
+  (B1 61, B2 49 left; tropics/subtropics).
