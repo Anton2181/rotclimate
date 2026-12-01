@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "policy": "v9",
+ "status": "NEW wave, declared before any W40 result",
+ "why": "High-Arctic coasts +3..+8 C warm all year under r69 (bk_68n_93w +5.3, Baffin bk_65n_68w +3.0, Great Bear bk_66n_114w +3.0, Chukotka +5.6): the e31/e162 cold pool ignores the Arctic pack (e162 gate cold_pool_ice_lat 66). cold_pool_ice_lat 85 screens S142 0.9874 (T -2.4 %) but finalist 1.020: SW Greenland 1.257, W Alaska 1.135, Ungava 1.121, BC 1.071, W Siberia 1.07 (already cold; the colder coasts' air reaches them through the heat transport). NEW e193 cold_pool_pack (pack share on its own radius). Joint refit with the e162 and e31 strengths.",
+ "method": "scripts/ppe.py Sobol wave 1 (32 + base), then scripts/finalist_emulate.py; finalist M3 on the v9 pool vs r69; then dev6, fine28, sentinel; sealed draw from the high-latitude bank (H1/H2) for adoption.",
+ "base": "calibration/local_accuracy_20261023/r69_params.json",
+ "base_set": {
+  "cold_pool_pack": 0.0,
+  "cold_pool_pack_km": 300.0
+ },
+ "reference": "output/ppe_20261130/ref69",
+ "reference_name": "r69",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261130/W40",
+ "seed": 20261240,
+ "wave1": 32,
+ "knobs": {
+  "cold_pool_pack": [
+   0.5,
+   5.0,
+   "lin"
+  ],
+  "cold_pool_pack_km": [
+   150.0,
+   600.0,
+   "lin"
+  ],
+  "cold_pool_ice": [
+   1.5,
+   5.0,
+   "lin"
+  ],
+  "continental_mean": [
+   4.5,
+   7.5,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r69; pass -> r70 candidate component (owner: mechanisms first, then the r70 joint recalibration)",
+ "base_note": "r69 as adopted (cold_pool_pack 0 at the base point)"
+}
