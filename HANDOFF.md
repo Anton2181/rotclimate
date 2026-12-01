@@ -11002,6 +11002,7 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   Ungava, BC, W Siberia through the heat transport. e193c applies the pack cooling to the station air only, like e128.
   Tried and small: e187 chi_ice, e191 ice_air_land, e192 snow_inversion_lag_days (all off by default).
 - Records calibration/arcticpack_20261201/, r70_adoption.json. Ref links output/ppe_20261130/ref70/r70_<part>.
+- M1 transfer r70w vs r69w world-legal S97 1.0000: the M1 pool has no high-Arctic box (Earth on the same 97: 0.99995); share undefined. M1 should add polar boxes.
 - HL bank left: H1 9, H2 1, H3 6. Spent: YY ZZ AAA BBB. A new high-latitude bank is needed for the next boreal test.
 - NEXT (owner rule 6): the FULL joint recalibration (r71): all settings incl. planetary params, off-map land, rivers;
   free knobs incl. e185-e185g, e184, e187-e193. Then the atlas rebuild, post maps, commit, push.
