@@ -1876,6 +1876,10 @@ class ClimateModel:
                     # (Kazakh steppe, Hokkaido: the r40 dry-heat refit failed its sealed set).
                     Tl = Tl + np.where(land, p.dry_heating_hot * dry * S_dry / LAND_COUPLING_SREF
                                        * np.clip((annual_eq - p.dry_heating_hot_c) / 8.0, 0.0, 1.0), 0.0)
+                if p.desert_albedo > 0 and getattr(self, '_e194_rain', None) is not None:
+                    # e194: bright bare sand where the model itself hardly rains (one-year memory)
+                    bright = np.clip((p.desert_albedo_mm - self._e194_rain * p.year_days) / p.desert_albedo_mm, 0.0, 1.0)
+                    Tl = Tl - np.where(land, p.desert_albedo * bright * S_dry / LAND_COUPLING_SREF, 0.0)
             if self.tap is not None: self.tap('dry_heating', d, Tl)
             if (p.cloud_radiation > 0 or p.cloud_longwave > 0) and cloud_prev is not None:
                 # e4: the latitude-mean land column carries its latitude's mean
@@ -3717,6 +3721,9 @@ class ClimateModel:
             soilP = soil_keep * soilP + (1 - soil_keep) * P
             if p.arid_rain_cut > 0 or p.desert_vent > 0:
                 rain_yr = P.copy() if rain_yr is None else rain_yr + (P - rain_yr) * min(dt_days / p.year_days, 1.0)
+            if p.desert_albedo > 0:
+                r194 = getattr(self, '_e194_rain', None)
+                self._e194_rain = P.copy() if r194 is None else r194 + (P - r194) * min(dt_days / p.year_days, 1.0)
             if p.permafrost_evap > 0:
                 T_pf = T_rep if T_pf is None else T_pf + (T_rep - T_pf) * min(dt_days / p.permafrost_lag_days, 1.0)
             if p.soil_bucket_mm > 0:
