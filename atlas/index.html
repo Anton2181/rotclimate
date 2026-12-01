@@ -2328,7 +2328,8 @@ window.atlasSave = async (filename, blob) => {
     // the packets load once per page, so switching climates reloads with the choice in the address
     const state = new URLSearchParams(location.hash.slice(1));
     if (e.target.value === "raw") state.set("climate", "raw"); else state.delete("climate");
-    if(variantOf(L)?.integrated_support&&settledUI)for(const [key,value] of Object.entries(settledUI.state()))state.set(key,value);
+    const Lc = meta.layers.find((l) => l.id === current);   // the handler has no layer in scope (was a ReferenceError: the switch did nothing)
+    if(Lc&&variantOf(Lc)?.integrated_support&&settledUI)for(const [key,value] of Object.entries(settledUI.state()))state.set(key,value);
     history.replaceState(null, "", "#" + state.toString());
     location.reload();
   });

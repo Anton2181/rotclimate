@@ -11037,7 +11037,11 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   pass (output/atlas_r71/browser_r71.json). atlases/earth_fit is now r71 (previous r58 atlas in
   output/atlas_r71/previous_atlases/earth_fit_r58). Report reports/RELEASE_R71_20261201.md; maps r58 vs r71
   reports/figures/r71/ (posted in chat). Corrected Koppen: hot steppe 10.7 -> 16.1 %, Csa 9.6 -> 11.7 %, Dfa 29 -> 24 %.
-- NOT DONE: the Claude copy (https://claude.ai/artifact/XypoZqva951RWZm4ni6FiP) still shows r58; republishing it
+- Claude copy REPUBLISHED 1 Dec (v27-31, 219 files in 4 batches + page fix): https://claude.ai/artifact/XypoZqva951RWZm4ni6FiP;
+  hosted data hashes match the pack; packed copy: 60 layers x 2 climates load, no page errors.
+- FIX (atlas page, pre-existing since <= r58): the Earth-corrected / raw climate switch threw "L is not defined" and did
+  nothing; atlas/index.html now looks the current layer up (template, atlases/earth_fit and the Claude copy patched).
+- (was) NOT DONE: the Claude copy still showed r58; republishing it
   (scripts/package_atlas_artifact.py, ~220 files in several publishes) awaits the owner.
 - Open climate issues: NE Siberia winter range, subpolar N Atlantic coast rain (Iceland/Greenland), Sahel rain reach,
   hot-dry cold bias, dry interiors. High-latitude sealed banks exhausted under current box rules (declare a looser rule
