@@ -11068,3 +11068,12 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   over-wet Sahel soils make its air 'not dry' (Sahel gain lost) and the W Amazon still loses 6-8 %: screen S142 1.0002,
   finalist 1.0158. Not adopted; e86b/e135b off by default. Next: a gate that does not depend on the model's own (wrong)
   Sahel soil, e.g. the desert lying POLEWARD of the belt (the Saharan/Arabian heat low feeding the dry layer aloft).
+- Iceland diagnosed on r71 (bk_64n_19w, -4.7 C every month, rain 244/1191 mm): TWO causes.
+  (1) Model sea round Iceland -1.6..+1.0 C all year (WOA +5..+9.5; no Irminger/North Atlantic Drift); gateway heat (r69) is
+  east-side only and does not reach it. e183 subpolar_heat 12 K warms Iceland only +1.3 C while the British Isles +1.8 C
+  and 34 % wetter (calibration/ppe_20261123/gateway_records/screens_e183.txt).
+  (2) The island takes the latitude band's LAND column: Jan land_eq -18.7 C (zonal 64 N land, Siberia/Canada), air after
+  the heat solve -7.7 C sea-level (Earth ~ -1). A 300 km island in a +5 C sea should be fully maritime.
+  Next: a small-island maritime term (land_eq toward the surrounding sea air by island size / land share within ~300 km)
+  together with e183 confined poleward of ~58 N (subpolar_lat0) so W Europe is untouched. Needs a high-latitude sealed
+  set: declare a looser box rule first (all three high-latitude banks are spent).
