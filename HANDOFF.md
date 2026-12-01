@@ -11114,3 +11114,6 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   is radiative, not evaporative. Paired with e153 (heating): box means 1.020-1.041, NEGATIVE (Mongolia, Texas, inland
   Australia, Iran harmed). Hot-dry remains open; e153/e194/e195 are complementary pieces for a joint refit with an
   explicit dry-air longwave term (cloud_longwave / lw_ref_rh) free.
+- W43 (e153 + e194 + e195 + longwave + dry_heating, 49 pts vs r71) FAIL: emulated optimum 1.0025 with all new terms ~0.
+  calibration/ppe_20261123/W43_records/RESULT.md. Hot-dry stays open; lead: the dry-season column water of the
+  monsoon-margin plains (model below NCEP), not a surface term.
