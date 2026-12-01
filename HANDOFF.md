@@ -11077,3 +11077,7 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   Next: a small-island maritime term (land_eq toward the surrounding sea air by island size / land share within ~300 km)
   together with e183 confined poleward of ~58 N (subpolar_lat0) so W Europe is untouched. Needs a high-latitude sealed
   set: declare a looser box rule first (all three high-latitude banks are spent).
+  e183 confined north (subpolar_lat0 58/60, 8-15 K) on r71, NEGATIVE: Iceland T MAE 4.95 -> 4.17 at best, British Isles
+  1.12 -> 1.33-1.59 C (rain loss 0.35 -> 0.41-0.49), SE Greenland and N Norway worse
+  (calibration/ppe_20261123/gateway_records/boxes_e183_north_r71.txt). The sea term alone cannot fix Iceland; the island's
+  continental land column (cause 2) is the bigger lever.
