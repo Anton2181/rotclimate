@@ -1,0 +1,64 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "policy": "v9",
+ "status": "NEW wave, declared after the e183b/e197 box tests and before any W44 run",
+ "why": "Iceland (-4.7 C all year) and SW Greenland (-2.5 C) on r71: the model's subpolar North Atlantic is 6-8 C too cold. NEW e183b (subpolar heat only where land lies to the west) spares the British Isles but alone moves Iceland 4.95 -> 4.68; NEW e197 island_maritime (+ e197b lat, e197c open-water gate) gains on Greenland/N Norway coasts but its open-water gate needs the warmer sea. Joint refit of the two.",
+ "method": "scripts/ppe.py: Sobol wave 1 (40 + base), GP emulators, finalist_emulate; finalist M3 vs r71; dev6, fine28, sentinel; ONE sealed draw from the fourth bank (calibration/sealed_bank_hl3_20261201, H2/H3), declared before the draw.",
+ "base": "calibration/local_accuracy_20261023/r71_params.json",
+ "base_set": {
+  "subpolar_heat": 0.0,
+  "subpolar_west": true,
+  "subpolar_lat0": 52.0,
+  "subpolar_offshore_km": 200.0,
+  "island_maritime": 0.0,
+  "island_lat0": 55.0,
+  "island_sea_c": -1.0
+ },
+ "reference": "output/ppe_20261201/ref71",
+ "reference_name": "r71",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261201/W44",
+ "seed": 20261244,
+ "wave1": 40,
+ "knobs": {
+  "subpolar_heat": [
+   10.0,
+   50.0,
+   "lin"
+  ],
+  "subpolar_lat0": [
+   50.0,
+   60.0,
+   "lin"
+  ],
+  "subpolar_offshore_km": [
+   30.0,
+   200.0,
+   "lin"
+  ],
+  "island_maritime": [
+   0.0,
+   0.8,
+   "lin"
+  ],
+  "island_lat0": [
+   52.0,
+   62.0,
+   "lin"
+  ],
+  "island_sea_c": [
+   -2.5,
+   0.5,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r71; pass -> r72",
+ "base_note": "r71 as adopted (subpolar_heat 0, island_maritime 0 at the base point)"
+}
