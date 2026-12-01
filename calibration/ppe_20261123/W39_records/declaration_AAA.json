@@ -1,0 +1,14 @@
+{
+ "declared": "1 Dec 2026, before the draw (policy v9 M2_bank_sealed; high-latitude bank)",
+ "set": "AAA",
+ "bank": "calibration/sealed_bank_hl_20261130",
+ "candidate": "e185 g658 = r69 + westerly_winter_sea, westerly_winter_polar_fixed, westerly_winter_core (e185g) on; westerly_winter_width 22.52, westerly_winter_max_lat 65.82, westerly_winter_land_max 0.61 (e185f), westerly_winter_ice 0.03 (calibration/ppe_20261123/W39_records/g658_params.json)",
+ "reference": "r69",
+ "bands": ["H2", "H3"],
+ "N": 12,
+ "pass": "sealed5: S <= 1.0 and bootstrap q05 < 1.0; ONE paired run",
+ "prior_gates": "M3 finalist obj 0.9997 (S142 0.9951; worst bk_69n_26w 1.037, western_europe 1.020, bk_67n_176w 1.019); dev6 0.9951 [0.9914, 0.9984] PASS; fine28 1.0031 PASS; sentinel 0.9988, max sn_69n_156e 1.002 PASS",
+ "design_note": "W37/e185d/e185e failed finalist (Ungava, NWT, Baffin); e185f land-share cutoff with sea ice; W39 Sobol refit of the four widening knobs, emulated optimum em2 finalist 1.0003; e185g keeps the jet's equatorward half (western Europe 1.029 -> 1.020).",
+ "choice_note": "g658 is the only candidate with finalist < 1 (g645 1.0009, em2 1.0003, em1 1.0005). Stated before the draw. Bands H2/H3: the widening acts at 55-75 N.",
+ "adoption_name": "r70"
+}
