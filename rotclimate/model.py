@@ -3088,6 +3088,9 @@ class ClimateModel:
                 if p.soil_feedback > 0:
                     # e90: a wet monsoon land re-evaporates more of its rain (soil moisture - rain feedback)
                     recyc = p.land_recycling * (1.0 + p.soil_feedback * np.clip((soil_w / p.soil_bucket_mm - 0.5) / 0.5, 0.0, 1.0))
+                if p.sparse_evap > 0 and getattr(self, '_e194_rain', None) is not None:
+                    # e195: sparse dry-land plants and crusted soil evaporate less of the stored water
+                    recyc = recyc * (1.0 - p.sparse_evap * np.clip((p.sparse_evap_mm - self._e194_rain * p.year_days) / p.sparse_evap_mm, 0.0, 1.0))
                 E_land = np.where(land, np.minimum(recyc * pet * beta, soil_w / dt_days), 0.0) / DAY
             else:
                 E_land = np.where(land, p.land_recycling * soilP * energy, 0.0) / DAY
@@ -3726,7 +3729,7 @@ class ClimateModel:
             soilP = soil_keep * soilP + (1 - soil_keep) * P
             if p.arid_rain_cut > 0 or p.desert_vent > 0:
                 rain_yr = P.copy() if rain_yr is None else rain_yr + (P - rain_yr) * min(dt_days / p.year_days, 1.0)
-            if p.desert_albedo > 0:
+            if p.desert_albedo > 0 or p.sparse_evap > 0:
                 r194 = getattr(self, '_e194_rain', None)
                 self._e194_rain = P.copy() if r194 is None else r194 + (P - r194) * min(dt_days / p.year_days, 1.0)
             if p.permafrost_evap > 0:
