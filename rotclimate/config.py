@@ -137,6 +137,8 @@ class Params:
     gateway_sea_path: bool = False  # e189: e180b distance measured through the sea only (an entrance must be water-connected: r69 fed the Laptev/East Siberian Sea from the Sea of Okhotsk across Siberia, +3 C year-round, August 14 C vs WOA18 4)
     gateway_entry_eq: float = 0.0  # e189b: an entrance counts only where the sea share along the meridian toward the equator (1500 km memory) exceeds this (0.2 ramp): the inflow comes from a warm ocean equatorward (the Atlantic into the Barents Sea), not from a shelf sea backed by land (the Laptev Sea counted itself as the entrance at f_band 1.14); 0 = off
     continentality_highland_m: float = 0.0  # e190: the continental (chi > 0.5) widening of e1/e33 fades to 0 from this smoothed elevation (150 km) to +1,000 m, as e122 does for continental_depth (continentality 0.9 widened the Altai/Zaisan and Mongolian basins by +11 C); 0 = off
+    ice_air_land: float = 0.0  # e191: air over sea ice moves this share toward the land equilibrium of the land around it (land-weighted, ice_air_land_km), only colder, x clip(land share / 0.2): in winter the ice-covered Arctic seas are as cold as their coasts (r69 Arctic-coast boxes +7..+12 C in Feb-Apr; ice air took the weakly continental sea-cell equilibrium); 0 = off
+    ice_air_land_km: float = 600.0  # e191: Gaussian radius (km) of that land
     subpolar_heat: float = 0.0       # e183: K of overturning heat in the OPEN subpolar sea (pole-open basins, beyond subpolar_offshore_km from land, |lat| subpolar_lat0..subpolar_lat1, fading from the basin entrance as e180b); coasts keep their own currents; 0 = off
     subpolar_offshore_km: float = 200.0  # e183: distance from land (km) for the full weight (none at the coast)
     subpolar_lat0: float = 52.0      # e183: |latitude| where it starts (full 6 deg poleward)
@@ -471,6 +473,7 @@ class Params:
     snow_inversion_flat: float = 1.0  # e176: inversion weight on open plains (no surrounding ridge); 1 = as e128
     snow_inversion: float = 0.0       # e128: K of 2 m cooling under full snow cover in full darkness (surface inversion)
     snow_inversion_s: float = 200.0   # e128: daily-mean insolation (W m-2) above which no inversion persists
+    snow_inversion_lag_days: float = 0.0  # e192: the e128 darkness uses the insolation this many days earlier: a winter of radiative cooling leaves the snow and ground a cold store that holds the inversion into March (r69 Arctic coasts +7..+12 C in Feb-Apr, coldest month January vs Jan-Mar observed), and autumn ground still warm; 0 = off
     snow_melt_sun: float = 0.0       # e138: mm/day of snowmelt per 480 W m-2 of daily sunshine (radiation melt), ramping in from snow_melt_sun_c; 0 = off
     snow_melt_sun_c: float = -6.0    # e138: air temperature (C) where radiation melt starts (full 3 K above)
     pole_frozen_sea: float = 0.0      # e129: weight of winter-frozen sea in the poleward cold-air source (pole_land); 0 = land only

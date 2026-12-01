@@ -2115,7 +2115,15 @@ class ClimateModel:
                     hold = np.clip(ice_h / 30.0, 0.0, 1.0)
                     ice_state = np.maximum(ice_state, hold)
                     SST_h = SST + hold * (-1.8 - SST)
-                T_sea_eq = SST_h + p.sea_ice * ice_state * (np.minimum(Tl, 0.0) - SST_h)
+                Tl_ice = Tl
+                if p.ice_air_land > 0:
+                    # e191: air over the ice takes the cold of the surrounding land (land-weighted mean, only colder)
+                    if getattr(self, '_e191_lw', None) is None:
+                        self._e191_lw = gauss(land.astype(float), p.ice_air_land_km / g.cell_km)
+                    Tn = gauss(np.where(land, Tl, 0.0), p.ice_air_land_km / g.cell_km) / np.maximum(self._e191_lw, 1e-6)
+                    wl = p.ice_air_land * np.clip(self._e191_lw / 0.2, 0.0, 1.0)
+                    Tl_ice = np.where(land, Tl, Tl + wl * np.minimum(Tn - Tl, 0.0))
+                T_sea_eq = SST_h + p.sea_ice * ice_state * (np.minimum(Tl_ice, 0.0) - SST_h)
                 if p.westerly_winter_ice > 0:
                     # e185f: land share with winter sea ice as land, for the next step's westerly widening
                     lf = g.land.astype(float)
@@ -2537,7 +2545,7 @@ class ClimateModel:
                 # air above (Yakutia, the Yukon, Hudson Bay lowlands: 2 m air
                 # 5-10 K below 850 hPa). Station air sits in that inversion;
                 # the mixed air the heat solve carries does not.
-                S_i = daily_insolation(lat, declination(d, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)
+                S_i = daily_insolation(lat, declination(d - p.snow_inversion_lag_days, p.tilt, p.winter_solstice_day, p.year_days), p.solar_flux)   # e192 lag
                 dark = np.clip(1.0 - S_i / p.snow_inversion_s, 0.0, 1.0)
                 cover_i = np.where(land, 1.0 - np.exp(-swe / SNOW_COVER_MM), 0.0)
                 dinv = p.snow_inversion * cover_i * dark
