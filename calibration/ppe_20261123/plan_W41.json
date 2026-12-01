@@ -1,0 +1,106 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "policy": "v9",
+ "status": "NEW wave, declared after the r70 adoption and before any W41 run",
+ "why": "Earth part of the owner-declared FULL joint recalibration (r71; owner rule 6, 30 Nov). Joint refit of the high-latitude and continental settings around r70 (e193c), with the parked mechanisms as free knobs: e185/e185b/e185e/e185f/e185g winter westerly widening (W37, W39: dev gains, sealed AAA fail), e184 column_upwind, and the main continental/snow/cold-pool/gateway terms. Planetary parameters are fixed on Earth (tilt 23.44); they, the off-map land and the rivers are refitted in the world part after this.",
+ "method": "scripts/ppe.py: Sobol wave 1 (72 + base), GP emulators; emulator waves of 12 (scripts/finalist_emulate.py), at most 2; close when predicted gain < 0.003. Finalist M3 (obj < 1) vs r70; dev6, fine28, sentinel; ONE sealed draw declared before the draw (new high-latitude bank needed: HL H2 1, H3 6 left).",
+ "base": "calibration/local_accuracy_20261023/r70_params.json",
+ "base_set": {
+  "westerly_winter_sea": true,
+  "westerly_winter_polar_fixed": true,
+  "westerly_winter_core": true,
+  "westerly_winter_ice": 0.03,
+  "westerly_winter_width": 0.0,
+  "westerly_winter_max_lat": 64.0,
+  "westerly_winter_land_max": 0.75,
+  "column_upwind": 0.0,
+  "column_upwind_km": 255.0
+ },
+ "reference": "output/ppe_20261130/ref70",
+ "reference_name": "r70",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261201/W41",
+ "seed": 20261241,
+ "wave1": 72,
+ "knobs": {
+  "westerly_winter_width": [
+   0.0,
+   30.0,
+   "lin"
+  ],
+  "westerly_winter_max_lat": [
+   60.0,
+   68.0,
+   "lin"
+  ],
+  "westerly_winter_land_max": [
+   0.5,
+   0.9,
+   "lin"
+  ],
+  "cold_pool_pack_surface": [
+   8.0,
+   24.0,
+   "lin"
+  ],
+  "cold_pool_pack_km": [
+   150.0,
+   500.0,
+   "lin"
+  ],
+  "cold_pool_ice": [
+   2.0,
+   5.0,
+   "lin"
+  ],
+  "continental_mean": [
+   5.0,
+   7.5,
+   "lin"
+  ],
+  "continentality": [
+   0.15,
+   0.5,
+   "lin"
+  ],
+  "land_amplitude": [
+   0.88,
+   1.0,
+   "lin"
+  ],
+  "snow_inversion": [
+   12.0,
+   26.0,
+   "lin"
+  ],
+  "gateway_heat": [
+   20.0,
+   70.0,
+   "lin"
+  ],
+  "wet_cooling": [
+   0.3,
+   0.42,
+   "lin"
+  ],
+  "land_offset": [
+   -2.2,
+   -1.4,
+   "lin"
+  ],
+  "column_upwind": [
+   0.0,
+   0.3,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r70; pass -> r71 (Earth part of the full recalibration); then world refit (planet params, off-map land, rivers), Earth corrections, atlas rebuild",
+ "base_note": "r70 as adopted (westerly_winter_width 0 and column_upwind 0 at the base point: both off)"
+}
