@@ -144,6 +144,7 @@ class Params:
     subpolar_lat0: float = 52.0      # e183: |latitude| where it starts (full 6 deg poleward)
     subpolar_lat1: float = 72.0      # e183: |latitude| where it ends
     subpolar_west: bool = False      # e183b: the e183 heat only where land lies to the WEST (e12 side < 0, full at -gateway_side): the Irminger current runs east of Greenland round Iceland; the seas off the British Isles (open ocean to the west) take none (e183 made them 1.8 C warmer and 34 % wetter)
+    subpolar_entry_share: float = 0.0  # e183d: sea share (Gaussian, gateway_km/2) an e183 entrance needs; 0 = gateway_entry_share. The Atlantic south of Iceland is wide open ocean; the semi-enclosed Bering Sea fed the Kolyma/Chukotka coasts under e183b
     island_maritime: float = 0.0     # e197: the land's seasonal swing x (1 - this x clip((0.6 - land share within island_km) / 0.3, 0, 1)): an island in the ocean swings with the sea, not with its latitude's continental land column (Iceland Jan land_eq -18.7 C, swing ~28 vs ~12 observed); 0 = off
     island_km: float = 300.0         # e197: Gaussian radius (km) of that land share
     island_lat0: float = 0.0         # e197b: e197 only poleward of this |latitude| (5-deg ramp): the latitude band's continental swing is extreme only at high latitude (e197 alone damped the British Isles, Japan and New Zealand, whose swing was right); 0 = everywhere
