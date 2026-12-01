@@ -11106,3 +11106,11 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   1.012-1.022: NEGATIVE. The cold group (Najd, Sudan, Deccan, N India) and the warm group (E Sahara, Tibesti, Zambia,
   Tanzania, Altiplano) are not separated by heat, brightness or height. Untried discriminator: the two groups' rain
   error (cold group too WET, warm group about right or too dry) - i.e. fix the spurious rain itself first.
+- Rain-source trace (r71, model trace_cells; scratchpad raintrace.py): Sudan s3_17n_34e evaporation ~= rain Jun-Sep and
+  28 mm in Oct (rain 11): the column recycles its own soil water; the Sahel rains Apr-Oct on 31-68 mm/month evaporation.
+  NEW e195 sparse_evap (less evaporation where the model's own one-year rain is low), off. Box tests (25 boxes):
+  it helps the WARM group (E Sahara 0.79, Tibesti 0.86, Zambia/Tanzania 0.89-0.91, Sahel rain 0.39 -> 0.33) but makes the
+  COLD group colder (Najd 2.73 -> 3.57, Iran 2.66 -> 3.74 C): drier air, less downward longwave - the cold group's deficit
+  is radiative, not evaporative. Paired with e153 (heating): box means 1.020-1.041, NEGATIVE (Mongolia, Texas, inland
+  Australia, Iran harmed). Hot-dry remains open; e153/e194/e195 are complementary pieces for a joint refit with an
+  explicit dry-air longwave term (cloud_longwave / lw_ref_rh) free.
