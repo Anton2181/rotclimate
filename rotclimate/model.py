@@ -1640,6 +1640,11 @@ class ClimateModel:
                             self._e162_gate = np.clip((p.cold_pool_ice_lat * self.f_band - np.abs(lat)) / (4.0 * self.f_band), 0.0, 1.0)
                         ice_near = gauss(np.where(land, 0.0, ice_state * self._e162_gate), self._e162_sig)
                         centre = centre - p.continental_mean * dark * p.cold_pool_ice * ice_near
+                    if p.cold_pool_pack > 0 and ice_state is not None:
+                        # e193: the Arctic pack itself, felt only on the coasts that face it (short radius)
+                        gate_p = np.clip((p.cold_pool_ice_lat * self.f_band - np.abs(lat)) / (4.0 * self.f_band), 0.0, 1.0)
+                        pack = gauss(np.where(land, 0.0, ice_state * (1.0 - gate_p)), p.cold_pool_pack_km / g.cell_km)
+                        centre = centre - p.continental_mean * dark * p.cold_pool_pack * pack
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium
             if self.tap is not None: self.tap('continental', d, Tl)

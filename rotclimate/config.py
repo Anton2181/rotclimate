@@ -480,6 +480,8 @@ class Params:
     cold_pool_ice: float = 0.0        # e162: the e31 cold-pool shift also x this x the model's own sea-ice share within cold_pool_ice_km (ice equatorward of cold_pool_ice_lat); 0 = off
     cold_pool_ice_km: float = 600.0
     cold_pool_ice_lat: float = 66.0
+    cold_pool_pack: float = 0.0       # e193: the e31 cold-pool shift also x this x the share of model sea ice POLEWARD of cold_pool_ice_lat (the Arctic pack) within cold_pool_pack_km: the coasts facing the pack (Canadian Arctic, Baffin, the Siberian and Chukchi coasts) ran +3..+8 C warm all year under r69; with the e162 radius (600 km) the pack chilled SW Greenland, W Alaska, Ungava and BC; 0 = off
+    cold_pool_pack_km: float = 300.0  # e193: Gaussian radius (km) of that pack share
     sea_ice_dark_s: float = 0.0     # e167: daily sunshine (W m-2) below which a sea at freezing freezes regardless of the e127b air gate (none above 2x); 0 = off
     sea_ice_open_km: float = 0.0    # e168: fetch (km) of the equatorward sea share that blocks e167 polar-night freezing; 0 = off
     sea_ice_open_share: float = 0.75 # e168: equatorward sea share above which a sea stays open in the polar night (0.2 fade below)
