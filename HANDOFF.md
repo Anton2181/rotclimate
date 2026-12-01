@@ -11150,3 +11150,10 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - W44 (e183b + e197 joint, 41 pts vs r71) FAIL: emulated 0.999 with the island term off; screened s20 (west-side subpolar
   heat 19 K from 58 deg) S142 0.9992, finalist 1.0013 (Kolyma coast 1.032). Iceland 4.95 -> 4.46 only.
   calibration/ppe_20261123/W44_records/.
+- e183b with coastal water included (subpolar_offshore_km 1, heat 35, lat0 58, west side) finally moves Iceland
+  (4.95 -> 3.63 C; British Isles/W Europe untouched) but heats the Pacific-side Arctic coasts (Kolyma bk_68n_166e
+  4.62 -> 5.76, Chukotka 2.35 -> 2.93): land lies to their west too. NEW e183c (the e183 entrance must have open ocean
+  equatorward, gateway_entry_eq; only active when that is set, r71 has it off) does not separate them (the Kolyma map's
+  entrance is the Bering Sea/Pacific). Ending the band at 69-70 trades Iceland back (4.01/3.86) for Kolyma 5.19/5.40.
+  Next: an Atlantic-only entrance (e.g. through-sea path from an entrance whose equatorward ocean is the widest basin,
+  or the e189 sea path from the gateway entrance only) - Iceland's warm water must be traced from the Atlantic.

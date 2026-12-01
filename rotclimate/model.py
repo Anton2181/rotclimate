@@ -1364,6 +1364,10 @@ class ClimateModel:
                     w = w * np.clip(-sd / p.gateway_side, 0.0, 1.0)
                 if p.gateway_path_km > 0:
                     entry = (~g.land) & (al < (p.subpolar_lat0 + 6.0) * fb) & (share >= p.gateway_entry_share)
+                    if p.gateway_entry_eq > 0:
+                        # e183c: the overturning heat enters from an open ocean equatorward (the Atlantic), not from a
+                        # shelf sea backed by land (the East Siberian Sea under e183b warmed the Kolyma coast)
+                        entry = entry & (self._equatorward_sea(1500.0) >= p.gateway_entry_eq)
                     if entry.any():
                         w = w * np.exp(-ndi.distance_transform_edt(~entry) * g.cell_km / p.gateway_path_km)
                     else:
