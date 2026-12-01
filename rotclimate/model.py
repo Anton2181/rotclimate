@@ -3109,6 +3109,15 @@ class ClimateModel:
                         trop = np.clip((p.onset_base_lat - np.abs(lat)) / (5.0 * self.f_band), 0.0, 1.0)
                         if p.onset_base_dry >= 0 and chi_dry is not None:
                             trop = trop * np.clip((chi_dry - p.onset_base_dry) / 0.2, 0.0, 1.0)   # e135b
+                        if p.onset_base_descent > 0:
+                            # e135c: the cap only under the monsoon descent (the Saharan/Arabian dry layer aloft)
+                            if g.descent is not None:
+                                mpos_c = (d / p.year_days * 12.0 - 0.5) % 12.0
+                                m0_c = int(np.floor(mpos_c)); fr_c = mpos_c - m0_c
+                                dsc_c = (1.0 - fr_c) * g.descent[m0_c] + fr_c * g.descent[(m0_c + 1) % 12]
+                            else:
+                                dsc_c = self._descent(P_last) if P_last is not None else 0.0
+                            trop = trop * np.clip(dsc_c / p.onset_base_descent, 0.0, 1.0)
                         instab = np.where(land, instab * (1.0 - p.onset_base * ramp * trop), instab)
             else:
                 instab = 1.0

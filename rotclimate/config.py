@@ -349,6 +349,7 @@ class Params:
     onset_gap_deg: float = 5.0        # e86: the rain belt runs this far equatorward of the land ITCZ (Saharan air layer over the shallow monsoon)
     onset_hemisphere: bool = False   # e86b: the e86/e93/e135 'poleward of the rain belt' ramp measured on each cell's own side of the equator (|lat| - sign(lat) x ITCZ); off = lat - ITCZ, which for southern cells in southern summer suppressed the monsoon between the belt and the equator and never the dry side poleward of it (N Australia 1.50 under e135)
     onset_base_dry: float = -1.0     # e135b: the e135 pre-onset cap only in air off dry land: x clip((chi_dry - this) / 0.2, 0, 1) (the Saharan air layer; the southern Amazon and N Australia rains start from land heating before the belt, which e135 killed: 1.45-1.58); < 0 = off
+    onset_base_descent: float = 0.0  # e135c: the e135 pre-onset cap only under the e49 monsoon descent: x clip(descent / this, 0, 1) (mm/day of driving monsoon heating): the dry layer aloft over the Sahel and Arabia is the Asian monsoon's descent; the southern Amazon and N Australia lie under none; 0 = off
     slope_convection: float = 0.0     # e88: added warm-moist convective boost over sun-heated mountain slopes x clip(subgrid relief / slope_convection_km) x clip((T - 18) / 8) x moisture; 0 = off
     slope_convection_km: float = 1.0  # e88: subgrid relief (km) for the full slope trigger
     convective_rh_heat: float = 0.0   # e92: over land the convective closure's critical column RH falls by this x clip((T - 18) / 8, 0, 1):
