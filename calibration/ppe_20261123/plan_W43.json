@@ -1,0 +1,68 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "policy": "v9",
+ "status": "NEW wave, declared after the e153/e194/e195 box tests and before any W43 run",
+ "why": "Hot-dry land on r71 splits into a COLD group (Najd, Sudan, Deccan, N India, Iran, Sahel: radiative deficit, too wet) and a WARM group (E Sahara, Tibesti, Zambia/Tanzania plateaus, Altiplano). Single terms each fix one group and harm the other: e153 dry_heating_hot warms the cold group (Najd 2.73 -> 2.25) and overheats the warm group; e195 sparse_evap cools/dries the warm group (E Sahara 0.79, Zambia 0.89) but chills the cold group (drier air, less downward longwave); e194 desert_albedo cools hyper-arid sand. Joint refit with the clear-sky longwave terms free.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, finalist_emulate; finalist M3 vs r71; dev6, fine28, sentinel; ONE sealed draw from the 28 Nov bank (B1/B2: tropics/subtropics), declared before the draw.",
+ "base": "calibration/local_accuracy_20261023/r71_params.json",
+ "base_set": {
+  "dry_heating_hot": 0.0,
+  "dry_heating_hot_c": 18.0,
+  "desert_albedo": 0.0,
+  "desert_albedo_mm": 80.0,
+  "sparse_evap": 0.0,
+  "sparse_evap_mm": 600.0
+ },
+ "reference": "output/ppe_20261201/ref71",
+ "reference_name": "r71",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261201/W43",
+ "seed": 20261243,
+ "wave1": 48,
+ "knobs": {
+  "dry_heating_hot": [
+   0.0,
+   2.0,
+   "lin"
+  ],
+  "desert_albedo": [
+   0.0,
+   4.0,
+   "lin"
+  ],
+  "sparse_evap": [
+   0.0,
+   0.8,
+   "lin"
+  ],
+  "sparse_evap_mm": [
+   300.0,
+   900.0,
+   "lin"
+  ],
+  "cloud_longwave": [
+   0.05,
+   0.5,
+   "lin"
+  ],
+  "lw_ref_rh": [
+   0.7,
+   1.1,
+   "lin"
+  ],
+  "dry_heating": [
+   1.0,
+   2.2,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r71; pass -> r72",
+ "base_note": "r71 as adopted (e153/e194/e195 off at the base point)"
+}
