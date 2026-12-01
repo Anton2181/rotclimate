@@ -865,12 +865,16 @@ class ClimateModel:
             # e185b: only over the oceans (Aleutian/Icelandic lows); the continents keep their winter northerlies
             # (e185 alone warmed Hudson Bay, N Ontario and East Greenland 17-24 %)
             lb = self.land_broad if self.land_broad is not None else ndi.gaussian_filter(self.g.land.astype(float), 1500.0 / self.g.cell_km, mode="nearest")
+            if p.westerly_winter_ice > 0 and getattr(self, '_lb_ice', None) is not None:
+                lb = self._lb_ice                              # e185f: frozen sea counts as land
             if p.westerly_winter_upwind_km > 0:
                 # e185d: the land share upwind (west; east if retrograde), not just around the cell
                 th = np.radians(p.north_bearing)
                 L = (p.westerly_winter_upwind_km / self.g.cell_km) * (-1.0 if p.retrograde else 1.0)
                 lb = np.maximum(lb, ndi.shift(lb, (L * np.sin(th), L * np.cos(th)), order=1, mode="nearest"))
             wid = wid * (1.0 - lb)
+            if p.westerly_winter_land_max < 1.0:
+                wid = wid * np.clip((p.westerly_winter_land_max - lb) / 0.15, 0.0, 1.0)   # e185f
         phi_p = phi_h + (30.0 + wid) * self.f_band
         if p.westerly_winter_max_lat < 90.0 and np.any(wid > 0):
             # e185c: the widening stops at the lows (e185b dried East Greenland at 69 N with offshore westerlies)
@@ -2107,6 +2111,10 @@ class ClimateModel:
                     ice_state = np.maximum(ice_state, hold)
                     SST_h = SST + hold * (-1.8 - SST)
                 T_sea_eq = SST_h + p.sea_ice * ice_state * (np.minimum(Tl, 0.0) - SST_h)
+                if p.westerly_winter_ice > 0:
+                    # e185f: land share with winter sea ice as land, for the next step's westerly widening
+                    lf = g.land.astype(float)
+                    self._lb_ice = gauss(lf + p.westerly_winter_ice * (1.0 - lf) * np.clip(np.where(ocean, ice_state, 0.0), 0.0, 1.0), 1500.0 / g.cell_km)
                 if self.tap is not None: self.tap('ice', d, ice_state)
             T_eq = np.where(land, Tl, T_sea_eq)
             self._sst_last = SST       # e113: the nearest sea's temperature for the next step's dry heating
