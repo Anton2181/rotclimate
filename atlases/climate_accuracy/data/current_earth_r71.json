@@ -1,0 +1,129 @@
+{
+  "profile": "r71",
+  "world_profile": "r71w",
+  "date": "2026-12-01",
+  "raw_development": {
+    "regions": 145,
+    "monthly_temperature_mae_C": 2.1207991636576082,
+    "rain_loss": 0.37535484106331096
+  },
+  "correction_cluster_cv31": {
+    "regions": 31,
+    "raw_temperature_mae_C": 1.6001659153410055,
+    "corrected_temperature_mae_C": 1.4746873702183092,
+    "raw_rain_loss": 0.4053598534060751,
+    "corrected_rain_loss": 0.40013175672639195
+  },
+  "adoption": {
+    "adopted": "r71",
+    "name": "r71",
+    "base": "r70",
+    "naming": "owner 30 Nov 2026 rule 6: one mechanism (r70) before the full joint recalibration; this is its Earth part (W41)",
+    "change": "Joint refit of 14 high-latitude / continental settings around r70, incl. the parked e185/e185b/e185e/e185f/e185g winter westerly widening and e184 column_upwind as free knobs",
+    "params": {
+      "cold_pool_ice": 2.73,
+      "continental_mean": 6.58,
+      "continentality": 0.29,
+      "land_amplitude": 0.93,
+      "land_offset": -1.88,
+      "snow_inversion": 24.12,
+      "wet_cooling": 0.31,
+      "gateway_heat": 67.71,
+      "cold_pool_pack_surface": 19.48,
+      "cold_pool_pack_km": 490.59,
+      "westerly_winter_sea": true,
+      "westerly_winter_polar_fixed": true,
+      "westerly_winter_core": true,
+      "westerly_winter_ice": 0.03,
+      "westerly_winter_width": 11.72,
+      "westerly_winter_max_lat": 67.86,
+      "westerly_winter_land_max": 0.83,
+      "column_upwind": 0.12,
+      "column_upwind_km": 255.0
+    },
+    "gates": {
+      "M3_finalist": {
+        "obj": 0.9993,
+        "S142": 0.9834,
+        "worst": "bk_46n_93e 1.076, british_isles 1.068, u2_59n_76w 1.066"
+      },
+      "dev6": {
+        "S": 0.9834,
+        "q05": 0.9745,
+        "q95": 0.9915,
+        "T": -0.0252,
+        "P": -0.0081,
+        "regime_max": 1.007,
+        "passes": true
+      },
+      "fine28": {
+        "S": 0.9947,
+        "passes": true
+      },
+      "sentinel": {
+        "S": 1.0087,
+        "max_box": "sn_69n_156e 1.121",
+        "passes": true,
+        "note": "limits 1.01 / 1.25"
+      },
+      "sealed_CCC": {
+        "bank": "calibration/sealed_bank_hl2_20261201",
+        "bands": [
+          "H2",
+          "H3"
+        ],
+        "N": 12,
+        "S": 0.9891,
+        "T": 0.0002,
+        "P": -0.022,
+        "q05": 0.9571,
+        "q95": 1.0203,
+        "passes": true,
+        "declaration": "calibration/ppe_20261123/W41_records/declaration_CCC.json",
+        "note": "Lena delta h2_69n_112e 0.854, h2_73n_91w 0.938; worst h2_69n_84e 1.068, h2_61n_52e 1.054"
+      }
+    },
+    "policy": "v9",
+    "M1_transfer": "r71w vs r70w world-legal S97 0.9974 [0.9931, 1.0013] (T -0.006 P +0.000); calibration/transfer_20261201/r71w.txt",
+    "params_sha256": "ff82f2efad6eb7add9850ccf0950f54aeff571addc5b6d449abafdb655724d86",
+    "validation": "output/ppe_20261201/W41em/e1"
+  },
+  "world_edge_forcing": {
+    "run": "output/ppe_20261127/edgez (scripts/screen_v6.py vs ref58local, 97 regions)",
+    "zonal": {
+      "S97": 1.0098,
+      "q05": 1.0012,
+      "q95": 1.0187,
+      "S49": 1.0063,
+      "T": -0.002,
+      "P": 0.021
+    },
+    "off": {
+      "S97": 1.0265,
+      "q05": 1.0106,
+      "q95": 1.0449,
+      "S49": 1.0228,
+      "T": -0.01,
+      "P": 0.063
+    }
+  },
+  "recovered_model_sha256": {
+    "temperature": "79c32d1d54bfbe71cb730512b2ca26da6354c2fc07a4b6ea458a744c723f6b45",
+    "rain_pattern": "acb2d7d3f0f8db0d810ccd7127169634240734f60338d9b3482e827bc656bb70"
+  },
+  "source_files_sha256": {
+    "output/ppe_20261201/W41em/e1/candidate_dev31/summary.json": "8c2df02d738cb3c577a2aeefce245df41558befb119da79a4094b6c99828a951",
+    "output/ppe_20261201/W41em/e1/candidate_retired_a/summary.json": "91302fd238699cd62b0cdf6afc3cacf0cd9b6812bf49ed2a94485d18fc491518",
+    "output/ppe_20261201/W41em/e1/candidate_retired_b/summary.json": "ffd8fa60da395f74b46f7878003e1a6a80a111cf72cb7f7fd0843668469e13a2",
+    "output/ppe_20261201/W41em/e1/candidate_retired_c/summary.json": "93371771f37d73a590b053fdddfc018c74ff7feadd444b94e629f81b055e979d",
+    "output/ppe_20261201/W41em/e1/candidate_tropical_t/summary.json": "e4f774a7cef1711b40ba286baeef9a4223b085f513e74f1b2a00457c3e10a8bc",
+    "output/ppe_20261201/W41em/e1/candidate_sealed_r/summary.json": "9415051ec0352597aba06373f26739718c37c0985ddf392945f1ef93b54cd3d3",
+    "output/ppe_20261201/W41em/e1/candidate_sealed_S18/summary.json": "397135828b6b4a0e216a198ba9a29fb2ffff8d5f5929a4c33549529cbbd7071e",
+    "output/ppe_20261201/W41em/e1/candidate_sealed_U18/summary.json": "9b5da16f5bcc1ed4743ef873c5a285883e601d29e52db6cfc3be9599fcebfe6e",
+    "output/ppe_20261201/W41em/e1/candidate_retired_d/summary.json": "668ee3cfff3a997ae1daf9ddddf42cd33038151f7220719ad1040abfc4cd643c",
+    "calibration/local_accuracy_20261023/r71_params.json": "ff82f2efad6eb7add9850ccf0950f54aeff571addc5b6d449abafdb655724d86",
+    "calibration/local_accuracy_20261023/r71w_params.json": "318b50e8b005e9dcbeba0a556ae8674ec96a263efa733155bc07636d770ed79a",
+    "output/earth_correction_r71_20261201/training_receipt.json": "ceb88b00437ecc563ba0941017ea9b381bd22ae91218439d31321abeb0dee9fa"
+  },
+  "interpretation": "r71 adoption evidence (policy v9 against r70: finalist, dev6, fine28, sentinel, sealed CCC) plus corrections retrained for r71w (the atlas physics) with the unchanged recipe. Raw and correction pools differ; never subtract them as a paired improvement."
+}
