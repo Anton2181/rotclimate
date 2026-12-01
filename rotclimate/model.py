@@ -1670,6 +1670,14 @@ class ClimateModel:
                         self._e193_pack = pack
                         if p.cold_pool_pack > 0:
                             centre = centre - p.continental_mean * dark * p.cold_pool_pack * pack
+                if p.island_maritime > 0:
+                    # e197: small islands swing with their sea (land share within island_km)
+                    if getattr(self, '_e197_w', None) is None:
+                        ls = gauss(g.land.astype(float), p.island_km / g.cell_km)
+                        self._e197_w = np.clip((0.6 - ls) / 0.3, 0.0, 1.0)
+                        if p.island_lat0 > 0:
+                            self._e197_w = self._e197_w * np.clip((np.abs(lat) - p.island_lat0 * self.f_band) / (5.0 * self.f_band), 0.0, 1.0)
+                    amp = amp * (1.0 - p.island_maritime * self._e197_w)
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium
             if self.tap is not None: self.tap('continental', d, Tl)
