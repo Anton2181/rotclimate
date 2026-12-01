@@ -1370,7 +1370,8 @@ class ClimateModel:
                         # shelf sea backed by land (the East Siberian Sea under e183b warmed the Kolyma coast)
                         entry = entry & (self._equatorward_sea(1500.0) >= p.gateway_entry_eq)
                     if entry.any():
-                        w = w * np.exp(-ndi.distance_transform_edt(~entry) * g.cell_km / p.gateway_path_km)
+                        pk183 = p.subpolar_path_km if p.subpolar_path_km > 0 else p.gateway_path_km
+                        w = w * np.exp(-ndi.distance_transform_edt(~entry) * g.cell_km / pk183)
                     else:
                         w = w * 0.0
                 self._subpolar_w = w
