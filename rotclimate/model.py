@@ -1677,6 +1677,11 @@ class ClimateModel:
                         self._e197_w = np.clip((0.6 - ls) / 0.3, 0.0, 1.0)
                         if p.island_lat0 > 0:
                             self._e197_w = self._e197_w * np.clip((np.abs(lat) - p.island_lat0 * self.f_band) / (5.0 * self.f_band), 0.0, 1.0)
+                        if p.island_sea_c > -90:
+                            # e197c: open-water coasts only (the nearby sea's annual mean)
+                            if self.sea_annual is None:
+                                self.sea_annual = self._sea_annual_field()
+                            self._e197_w = self._e197_w * np.clip((np.nan_to_num(self.sea_annual, nan=-2.0) - p.island_sea_c) / 2.0, 0.0, 1.0)
                     amp = amp * (1.0 - p.island_maritime * self._e197_w)
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium

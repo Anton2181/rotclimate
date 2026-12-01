@@ -147,6 +147,7 @@ class Params:
     island_maritime: float = 0.0     # e197: the land's seasonal swing x (1 - this x clip((0.6 - land share within island_km) / 0.3, 0, 1)): an island in the ocean swings with the sea, not with its latitude's continental land column (Iceland Jan land_eq -18.7 C, swing ~28 vs ~12 observed); 0 = off
     island_km: float = 300.0         # e197: Gaussian radius (km) of that land share
     island_lat0: float = 0.0         # e197b: e197 only poleward of this |latitude| (5-deg ramp): the latitude band's continental swing is extreme only at high latitude (e197 alone damped the British Isles, Japan and New Zealand, whose swing was right); 0 = everywhere
+    island_sea_c: float = -99.0      # e197c: e197 x clip((nearby sea's annual mean - this) / 2, 0, 1): only coasts on open water swing with the sea; coasts on seas frozen most of the year (Baffin, Ungava, Kolyma, Chukotka) stay continental (e197 warmed them 1.10-1.23); -99 = off
     subpolar_current_lat1: float = 72.0  # e171: |latitude| where the e26 subpolar current ends ...
     subpolar_current_fade: float = 8.0   # e171: ... over this many degrees (full this far equatorward)
     current_gyre: float = 0.0         # e42: share of the cold west-coast current that needs open sea poleward into the westerlies (0 = off)

@@ -11139,3 +11139,11 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   the main missing piece; the ocean term is a necessary but small part. Next: a small-island term that limits the land
   swing (Jan land_eq -18.7) by the island's land share within ~300 km, then pair with e183b; sealed-testable on the
   fourth bank. calibration/ppe_20261123/gateway_records/boxes_e183b_west_r71.txt.
+- NEW e197 island_maritime (+ e197b island_lat0, e197c island_sea_c), off (calibration/island_20261201/): small
+  high-latitude coasts swing with their sea. Boxes: E Greenland 0.79, SW Greenland 0.81, N Norway 0.92 at 0.6 / 55 deg,
+  British Isles/Japan/NZ untouched; but the full pool FAILS (i05 S142 1.0059, finalist 1.035): coasts on seas frozen most
+  of the year warm (Baffin 1.17, Kolyma coast 1.17, Ungava 1.10, Chukotka 1.08). The open-water gate (nearby model sea's
+  annual mean) removes the harm but also SW Greenland's gain, because the model's Labrador/Irminger seas are themselves
+  too cold (<-1.5 C): N Norway 0.87 is all that is left (15-box mean 0.990). Iceland itself never moves (4.95). The
+  subpolar North Atlantic sea temperature is the root of both Iceland and SW Greenland; e183b (west side) is the
+  British-Isles-safe way to warm it but is too weak alone.
