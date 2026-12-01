@@ -11059,3 +11059,12 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   edge-humidity changes (e133) failed. Next candidate: limit the land ITCZ's poleward excursion by the model's own
   low-level moisture convergence / heat-low depth, scored on the arid + tropical_dry regimes. Testable on the old bank
   (B1 61, B2 49 left; tropics/subtropics).
+- Rain-reach attempt on r71 (1 Dec 2026), NEGATIVE, records calibration/onset_20261201/:
+  e135 onset_base 1.0 (pre-onset rain cap poleward of the belt) helps Sudan 0.885, Sahel 0.91, Mali 0.93 but kills the
+  rains that start before the belt from land heating (N Australia 1.50, S Amazon 1.45-1.58). NEW e86b onset_hemisphere
+  (ramp on each cell's own side of the equator; the e86/e93/e135 ramp was lat - ITCZ) barely changes r71 alone and with
+  e135 breaks the equatorial Amazon/Congo (1.25-1.36): the hemisphere switch is wrong within a few degrees of the
+  equator. NEW e135b onset_base_dry (cap only in air off dry land, chi_dry): 0.45 spares N Australia but the model's own
+  over-wet Sahel soils make its air 'not dry' (Sahel gain lost) and the W Amazon still loses 6-8 %: screen S142 1.0002,
+  finalist 1.0158. Not adopted; e86b/e135b off by default. Next: a gate that does not depend on the model's own (wrong)
+  Sahel soil, e.g. the desert lying POLEWARD of the belt (the Saharan/Arabian heat low feeding the dry layer aloft).
