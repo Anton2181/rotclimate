@@ -11018,6 +11018,9 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - Gains: N Norway bk_69n_20e 0.54, W Alaska 0.82, Alaska interior 0.84, BC coast 0.87, Arctic Canada 0.88.
   Losses: W Mongolia bk_46n_93e 1.08 (rain), British Isles 1.07 (+0.4 C), Ungava 1.07.
 - Records calibration/ppe_20261123/W41_records/, r71_adoption.json. Ref links output/ppe_20261201/ref71/r71_<part>.
+- M1 transfer r71w vs r70w world-legal S97 0.9974 [0.9931, 1.0013] (T -0.6 %).
+- FIX (no Earth change): _equatorward_sea (e168) took zero steps when the fetch (sea_ice_open_km 19.5) is shorter than a
+  cell, 0/0 -> NaN -> solver ZeroDivisionError on the coarse (ds32) world grids; now at least one step. Earth boxes bit-identical.
 - Third bank calibration/sealed_bank_hl2_20261201 (13 boxes; H1 1 left). High latitudes now exhausted under the
   current box rules: the next boreal test needs a declared looser rule (smaller boxes / spacing).
 - NEXT: world part of the recalibration (planet params, off-map land, rivers on r71w), Earth corrections retrained,

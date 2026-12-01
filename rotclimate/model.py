@@ -1211,7 +1211,7 @@ class ClimateModel:
         ii, jj = np.mgrid[0:g.ny, 0:g.nx].astype(float)
         beyond = g.chi_far if g.chi_far is not None else g.land_frac
         acc = np.zeros((g.ny, g.nx)); wsum = 0.0
-        for k in range(1, int(3.0 * L / step) + 1):
+        for k in range(1, max(int(3.0 * L / step), 1) + 1):      # at least one step (fetch shorter than a cell: coarse world grids gave 0/0)
             ci = ii + k * step * di
             inside = (ci >= 0) & (ci <= g.ny - 1)
             cc = [np.clip(ci, 0, g.ny - 1), jj]
