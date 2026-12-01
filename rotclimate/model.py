@@ -960,6 +960,11 @@ class ClimateModel:
         # westerlies (stronger in winter)
         m = (lat >= phi_h) & (lat < phi_p)
         xi = (lat - phi_h) / (phi_p - phi_h)
+        if p.westerly_winter_core and np.any(wid > 0):
+            # e185g: the unwidened profile to its peak, the widening stretches only the poleward half
+            mid0 = phi_h + 15.0 * self.f_band
+            xi = np.where(lat < mid0, (lat - phi_h) / (30.0 * self.f_band),
+                          0.5 + 0.5 * (lat - mid0) / np.maximum(phi_p - mid0, 1e-6))
         uw = p.westerly_speed * (1 - 0.25 * s)
         u = np.where(m, uw * np.sin(np.pi * xi), u)
         v = np.where(m, 0.15 * uw * np.sin(np.pi * xi), v)
