@@ -347,6 +347,7 @@ class Params:
     itcz_land_sharp: float = 1.0      # e136: over broad land the summer half of the belt's swing goes as s**this (>1: the belt holds south, then jumps; the West African 'monsoon jump'); 1 = off
     onset_base_lat: float = 22.0      # e135: ... only equatorward of this |latitude| (5-degree fade): the cap is the Saharan air layer over the tropical monsoons
     onset_gap_deg: float = 5.0        # e86: the rain belt runs this far equatorward of the land ITCZ (Saharan air layer over the shallow monsoon)
+    onset_hemisphere: bool = False   # e86b: the e86/e93/e135 'poleward of the rain belt' ramp measured on each cell's own side of the equator (|lat| - sign(lat) x ITCZ); off = lat - ITCZ, which for southern cells in southern summer suppressed the monsoon between the belt and the equator and never the dry side poleward of it (N Australia 1.50 under e135)
     slope_convection: float = 0.0     # e88: added warm-moist convective boost over sun-heated mountain slopes x clip(subgrid relief / slope_convection_km) x clip((T - 18) / 8) x moisture; 0 = off
     slope_convection_km: float = 1.0  # e88: subgrid relief (km) for the full slope trigger
     convective_rh_heat: float = 0.0   # e92: over land the convective closure's critical column RH falls by this x clip((T - 18) / 8, 0, 1):

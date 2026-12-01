@@ -1199,6 +1199,14 @@ class ClimateModel:
             wsum += w
         return acc / wsum
 
+    def _belt_poleward(self, lat, phi_i):
+        """e86/e86b: degrees poleward of the rain belt (positive = on the dry, poleward side). Off: lat - phi_i (northern
+        hemisphere only); e86b: measured on the cell's own side of the equator, |lat| - sign(lat) x phi_i."""
+        if self.p.onset_hemisphere:
+            s = np.where(np.asarray(lat) < 0, -1.0, 1.0)
+            return s * (lat - phi_i)
+        return lat - phi_i
+
     def _equatorward_sea(self, fetch_km):
         """e168: sea share along the meridian toward the equator, exponential memory of fetch_km; beyond the grid the
         off-grid land share (chi_far) or the edge's own land."""
@@ -3092,7 +3100,7 @@ class ClimateModel:
                     # e86: deep convection over land only equatorward of the monsoon belt: poleward of
                     # (ITCZ - onset_gap_deg) dry air aloft overrides the shallow moist layer (the Sahel's
                     # rains fired in May-June, before the belt, with obs July-August peaks)
-                    ramp = np.clip((lat - (phi_i - p.onset_gap_deg)) / (5.0 * self.f_band), 0.0, 1.0)
+                    ramp = np.clip((self._belt_poleward(lat, phi_i) + p.onset_gap_deg) / (5.0 * self.f_band), 0.0, 1.0)
                     instab = np.where(land, 1.0 + (instab - 1.0) * (1.0 - p.onset_suppression * ramp), instab)
                     if p.onset_base > 0:
                         # e135: before the rain belt arrives the Saharan air layer caps the shallow monsoon air,
@@ -3317,7 +3325,7 @@ class ClimateModel:
                     keep152 = None
                     if p.convective_rh_gate > 0:
                         # e93: the Saharan/Arabian air layer caps heated-land convection poleward of the rain belt (e86's ramp)
-                        ramp93 = np.clip((lat - (phi_i - p.onset_gap_deg)) / (5.0 * self.f_band), 0.0, 1.0)
+                        ramp93 = np.clip((self._belt_poleward(lat, phi_i) + p.onset_gap_deg) / (5.0 * self.f_band), 0.0, 1.0)
                         if p.convective_rh_gate_dry > 0 and chi_dry is not None:
                             # e117: the dry layer aloft comes off dry land (Sahara, Arabia, the Australian interior);
                             # spring air over the southern Amazon and Brazil rises from wet forest and convects before
