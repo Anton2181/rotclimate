@@ -11081,3 +11081,9 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   1.12 -> 1.33-1.59 C (rain loss 0.35 -> 0.41-0.49), SE Greenland and N Norway worse
   (calibration/ppe_20261123/gateway_records/boxes_e183_north_r71.txt). The sea term alone cannot fix Iceland; the island's
   continental land column (cause 2) is the bigger lever.
+- NEW e135c onset_base_descent (pre-onset cap only under the e49 monsoon descent, the dry layer aloft): separates cleanly
+  (N Australia, Zambia, Amazon untouched) but the gain is small: od05 (onset_base 1, lat 22, descent 0.05) S142 0.9991,
+  finalist 1.0025 (Sudan 0.91, NW Australia 0.93, Mali 0.98; NW Australian coast bk_19s_121e 1.04, Liberia s3_7n_10w
+  1.02). The Sahel gains 1 % only: the descent there is weak before the belt; Sudan's cold bias -2.49 -> -2.40 C only.
+  Not adopted, off by default (calibration/onset_20261201/). Conclusion: the pre-onset cap is the right SHAPE but not the
+  main lever; the hot-dry cold bias needs its own energy term after the rain is right, or a joint refit with e135c free.
