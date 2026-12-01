@@ -11076,7 +11076,7 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   the heat solve -7.7 C sea-level (Earth ~ -1). A 300 km island in a +5 C sea should be fully maritime.
   Next: a small-island maritime term (land_eq toward the surrounding sea air by island size / land share within ~300 km)
   together with e183 confined poleward of ~58 N (subpolar_lat0) so W Europe is untouched. Needs a high-latitude sealed
-  set: declare a looser box rule first (all three high-latitude banks are spent).
+  set: the fourth bank calibration/sealed_bank_hl3_20261201 (100 km / 250 km rule, 97 boxes: H1 20, H2 38, H3 39) is built.
   e183 confined north (subpolar_lat0 58/60, 8-15 K) on r71, NEGATIVE: Iceland T MAE 4.95 -> 4.17 at best, British Isles
   1.12 -> 1.33-1.59 C (rain loss 0.35 -> 0.41-0.49), SE Greenland and N Norway worse
   (calibration/ppe_20261123/gateway_records/boxes_e183_north_r71.txt). The sea term alone cannot fix Iceland; the island's
@@ -11130,3 +11130,6 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   Red Sea Jan 21.3 -> 22.7, but land boxes barely move (16-box mean 0.999 at 30 deg, 1.001 at 38). Not the lever.
   The latitude-reference idea is also dead: the EBM already has a separate land column and both groups share latitudes
   (Najd 25 N cold, E Sahara 27 N warm).
+- Fourth sealed bank built (1 Dec 2026): calibration/sealed_bank_hl3_20261201, looser declared rule (100 km boxes,
+  >= 250 km apart, clear of all three earlier banks), seed 20261202, 97 boxes (H1 20, H2 38, H3 39). High-latitude
+  candidates (Iceland, NE Siberia) can now be sealed-tested.
