@@ -3,5 +3,7 @@
  "builder": "scripts/make_sealed_bank_hl2.py calibration/sealed_bank_hl2_20261201 20261201 (seed fixed here, run once)",
  "why": "calibration/sealed_bank_hl_20261130 has H1 9, H2 1, H3 6 left after AAA and BBB; the r71 joint recalibration (W41) needs a fresh high-latitude draw.",
  "rules": "as the 30 Nov high-latitude bank (120 km, >= 70 % land, clear of all known regions and of every 28 Nov bank / sentinel box, >= 400 km apart, seeded order, 45-75 N and 45-60 S, bands H1 45-55, H2 55-65, H3 65-75), and also clear of every box of the 30 Nov high-latitude bank; no model run on a bank box before its draw; boxes leave only through scripts/bank_draw.py after a committed declaration",
- "first_use": "the r71 candidate from W41 (if one passes finalist/dev6/fine28/sentinel): bands H2,H3, N 12, sealed5 rule, ONE paired run, declared separately before the draw"
+ "first_use": "the r71 candidate from W41 (if one passes finalist/dev6/fine28/sentinel): bands H2,H3, N 12, sealed5 rule, ONE paired run, declared separately before the draw",
+ "commitment_sha256": "317838aecfeb0c04d01a3a166290a5a79c318ecd0cd2e1204259ab8c8f7540f2",
+ "sizes": "bank 13 (H1 1, H2 4, H3 8); 32 free boxes before spacing. Exactly one H2,H3 x12 draw. Later boreal tests need a looser rule (smaller boxes or spacing) declared first."
 }
