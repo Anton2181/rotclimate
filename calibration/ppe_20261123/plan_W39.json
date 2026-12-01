@@ -1,0 +1,49 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "policy": "v9",
+ "status": "NEW wave, declared before any W39 result",
+ "why": "e185f (winter sea ice as land + land-share cutoff in the e185b/e185e winter westerly widening) screens S142 0.9962 vs r69 (n75: width 24.3, cap 64, ice 1, land_max 0.75; column_upwind off) but finalist 1.0023: BC coast 0.83, W Alaska 0.82, Chukotka coast 0.93 gain; SW Greenland bk_63n_47w 1.039, western_europe 1.037, bk_67n_176w 1.022 lose. Joint refit of the four widening knobs on the finalist objective.",
+ "method": "scripts/ppe.py Sobol wave 1 (32 + base), then scripts/finalist_emulate.py; finalist M3 on the v9 pool vs r69; then dev6, fine28, sentinel; sealed draw from the high-latitude bank (H1/H2) for adoption.",
+ "base": "calibration/local_accuracy_20261023/r69_params.json",
+ "base_set": {
+  "westerly_winter_sea": true,
+  "westerly_winter_polar_fixed": true
+ },
+ "reference": "output/ppe_20261130/ref69",
+ "reference_name": "r69",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261130/W39",
+ "seed": 20261239,
+ "wave1": 32,
+ "knobs": {
+  "westerly_winter_width": [
+   8.0,
+   32.0,
+   "lin"
+  ],
+  "westerly_winter_max_lat": [
+   58.0,
+   68.0,
+   "lin"
+  ],
+  "westerly_winter_land_max": [
+   0.55,
+   1.0,
+   "lin"
+  ],
+  "westerly_winter_ice": [
+   0.0,
+   1.0,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r69; pass -> r70 candidate component (owner: mechanisms first, then the r70 joint recalibration)",
+ "base_note": "r69 as adopted (westerly_winter_width 0 at the base point: widening off)"
+}
