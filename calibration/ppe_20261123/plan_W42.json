@@ -1,0 +1,66 @@
+{
+ "version": 1,
+ "date": "2026-12-01",
+ "policy": "v9",
+ "status": "NEW wave, declared after the e135c screens and before any W42 run",
+ "why": "Hot-dry cold bias + monsoon rain reach on r71: hot cells with < 1000 mm are 1.7-2.3 C too cold (hottest month 2.5-3.3) and 13-29 % too wet. NEW e135c (pre-onset cap only under the monsoon descent) separates the Sahel/Sudan/Najd from N Australia and the Amazon but alone gains little (od05 S142 0.9991, finalist 1.0025). Joint refit with the rain-belt gap and the hot-dry energy terms.",
+ "method": "scripts/ppe.py: Sobol wave 1 (48 + base), GP emulators, finalist_emulate; finalist M3 vs r71; dev6, fine28, sentinel; ONE sealed draw from the 28 Nov bank (B1/B2: tropics/subtropics), declared before the draw.",
+ "base": "calibration/local_accuracy_20261023/r71_params.json",
+ "base_set": {
+  "onset_base": 0.0,
+  "onset_base_lat": 22.0,
+  "onset_base_descent": 0.05,
+  "descent_warming": 0.0
+ },
+ "reference": "output/ppe_20261201/ref71",
+ "reference_name": "r71",
+ "extra_parts": {
+  "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+  "sealed_r": "calibration/sealed_20261122r/regions.json",
+  "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+  "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+  "retired_d": "calibration/retired_d_20261129/regions.json"
+ },
+ "out": "output/ppe_20261201/W42",
+ "seed": 20261242,
+ "wave1": 48,
+ "knobs": {
+  "onset_base": [
+   0.0,
+   1.0,
+   "lin"
+  ],
+  "onset_base_descent": [
+   0.01,
+   0.3,
+   "log"
+  ],
+  "onset_gap_deg": [
+   2.5,
+   5.5,
+   "lin"
+  ],
+  "descent_warming": [
+   0.0,
+   3.0,
+   "lin"
+  ],
+  "dry_heating": [
+   1.0,
+   2.5,
+   "lin"
+  ],
+  "subsidence_warming": [
+   5.0,
+   9.0,
+   "lin"
+  ],
+  "convective_rh_heat": [
+   0.2,
+   0.6,
+   "lin"
+  ]
+ },
+ "gates": "policy v9 vs r71; pass -> r72",
+ "base_note": "r71 as adopted (onset_base 0, descent_warming 0 at the base point)"
+}
