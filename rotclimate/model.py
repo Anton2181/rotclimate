@@ -3107,6 +3107,8 @@ class ClimateModel:
                         # which is humid but does not rain (Sahel dew points of 20 C in May, 40 mm of rain):
                         # with the Gulf of Guinea at its observed warmth (e132) the Sahel rained 120 mm in May
                         trop = np.clip((p.onset_base_lat - np.abs(lat)) / (5.0 * self.f_band), 0.0, 1.0)
+                        if p.onset_base_dry >= 0 and chi_dry is not None:
+                            trop = trop * np.clip((chi_dry - p.onset_base_dry) / 0.2, 0.0, 1.0)   # e135b
                         instab = np.where(land, instab * (1.0 - p.onset_base * ramp * trop), instab)
             else:
                 instab = 1.0
