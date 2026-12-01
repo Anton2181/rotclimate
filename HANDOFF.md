@@ -10980,3 +10980,14 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 6. UPDATE (owner): at least ONE more mechanism must be adopted (r70) before the joint recalibration. If W38 fails,
    keep trying other mechanisms (Sahel/Sahara rain reach, Iceland/Greenland coastal rain, BC winter westerlies with a
    winter-ice-aware fetch, ...) through the normal gates until one passes; then the joint recalibration, then the atlas.
+
+## 1 Dec 2026: W38 FAIL; e185f/e185g + W39 -> g658 passed dev gates, sealed AAA FAIL; r69 stands
+- W38 continental refit (incl. e190): screen S142 1.0157 at the emulated optimum (continentality turns DOWN); FAIL.
+  calibration/ppe_20261123/W38_records/RESULT.md.
+- e185f (westerly_winter_ice, westerly_winter_land_max) and e185g (westerly_winter_core) added, off by default.
+  W39 Sobol refit of the widening; g658 finalist 0.9997, dev6 0.9951, fine28 1.0031, sentinel 0.9988 -> declared AAA
+  (HL H2,H3 x12): S 1.0085 FAIL (Okhotsk/Anadyr coasts drier, S Greenland colder). Not adopted. e185 knobs to the joint
+  recalibration only. calibration/ppe_20261123/W39_records/RESULT.md. HL bank left H1 9, H2 7, H3 12. Spent: YY ZZ AAA.
+- Next mechanism (owner rule 6): high-Arctic coasts 5-8 C too warm all year, worst Feb-Apr (+7..+12): bk_68n_93w land
+  equilibrium 3-5 C warm and air another 3-4 C warmer from the ice-covered sea, whose air takes the (weakly continental)
+  sea-cell land equilibrium. Testing e187 chi_ice (sea ice as land in the continental chi) on Arctic coasts.
