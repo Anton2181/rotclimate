@@ -1640,7 +1640,7 @@ class ClimateModel:
                             self._e162_gate = np.clip((p.cold_pool_ice_lat * self.f_band - np.abs(lat)) / (4.0 * self.f_band), 0.0, 1.0)
                         ice_near = gauss(np.where(land, 0.0, ice_state * self._e162_gate), self._e162_sig)
                         centre = centre - p.continental_mean * dark * p.cold_pool_ice * ice_near
-                    if p.cold_pool_pack > 0 and ice_state is not None:
+                    if (p.cold_pool_pack > 0 or p.cold_pool_pack_surface > 0) and ice_state is not None:
                         # e193: the Arctic pack itself, felt only on the coasts that face it (short radius)
                         gate_p = np.clip((p.cold_pool_ice_lat * self.f_band - np.abs(lat)) / (4.0 * self.f_band), 0.0, 1.0)
                         ice_p = ice_state
@@ -1650,7 +1650,9 @@ class ClimateModel:
                             self._e193_per = ice_state.copy() if per is None else np.minimum(ice_state, per + dt_days / p.year_days)
                             ice_p = self._e193_per
                         pack = gauss(np.where(land, 0.0, ice_p * (1.0 - gate_p)), p.cold_pool_pack_km / g.cell_km)
-                        centre = centre - p.continental_mean * dark * p.cold_pool_pack * pack
+                        self._e193_pack = pack
+                        if p.cold_pool_pack > 0:
+                            centre = centre - p.continental_mean * dark * p.cold_pool_pack * pack
                 Tl = centre + (Tl - Tl_mean) * np.clip(amp, 0.2, 3.0)
                 annual_eq = centre                  # e54d: the cell's annual-mean land equilibrium
             if self.tap is not None: self.tap('continental', d, Tl)
@@ -2586,6 +2588,9 @@ class ClimateModel:
                         self._valley_w = p.snow_inversion_flat + (1.0 - p.snow_inversion_flat) * np.clip(depth / p.snow_inversion_basin_m, 0.0, 1.0)
                     dinv = dinv * self._valley_w
                 T = T - dinv
+            if p.cold_pool_pack_surface > 0 and getattr(self, '_e193_pack', None) is not None:
+                # e193c: the pack's shallow cold layer, at the surface only (not transported)
+                T = T - p.cold_pool_pack_surface * np.where(land, self._e193_pack, 0.0)
             if p.ice_sheet_albedo > 0 or p.ice_sheet_dark > 0 or p.ice_sheet_cap > 0:
                 # e169: perennial land ice. Where even the warmest of the last twelve months stays below
                 # ice_sheet_c (the 2 m air before this term), the ground is ice, not seasonal snow: it reflects
