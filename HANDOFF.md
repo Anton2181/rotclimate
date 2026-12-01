@@ -10991,3 +10991,17 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - Next mechanism (owner rule 6): high-Arctic coasts 5-8 C too warm all year, worst Feb-Apr (+7..+12): bk_68n_93w land
   equilibrium 3-5 C warm and air another 3-4 C warmer from the ice-covered sea, whose air takes the (weakly continental)
   sea-cell land equilibrium. Testing e187 chi_ice (sea ice as land in the continental chi) on Arctic coasts.
+
+## r70 ADOPTED (1 Dec 2026): e193c Arctic pack cold layer (surface only)
+- r70 = r69 + cold_pool_pack_surface 15, cold_pool_pack_km 300. r70w = r69w + same.
+- Gates vs r69: finalist 0.9936 (S142 0.9855; worst SW Greenland bk_63n_47w 1.072, E Greenland bk_69n_26w 1.047, Iceland
+  1.032), dev6 0.9855 [0.9737, 0.9959] (T -2.8 %, P -0.1 %, regime max 1.000), fine28 1.0000, sentinel 0.9750,
+  sealed BBB (HL H2/H3 x12) S 0.9523 q05 0.894 PASS (Yamal 0.687, Labrador 0.841; worst hl_63n_67e 1.022).
+- Path: cold_pool_ice_lat 85 (pack in the e162 column term) S142 0.9874 but finalist 1.020; W40 (NEW e193 cold_pool_pack,
+  own radius) best 1.0055; e193b perennial ice 1.0050: the cooled Arctic air reaches already-cold SW Greenland, W Alaska,
+  Ungava, BC, W Siberia through the heat transport. e193c applies the pack cooling to the station air only, like e128.
+  Tried and small: e187 chi_ice, e191 ice_air_land, e192 snow_inversion_lag_days (all off by default).
+- Records calibration/arcticpack_20261201/, r70_adoption.json. Ref links output/ppe_20261130/ref70/r70_<part>.
+- HL bank left: H1 9, H2 1, H3 6. Spent: YY ZZ AAA BBB. A new high-latitude bank is needed for the next boreal test.
+- NEXT (owner rule 6): the FULL joint recalibration (r71): all settings incl. planetary params, off-map land, rivers;
+  free knobs incl. e185-e185g, e184, e187-e193. Then the atlas rebuild, post maps, commit, push.

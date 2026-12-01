@@ -1,0 +1,20 @@
+{
+ "adopted": "1 Dec 2026",
+ "name": "r70",
+ "base": "r69",
+ "naming": "owner 30 Nov 2026: any adoption takes the next free number; at least one more mechanism before the full joint recalibration (which takes the next number, r71)",
+ "change": "NEW e193/e193c Arctic pack cold layer: station (2 m) air over land cooled by cold_pool_pack_surface x the model's own sea-ice share poleward of cold_pool_ice_lat (66 x f_band) within cold_pool_pack_km (Gaussian); surface only, not in the air the heat solve carries. High-Arctic coasts ran +3..+8 C warm all year under r69 (the e31/e162 cold pool ignored the pack).",
+ "params": {"cold_pool_pack_surface": 15, "cold_pool_pack_km": 300},
+ "gates": {
+  "M3_finalist": {"obj": 0.9936, "S142": 0.9855, "penalty": 0.0081, "worst": "bk_63n_47w 1.072, bk_69n_26w 1.047, bk_64n_19w 1.032"},
+  "dev6": {"S": 0.9855, "q05": 0.9737, "q95": 0.9959, "T": -0.0279, "P": -0.0011, "regime_max": 1.000, "passes": true},
+  "fine28": {"S": 1.0000, "passes": true},
+  "sentinel": {"S": 0.9750, "T": -0.0474, "max_box": "sn_62n_136w 1.003", "passes": true},
+  "sealed_BBB": {"bank": "calibration/sealed_bank_hl_20261130", "bands": ["H2", "H3"], "N": 12, "S": 0.9523, "T": -0.0911, "P": -0.0044,
+                 "q05": 0.8936, "q95": 0.9908, "passes": true, "declaration": "calibration/arcticpack_20261201/declaration_BBB.json",
+                 "note": "Yamal hl_71n_68e 0.687 (T 4.13 -> 1.65), Labrador hl_62n_67w 0.841, hl_64n_76w 0.919, hl_67n_71e 0.937, E Greenland hl_68n_41w 0.938; worst hl_63n_67e 1.022"}
+ },
+ "history": "W40 (e193 pack in the column) and e193b (perennial) failed finalist: the colder Arctic air reached SW Greenland, W Alaska, Ungava, BC, W Siberia through the transport. e193c applies the pack cooling at the surface only (as e128).",
+ "policy": "v9",
+ "M1_transfer": "pending"
+}
