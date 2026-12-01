@@ -11087,3 +11087,6 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   1.02). The Sahel gains 1 % only: the descent there is weak before the belt; Sudan's cold bias -2.49 -> -2.40 C only.
   Not adopted, off by default (calibration/onset_20261201/). Conclusion: the pre-onset cap is the right SHAPE but not the
   main lever; the hot-dry cold bias needs its own energy term after the rain is right, or a joint refit with e135c free.
+- W42 (e135c + rain-belt gap + hot-dry energy terms, 49 pts vs r71) FAIL: emulated finalist optimum 1.0018 at r71's own
+  energy values; r71 is at the joint optimum of this family. Hot-dry cold bias needs a structural term (clear-sky LW of
+  dry desert air / sensible-heating depth). calibration/ppe_20261123/W42_records/RESULT.md.
