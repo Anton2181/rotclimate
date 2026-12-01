@@ -11090,3 +11090,12 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
 - W42 (e135c + rain-belt gap + hot-dry energy terms, 49 pts vs r71) FAIL: emulated finalist optimum 1.0018 at r71's own
   energy values; r71 is at the joint optimum of this family. Hot-dry cold bias needs a structural term (clear-sky LW of
   dry desert air / sensible-heating depth). calibration/ppe_20261123/W42_records/RESULT.md.
+- e153 dry_heating_hot on r71 (calibration/hotdry_20261201/): strength 1 from 18 C warms the cold hot-dry boxes (Najd
+  2.73 -> 2.25, Sudan 0.83 with e135c, Deccan 0.95, Lake Chad 0.95) but also the hot-dry boxes that are already WARM:
+  Zambia/Tanzania plateaus (+1.0 -> +1.3 C, 1.13-1.15), eastern Sahara u2_27n_23e (+1.5 -> +1.9), Tibesti (+1.75 -> +2.4),
+  Altiplano. h118 (+ e135c) S142 1.0017, finalist 1.029; strength 2 worse. Not adopted.
+  KEY: 'hot dry land too cold' is two opposite groups. Cold: Najd, Sudan, Deccan, N India, Sahel (moderate-albedo,
+  monsoon-margin, too wet). Warm: bright sand deserts and high plateaus (E Sahara, Tibesti, Zambia, Altiplano) - the model
+  has no land albedo (e150 NCEP albedo fixed E Sahara/Tibesti but is Earth-only, not world-legal). Next: a world-legal
+  albedo from the model's own long-term dryness / vegetation (bright where rain < ~100 mm/yr), paired with e153 - the two
+  act on opposite groups. Testable on the 28 Nov bank (B1/B2).
