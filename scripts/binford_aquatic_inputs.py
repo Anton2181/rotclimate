@@ -36,11 +36,12 @@ def chord(km):
     return 2 * math.sin(km / EARTH_KM / 2)
 
 
-def river_points(step_km=1.0):
+def river_points(step_km=1.0, *, path=None):
     """Points every ~step_km along every river and lake-centre line, each standing for its length."""
     import shapefile
     pts, wts = [], []
-    for shape in shapefile.Reader(str(NE / 'ne_10m_rivers_lake_centerlines.shp')).shapes():
+    source = path if path is not None else NE / 'ne_10m_rivers_lake_centerlines.shp'
+    for shape in shapefile.Reader(str(source)).shapes():
         xy = np.asarray(shape.points, float)
         parts = list(shape.parts) + [len(xy)]
         for a, b in zip(parts[:-1], parts[1:]):
