@@ -40,6 +40,7 @@
     coverage: "Audits which sources cover which land under each budget.",
     presence: "A sustained-presence scenario from assumed provisioning; not fitted on Earth.",
     langDensity: "Language density from terrain and land variation: held-out R² 0.34 across Glottolog macroareas, each predicted from the other five.",
+    langRichness: "Earth-tested regional fit on log counts, evaluated at the 2° benchmark scale where the land and crop thresholds are met.",
     langSpread: "Farming spread by plain travel distance, which beat the alternatives on 725 dated Neolithic sites (Pinhasi et al. 2005); the hearths are your choice.",
     langOther: "Drawn from the language density and the farming spread; boundaries and families are illustrations, not tested on Earth.",
     langDraw: "One random draw of the territories; other draws differ.",
@@ -77,7 +78,8 @@
     reach_defacto: ["partial", T.reach], reach_towns: ["partial", "Unmarked towns: the count rule is Earth-fitted and blind-checked (Sui county seats of AD 610 predicted within about 11 %); about half the towns land within a day's walk of a real seat (F1 0.48) and city sites rank above random land (AUC 0.63); site weights remain assumptions (a fitted set was not adopted). Not an all-village or town-size model."],
     reach_trade: ["experimental", T.trade],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
-    language_density: ["partial", T.langDensity], language_farming_arrival: ["partial", T.langSpread],
+    language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],
+    language_farming_arrival: ["partial", T.langSpread],
     language_edges: ["scenario", T.langOther], language_families: ["scenario", T.langOther],
     language_territories: ["experimental", T.langDraw],
   };
