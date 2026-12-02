@@ -1,0 +1,13 @@
+{
+  "question": "How does settlement freshwater proximity change when generated drainage is included on the existing Roman and Han Earth grids?",
+  "input_root": "output/settlement_locations_20261110",
+  "pools": {
+    "rome": "dd98cc76af9aa5e7a68f771647546df1ec2116b5315ec830f6e4b2c9e888ac9e",
+    "han": "f4a97680a89fff2153a2de4d3912e6500ad82122e1ee8d306132863c6fd34bbf"
+  },
+  "reference": "Recover the archived Natural Earth river/lake-centreline grid from zero distances. Verify it reproduces the archived Euclidean distance field. Keep the two settlement catalogues separate.",
+  "generated": "Apply the unmodified Priority-Flood receiver and accumulation kernels to the existing elevation and land grid. Weight each land cell by its area. With no runoff in the archived windows, rank land cells with an outgoing receiver by upstream area, using flat index to break ties. Select as many cells as in the reference mask. Separately form a reference-plus-generated network by adding the highest-ranked novel cells equal to 40% of the reference count, rounded to the nearest integer. The increment is fixed from the r71 map geometry audit, which found about 40% more generated-only land cells than drawn-reference cells. No settlement outcomes enter channel selection.",
+  "support": "Use the archived allowed land mask at least 90 projected km from the rectangular window edge. Dry land has archived aridity below 0.35. Keep each catalogue's deduplicated recorded-site cells and all eligible background cells. Sites with missing support are excluded identically for all networks.",
+  "metrics": "For each pool, report land channel counts, generated-only/reference overlap within one grid cell and exact overlap, median distance to freshwater, share of sites and eligible land within 40 km, and site percentile of closeness against available land in the same fixed 99 km block. Compute percentiles independently for the all-land and dry-land cohorts and pair every site across networks. An observation can also be part of the background. Report the regional differences without tuning models or selecting a winner.",
+  "scope": "A development diagnostic using exposed Roman town and Han administrative-seat catalogues. Window boundaries can truncate upstream catchments. Catchment area is a geometric proxy with no climate weighting. Reference features reflect modern river mapping with some lake centrelines. The estimates cannot certify ancient freshwater access, discharge, navigability, site absence or population. No production maps or fitted parameters change."
+}
