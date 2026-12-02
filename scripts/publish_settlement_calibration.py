@@ -1,4 +1,5 @@
 """Publish one Earth-evidence page stating what each layer of the default settlement map is calibrated against."""
+import argparse
 import json, re, shutil, sys
 from pathlib import Path
 
@@ -13,6 +14,65 @@ FIGS = {'settlement_release2_20261113.png': (2100, 644), 'settlement_release3_20
 
 def load(path):
     return json.loads((O / path).read_text())
+
+
+def add_footprint_evidence():
+    source = O / 'footprint_dispersion_20261202'
+    result = json.loads((source / 'results.json').read_text())
+    figure = 'footprint_evidence.png'
+    assets = {figure: figure, 'footprint_scores.csv': 'scores.csv'}
+    for name in assets.values():
+        if sha(source / name) != result['files_sha256'][name]:
+            raise ValueError(f'Footprint evidence asset changed: {name}')
+    rows = [row for row in result['scores'] if row['model'] == 'H_reference'
+            and row['method'] == 'crps' and row['cohort'] == 'AD200_strict']
+    if [row['region'] for row in rows] != ['pooled', 'SW', 'SE', 'NW', 'NE']:
+        raise ValueError('Footprint evidence requires the pooled and four regional scores')
+    pooled, *regions = rows
+    table = ''.join(
+        f'<tr><th scope="row">{row["region"]}</th><td>{row["n"]}</td>'
+        f'<td>{row["coverage_80"]:.1%}</td><td>{row["mean_generated_total_area_ratio"]:.2f}×</td></tr>'
+        for row in rows
+    )
+    kept = sum(fit['multiplier'] == 1 for fit in result['selection'])
+    count = len(result['selection'])
+    section = f'''
+<section id="footprint-evidence">
+<h2>City footprint uncertainty by region</h2>
+<p>All {count} buffered Earth comparisons evaluated nine spread settings. {kept} selected the existing spread.
+Across {pooled['n']} inhabited-area records, the model’s 80% range includes {pooled['coverage_80']:.0%} of observations.
+Regional coverage ranges from {min(row['coverage_80'] for row in regions):.1%} to {max(row['coverage_80'] for row in regions):.1%}.
+The median upper bound is {pooled['median_interval_width_factor']:.0f} times the lower bound.</p>
+<figure><img src="{figure}" width="1920" height="800"
+alt="Four Roman geographic holdout regions and the share of observed footprints inside the model’s 80% ranges. The companion table gives the values."></figure>
+<div class="table" tabindex="0" aria-label="Regional footprint evidence">
+<table><thead><tr><th scope="col">Region</th><th scope="col">Records</th><th scope="col">Within range</th>
+<th scope="col">Generated area ÷ observed area</th></tr></thead><tbody>{table}</tbody></table></div>
+<p>The benchmark uses previously studied catalogue records at known sites.
+Occupation dates overlap AD 200. The footprint measurements lack phase dates.
+<a href="footprint_scores.csv" download>Download the comparison scores</a> ·
+<a href="../../../reports/FOOTPRINT_DISPERSION_20261202.md">Method and results</a></p>
+</section>
+'''
+    index = PAGE / 'index.html'
+    html = re.sub(r'\n<section id="footprint-evidence">.*?</section>\n', '', index.read_text(), flags=re.S)
+    anchor = '<section><h2>Grain supply</h2>'
+    if html.count(anchor) != 1:
+        raise ValueError('Expected a unique grain supply section in the settlement evidence page')
+    for name, original in assets.items():
+        shutil.copyfile(source / original, PAGE / name)
+    index.write_text(html.replace(anchor, section + anchor, 1))
+    return [index, *(PAGE / name for name in assets)]
+
+
+def refresh_footprint_release_files():
+    release_path = ROOT / 'atlases/release.json'
+    release = json.loads(release_path.read_text())
+    hashes = release['earth_evidence_sha256']
+    for path in add_footprint_evidence():
+        hashes[str(path.relative_to(PAGE.parent))] = sha(path)
+    release['earth_evidence_sha256'] = dict(sorted(hashes.items()))
+    release_path.write_text(json.dumps(release, indent=2) + '\n')
 
 
 def main():
@@ -78,6 +138,8 @@ def main():
 <figure><a href="fantasy_floodplain_20261114.png" download><img src="fantasy_floodplain_20261114.png" alt="All fantasy rivers flood in winter, while the Nile in the same model floods in late summer."></a></figure></section>
 <section><h2>Not yet calibrated</h2><p>Trade and administration are rebuilt on the calibrated towns but have no Earth test of their own. Town positions and sizes passed their development checks but failed their first blind test (southern Mesopotamia, AD 200; reports/FLOODPLAINS_BLIND_20261115.md). The reach rule and the population pattern have each passed one blind test.</p><p>{links}</p></section></main></html>'''
     (PAGE / 'index.html').write_text(html)
+    if (O / 'footprint_dispersion_20261202/results.json').is_file():
+        add_footprint_evidence()
     evidence = ROOT / 'atlases/earth_evidence/index.html'; old = re.sub(r'<section id="settlement-calibration">.*?</section>', '', evidence.read_text(), flags=re.S)
     panel = '<section id="settlement-calibration"><h2>What the settlement map is calibrated against</h2><p>Count, positions, sizes and grain supply of the default Settlements map, each with its Earth test and outcome; Egypt remains the open gap. <a href="settlement_calibration/">Open the calibration status →</a></p></section>'
     evidence.write_text(old.replace('</header>', '</header>' + panel, 1))
@@ -87,4 +149,9 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--footprint-only', action='store_true', help='Refresh the footprint study and its release hashes')
+    if parser.parse_args().footprint_only:
+        refresh_footprint_release_files()
+    else:
+        main()

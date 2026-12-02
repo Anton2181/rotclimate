@@ -7,6 +7,23 @@
 <figure><a href="vidarbha_release3_20261114.png" download><img src="vidarbha_release3_20261114.png" width="1760" height="572" alt="Vidarbha check: release 3 has the same 10 km capture as production, 0.121, and a slightly higher site percentile than environment only; a map shows release-3 and production towns."></a></figure></section>
 <section><h2>Sizes</h2><p>Town areas follow the official Hanson 2016 table. Local people density explains almost none of the spread, so sizes are mostly a calibrated scatter around a weak trend. That is honest but limits what a map can predict about any single town.</p>
 <figure><a href="settlement_release2_20261113.png" download><img src="settlement_release2_20261113.png" width="2100" height="644" alt="Left: an earlier placement rule that won 5 of 8 quadrants and was superseded. Middle: cumulative distribution of built-up area for observed Roman cities, the model on held-out provinces and fantasy towns, which nearly coincide (held-out distance 0.058, limit 0.10). Right: fantasy town residents by rank under earlier sizes, release 2 at 100 people per hectare, and the sliding 100 to 500 per hectare reading."></a><figcaption>Middle panel is the size test. The left panel shows the superseded placement finalist (see the figure above).</figcaption></figure></section>
+
+<section id="footprint-evidence">
+<h2>City footprint uncertainty by region</h2>
+<p>All 8 buffered Earth comparisons evaluated nine spread settings. 8 selected the existing spread.
+Across 152 inhabited-area records, the model’s 80% range includes 85% of observations.
+Regional coverage ranges from 62.5% to 95.7%.
+The median upper bound is 20 times the lower bound.</p>
+<figure><img src="footprint_evidence.png" width="1920" height="800"
+alt="Four Roman geographic holdout regions and the share of observed footprints inside the model’s 80% ranges. The companion table gives the values."></figure>
+<div class="table" tabindex="0" aria-label="Regional footprint evidence">
+<table><thead><tr><th scope="col">Region</th><th scope="col">Records</th><th scope="col">Within range</th>
+<th scope="col">Generated area ÷ observed area</th></tr></thead><tbody><tr><th scope="row">pooled</th><td>152</td><td>84.9%</td><td>1.38×</td></tr><tr><th scope="row">SW</th><td>23</td><td>95.7%</td><td>1.19×</td></tr><tr><th scope="row">SE</th><td>32</td><td>62.5%</td><td>0.47×</td></tr><tr><th scope="row">NW</th><td>80</td><td>91.2%</td><td>2.19×</td></tr><tr><th scope="row">NE</th><td>17</td><td>82.4%</td><td>2.24×</td></tr></tbody></table></div>
+<p>The benchmark uses previously studied catalogue records at known sites.
+Occupation dates overlap AD 200. The footprint measurements lack phase dates.
+<a href="footprint_scores.csv" download>Download the comparison scores</a> ·
+<a href="../../../reports/FOOTPRINT_DISPERSION_20261202.md">Method and results</a></p>
+</section>
 <section><h2>Grain supply</h2><p>The same production, freight network and allocation code runs on the Roman empire with real harvests. Without Egypt the cited 270 km haul limit holds and west and east agree. With Egypt it fails, and the cause is upstream: field-water work shows the Nile is now limited by the crop model's rain-fed constants (yield, farmed share, fallow), not by water.</p>
 <figure><a href="settlement_supply_calibration_20261113.png" download><img src="settlement_supply_calibration_20261113.png" width="1820" height="630" alt="Fed share of Roman city residents by marketed share and haul limit, for the whole empire and without Egypt."></a></figure></section>
 <section><h2>Egypt and the whole empire</h2><p>The harvest model first gave Egypt half its historical people. A floodplain rule fixed capacity (2.3 → 5.8 M) without moving any other census region. Two more fixes were needed for the supply test to pass: a people level anchored on Frier's 61.4 M, and Greek wall circuits read as their inhabited share (Hansen 2008). The fantasy map has no Nile-type river, so the floodplain rule does not change it.</p>

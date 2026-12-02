@@ -2029,15 +2029,16 @@ AD200 population validation, or calibration of historical household resources.
 Previous grain600/300/potential all lose to H; no feature/hour adoption.
 R5 atlas/climate/defaults unchanged. All plough/reapingtarget screens CLOSED.
 
-NEXT numerical question (proposal, NOT a frozen protocol): predictive dispersion.
-Current sigma=inner residual RMS; normal draws and clipping alter area totals.
-Declare separately BEFORE fits: calibrate dispersion on inner-heldout CITY-AREA
-scores symmetrically forM0/H, preserve same buffered outertest, no outer-total
-fitting, new hour/grain/geographic tuning, all-datafit or automaticatlasadoption.
-Keep the NEfailure and regionaltotals visible. This does NOT unlock historical
-agricultural capacity: actual matched work-time evidence is still absent.
-Dated extent/population evidence remains required for historical validation.
-Reserved pools/workbook/climate closed. Commit/push/continue remain authorized.
+Footprint dispersion follow-up complete (2 December). See
+reports/FOOTPRINT_DISPERSION_20261202.md and the settlement calibration evidence
+page. Declaration c71baa26b preceded scoring. Recovered and verified the parent
+full-precision targets. All eight fits selected the existing residual RMS
+among nine choices. Both archived ensembles reproduce exactly.
+Among 152 inhabited-area records, nominal 80% interval coverage is 84.9%
+pooled and ranges from 62.5% southeast to 95.7% southwest. The typical
+interval spans a factor of 20.3. Generated area totals range from 0.47× to
+2.24× observed. The atlas model retains the original spreads. Next footprint
+work needs phase-dated inhabited area and comparable survey coverage.
 
 # Historical handoff: grain experiment completed
 
