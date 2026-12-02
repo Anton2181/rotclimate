@@ -102,7 +102,7 @@ C = {k: hexrgb(v) for k, v in dict(
 
 
 def original_terrain():
-    """Land, tier (1-4), lakes and rivers at the original drawing's resolution."""
+    """Land, tier (1-4) and lakes at the original drawing's resolution."""
     im = Image.open(ORIG / "terrain.png")                # palette: 4 tier colours, index 4 = water
     idx = np.array(im)
     land = idx < 4
@@ -111,8 +111,7 @@ def original_terrain():
     lab, _ = ndi.label(water)
     border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     lake = water & ~np.isin(lab, border[border > 0])
-    rivers = np.array(Image.open(ORIG / "rivers.png"))[..., 3].astype(np.float32) / 255.0
-    return land, tier, lake, rivers
+    return land, tier, lake
 
 
 def elevation(tier, land, tops, px_scale, a_rise=8.0):
@@ -189,7 +188,7 @@ def main():
                             river_network_json=json.dumps(river_meta))
     print(f"climate ready ({time.time() - t0:.0f}s)", flush=True)
 
-    land, tier, lake, rivers = original_terrain()
+    land, tier, lake = original_terrain()
     H, W = land.shape
     rivers = from_metadata(river_meta, land.shape).channels.astype(np.float32)
     px_scale = W / 2000.0                                   # original pixels per working-layer pixel

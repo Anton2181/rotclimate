@@ -284,7 +284,7 @@ def map_fields(params_path, cache_path, div):
     z = np.load(cache_path)
     river_meta = metadata_from_cache(z)
     Tm, Pm, gl, pad, f = z["Tm"], z["Pm"], z["land"], int(z["pad"]), int(z["f"])
-    land, tier, lake, rivers = original_terrain()
+    land, tier, _ = original_terrain()
     H, W = land.shape
     px_scale = W / 2000.0
     elev = elevation(tier, land, p.tier_tops, px_scale, a_rise=22.0)

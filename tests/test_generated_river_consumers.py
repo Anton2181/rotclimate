@@ -126,6 +126,32 @@ def test_missing_generated_cache_fails_and_explicit_empty_cache_is_valid():
     assert metadata_from_cache({'river_network_json':np.array(json.dumps(meta))}) == meta
 
 
+def test_corrected_renderers_reuse_the_published_network(monkeypatch):
+    import rotclimate.atlas as A
+    import rotclimate.render as R
+    import rotclimate.river_network as N
+
+    land = np.ones((4, 6), bool)
+    for module in (A, R):
+        monkeypatch.setattr(module, 'source_layers', lambda: {'land': land})
+        monkeypatch.setattr(module, 'elevation_fullres', lambda *args: np.zeros(land.shape))
+    monkeypatch.setattr(A, 'target_fullres', lambda: np.zeros(land.shape, int))
+
+    def unexpected_routing(result):
+        pytest.fail('A corrected render must use the published drainage geometry')
+
+    monkeypatch.setattr(N, 'metadata_from_result', unexpected_routing)
+    result = SimpleNamespace(grid=SimpleNamespace(land=land, f=1, pad=0),
+                             params=SimpleNamespace(tier_tops=[100, 200, 300, 400], lapse_rate=6))
+    published = metadata()
+    full = R.FullRes(result, river_metadata=published)
+    hires = A.HiRes(result, 2, river_metadata=full.river_metadata)
+
+    assert full.river_metadata is hires.river_metadata is published
+    np.testing.assert_array_equal(full.rivers, from_metadata(published).channels)
+    assert hires.rivers[2:4, 4:6].any()
+
+
 def test_dependent_maps_reject_old_or_changed_harvest_river_provenance(tmp_path):
     import hashlib
     import rotclimate.river_network as R

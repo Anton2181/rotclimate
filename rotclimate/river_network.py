@@ -119,11 +119,6 @@ def metadata_from_result(result):
                 rivers_sim=segments(q, receiver, land, always=reference))
 
 
-def from_result(result, shape=None):
-    """The same generated network for static renders made directly from a solve."""
-    return from_metadata(metadata_from_result(result), shape)
-
-
 def metadata_from_cache(cache):
     if 'river_network_json' not in cache:
         raise ValueError('Climate cache lacks generated rivers; regenerate it, rather than use drawn rivers')

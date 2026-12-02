@@ -310,7 +310,7 @@ def export_atlas(spec_path):
     shutil.copytree(ROOT/'atlas/data',stage,dirs_exist_ok=True)
     fr,ev = R.FullRes(r),evaluate(r)
     original = atlas.build_hires_layers
-    atlas.build_hires_layers = lambda result,scale=3,outdir=stage:original(result,scale=spec['layer_scale'],outdir=outdir)
+    atlas.build_hires_layers = lambda result,scale=3,outdir=stage,**kwargs:original(result,scale=spec['layer_scale'],outdir=outdir,**kwargs)
     atlas.build(r,fr,ev,outdir=stage)
     R.season_gif(fr,stage/'year_temperature.gif','T')
     R.season_gif(fr,stage/'year_precipitation.gif','P')

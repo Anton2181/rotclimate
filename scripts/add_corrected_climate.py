@@ -135,7 +135,8 @@ def stage(atlas, result, staging, image_scale, gifs=False):
     shutil.copyfile(atlas / 'params.json', staging / 'params.json')
     t = time.time()
     ev = evaluate(result)
-    fr = R.FullRes(result)
+    river_metadata = json.loads((atlas / 'data' / 'atlas.json').read_text())
+    fr = R.FullRes(result, river_metadata=river_metadata)
     build(result, fr, ev, outdir=staging / 'data', image_scale=image_scale)
     print(f'climate layers and packet {time.time() - t:.0f} s', flush=True)
     if gifs:
@@ -155,6 +156,8 @@ def stage(atlas, result, staging, image_scale, gifs=False):
 
 
 def add(atlas, checkpoint, corrections, staging, image_scale=2, gifs=False):
+    from rotclimate.river_network import identity, require_harvest_network
+
     atlas = Path(atlas).resolve(); data = atlas / 'data'
     with Path(checkpoint).open('rb') as stream:
         result = pickle.load(stream)['result']
@@ -170,6 +173,9 @@ def add(atlas, checkpoint, corrections, staging, image_scale=2, gifs=False):
     ev = stage(atlas, corrected, staging, image_scale, gifs)
     smeta = json.loads((staging / 'data' / 'atlas.json').read_text())
     meta = json.loads((data / 'atlas.json').read_text())
+    if identity(smeta) != identity(meta):
+        raise ValueError('Generated river network changed during the corrected rebuild')
+    require_harvest_network(staging / 'data', smeta)
     live = {L['id']: L for L in meta['layers']}
     swap = [L for L in smeta['layers'] if L.get('group') in CLIMATE_GROUPS and L['id'] not in KEEP_RAW]
     missing = sorted(L['id'] for L in swap if L['id'] not in live)
@@ -190,7 +196,8 @@ def add(atlas, checkpoint, corrections, staging, image_scale=2, gifs=False):
                 raise ValueError('Missing corrected image: ' + f)
             (target / f).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, target / f); copied.add(f)
-    extras = ['atlas.bin', 'year_temperature.gif', 'year_precipitation.gif', 'year_growing.gif']
+    extras = ['atlas.bin', 'harvest_provenance.json', 'year_temperature.gif',
+              'year_precipitation.gif', 'year_growing.gif']
     extras += [path.name for path in sdata.glob('*.csv')]          # the download tables (places, provinces, polities)
     for part in PARTS:
         extras += [smeta[part]['metadata'], smeta[part]['binary']]

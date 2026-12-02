@@ -35,8 +35,9 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10})
 class FullRes:
     """Interpolates a Result's coarse fields onto the source pixels."""
 
-    def __init__(self, result):
+    def __init__(self, result, *, river_metadata=None):
         self.r = result
+        self._river_metadata = river_metadata
         g = result.grid
         L = source_layers()
         self.land = L["land"]
@@ -51,10 +52,17 @@ class FullRes:
         self._lapse = result.params.lapse_rate
 
     @property
+    def river_metadata(self):
+        if self._river_metadata is None:
+            from .river_network import metadata_from_result
+            self._river_metadata = metadata_from_result(self.r)
+        return self._river_metadata
+
+    @property
     def rivers(self):
         if not hasattr(self, '_rivers'):
-            from .river_network import from_result
-            self._rivers = from_result(self.r, (self.H, self.W)).channels & self.land
+            from .river_network import from_metadata
+            self._rivers = from_metadata(self.river_metadata, (self.H, self.W)).channels & self.land
         return self._rivers
 
     def coarse_fill(self, a):

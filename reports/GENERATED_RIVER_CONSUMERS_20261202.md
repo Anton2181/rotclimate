@@ -30,6 +30,12 @@ river graph being combined with old drawn-river food/population inputs.
 Satellite climate caches now carry their generated geometry; old caches fail
 with an instruction to regenerate instead of silently falling back to drawings.
 
+The corrected climate rebuild uses the atlas's published network in its
+renderers and exporters. It carries the corrected Harvest provenance into
+the atlas so downstream builders can check the same network identity. The
+interactive overlay includes all 16,160 published segments, including the
+10,262 below 15 m³/s, in both climate views.
+
 The drawn raster remains a **reference** for terrain conditioning, source-data
 inspection and independent river-fit scores. Replacing a validation target with
 the generated prediction would make that comparison circular. These uses are
@@ -49,10 +55,14 @@ On the maintained source commit `a268de533abbad8bf57775a0f61cca4305a26335`:
 | Median land distance to mapped freshwater, drawn → generated | 35.73 → 17.46 km |
 | Land with shorter freshwater distance | 49.73% |
 
-The production-sized 463 × 1,000 Harvest geometry was also derived using r71
+The production-sized 463 × 1,000 Harvest geometry was derived using r71
 metadata and the existing v22 terrain. Water distances and irrigation are finite
-on land; irrigation stays in [0,1]. This verifies geometry plumbing, not realistic
-irrigated hectares or a validated population change.
+on land, and irrigation stays in [0,1]. Harvest and population both rebuilt on
+the published raw and corrected climate packets in staging. The corrected
+scenario's food capacity rose 2.0% and its central endemic population budget
+rose 7.7% relative to the published files. Those are changes in model outputs
+under the river-source migration. They need validation before interpretation
+as changes in irrigated area or population.
 
 93 focused tests pass across generated-source consumers, foraging, transport,
 pasture, population, settlement primitives and atlas/render helpers. These include
