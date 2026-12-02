@@ -18,6 +18,7 @@ from scipy.sparse import csr_matrix
 from harvest.export import (climate_arrays, color_image, geometry, physical_metadata,
                             surface_months, tiers)
 from .forcing import ROOT, aquatic_annual, daily_resources, miami_npp, specification
+from .variability import MODE as VARIABILITY_MODE, variability_layer
 
 MODES = [
     ('density_people_km2','forage_density','Foraging density','people/km² · finite-horizon foraging scenario',.001,10.,True),
@@ -246,7 +247,7 @@ def lifeway_layers(data, fields, land, elevation, meta, coast):
     return layers
 
 
-def images_and_layers(data, fields, land, elevation, meta):
+def images_and_layers(data, fields, land, elevation, meta, averaging_years):
     layers=[]
     from rotclimate.geography import source_layers
     coast=source_layers()['land']
@@ -263,6 +264,7 @@ def images_and_layers(data, fields, land, elevation, meta):
             unit=unit,vmin=lo,vmax=hi,stops=palette,log=log,tiers=tier,controls=[],
             note='Adapted FORGE human model with Miami productivity and explicit vegetation/prey proxies. Finite-horizon scenario; check local convergence. It is separate from c.200 AD farming and census allocation.'))
     layers+=lifeway_layers(data,fields,land,elevation,meta,coast)
+    layers.append(variability_layer(data, fields, land, coast, meta, averaging_years))
     return layers
 
 
@@ -297,6 +299,8 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
         if (previous.get('fingerprint')==fingerprint and meta.get('foraging',{}).get('fingerprint')==fingerprint
                 and all((data/(id+s+'.webp')).exists() for _,id,*_ in MODES for s in ['', '_tiers'])
                 and (not (ROOT/'data/forager_lifeways.json').exists() or (data/'forage_lifeway.webp').exists())
+                and (data/f'{VARIABILITY_MODE}.webp').exists()
+                and any(layer['id'] == VARIABILITY_MODE for layer in meta['layers'])
                 and (data/'foraging.bin').exists() and sha(data/'foraging.bin')==previous.get('binary_sha256')):
             print('Foraging scenario already matches '+str(atlas),flush=True);return previous
     print('Building adapted foraging scenario on '+str(shape)+' grid: '+str(atlas),flush=True)
@@ -352,7 +356,8 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
     fields={k:np.asarray(v,dtype=np.uint8 if k in ['converged','floor_limited','unsupported'] else np.float32) for k,v in fields.items()}
     names,province_fraction=province_fractions(data,fine_fraction,shape)
     summary,provinces=aggregates(fields,land_fraction,cell_area,names,province_fraction)
-    arrays=pack_fields(fields,land,data/'foraging.bin');layers=images_and_layers(data,fields,land,elev,meta)
+    arrays=pack_fields(fields,land,data/'foraging.bin')
+    layers=images_and_layers(data,fields,land,elev,meta,run['averaging_years'])
     info=dict(version=1,fingerprint=fingerprint,inputs=inputs,binary_sha256=sha(data/'foraging.bin'),
         shape=list(shape),width=meta['width'],height=meta['height'],
         cell_width_px=meta['width']/shape[1],cell_height_px=meta['height']/shape[0],
