@@ -64,10 +64,20 @@ rose 7.7% relative to the published files. Those are changes in model outputs
 under the river-source migration. They need validation before interpretation
 as changes in irrigated area or population.
 
-93 focused tests pass across generated-source consumers, foraging, transport,
-pasture, population, settlement primitives and atlas/render helpers. These include
-generated-only tributaries with an empty drawn raster, conservative edge lengths,
-HAND, invalid drainage, missing-cache rejection and stale-Harvest rejection.
+The same staged river identity passed the raw and corrected foraging exports
+and trade and administrative routing preparation. Both routing grids contain
+1,494 large-channel cells. Foraging passed the packet checks in both views.
+The share of land reaching the model's strict repeatable annual state fell
+from 19.7% to 16.4% in raw climate and from 21.0% to 17.3% in corrected climate.
+The published foraging maps use averages over the model's evaluation window.
+The lower convergence share warrants review alongside the change in fish supply.
+
+The follow-up passed 86 focused tests across generated-source consumers,
+foraging, transport, pasture, population, settlement primitives and atlas
+rendering. These cover generated-only tributaries with an empty drawn raster,
+length conservation, HAND, invalid drainage, missing-cache rejection and
+stale-Harvest rejection. Chromium verified all published segments in both
+climate views.
 
 Reproduce without modifying atlas assets:
 
