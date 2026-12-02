@@ -35,7 +35,7 @@ def main():
                     for selector in ['#settlement-controls','#monthctl','#tiers-control']:
                         assert not page.locator(selector).is_visible(),selector
                     views+=1
-            assert views==6
+            assert views==6+int('peak_season' in packet['fields'])
             page.click('#layer-pasture_seasonal');page.select_option('#variant','reserve_days')
             # Cover the nonimperial claim, tribal claim and two patches outside
             # named claims. These are resource cells, not assigned societies.
@@ -57,6 +57,9 @@ def main():
                         tolerance=packet['fields'][array]['scale']*.502+abs(expected)*1e-6
                         assert abs(float(value)-expected)<=tolerance,(key,value,expected)
                     else:assert value==''
+                if 'peak_season' in packet['fields']:
+                    layer=next(layer for layer in packet['layers'] if layer['id']=='pasture_growth_peak')
+                    assert record['peak_forage_growth_season']==layer['items'][int(grid['peak_season'][r,c])]['label']
                 annual=float(record['annual_usable_dm_kg_per_land_km2'])
                 assert math.isclose(float(record['annual_feed_reference_units_per_land_km2']),annual/(6.25*365),rel_tol=1e-12)
                 assert record['test_demand_fraction']=='0.5'
@@ -98,7 +101,7 @@ def main():
             checks.append(dict(status='passed',failure=failure,other_features_remain_usable=True));page.close()
         browser.close()
     (args.out/'review.json').write_text(json.dumps(dict(status='passed',checks=checks),indent=2)+'\n')
-    print('Passed: four climate packets ×six views; 16 pilot CSV/NPZ checks, unclaimed/tribal/nonimperial coverage, controls, state, mobile, downloads and mismatch isolation')
+    print('Passed: archive resource views, 16 pilot CSV/NPZ checks, unclaimed/tribal/nonimperial coverage, controls, state, mobile, downloads and mismatch isolation')
 
 
 if __name__=='__main__':main()
