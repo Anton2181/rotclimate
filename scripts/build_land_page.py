@@ -22,6 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT))
 from land_people_hexes import hex_index  # noqa: E402
 
 MAP_KM = 3680.0
@@ -102,13 +103,9 @@ def main(src, dst):
     sea = np.array([22, 34, 46]) / 255.0 + 0.25 * lum[..., None]
     base = np.where(land2[..., None], grey[..., None], sea)
     Image.fromarray((np.clip(base, 0, 1) * 255).astype(np.uint8)).save(dst / "base.webp", quality=84, method=4)
-    # rivers in their two classes (drawing resolution, then halved)
-    from render_satellite import original_terrain
-    from vector_rivers import river_alpha
-    rivers = original_terrain()[3]
-    a, _ = river_alpha(rivers, 1)
-    a = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).crop((0, 0, w * div, h * div))
-                   .resize((W2, H2), Image.LANCZOS))
+    from rotclimate.river_network import from_metadata
+    river_meta = json.loads((src / 'river_network.json').read_text())
+    a = from_metadata(river_meta, (H2, W2)).channels.astype(np.uint8) * 255
     rgba = np.zeros((H2, W2, 4), np.uint8)
     rgba[..., :3] = (38, 92, 150)
     rgba[..., 3] = np.clip(a.astype(float) * 1.6, 0, 255).astype(np.uint8)

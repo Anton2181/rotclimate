@@ -147,21 +147,16 @@ def map_aquatic_inputs(atlas, meta, native_shape, shape, aquatic):
     from rotclimate.config import Params
     from rotclimate.ebm import ZonalClimate
     from rotclimate.geography import source_layers
-    from scripts.vector_rivers import river_classes
+    from rotclimate.river_network import from_metadata
     layers = source_layers(); land = layers['land']; H, W = land.shape
     km_px = meta['mi_per_px']*1.609344*meta['width']/W
     water = ~land                                         # sea and lakes, as WorldClim leaves both empty
     coast = np.exp(-ndi.distance_transform_edt(~water)*km_px/aquatic['coast_scale_km'])
     radius = aquatic['radius_km']/km_px
     r = int(np.ceil(radius)); yy, xx = np.mgrid[-r:r+1, -r:r+1]; disc = (np.hypot(yy, xx) <= radius).astype(float)
-    original = np.asarray(Image.open(ROOT/'data/source/original/rivers.png'))[..., 3]/255.
-    streams, navigable = river_classes(original)
-    lines = streams | navigable
-    sampling = meta['mi_per_px']*1.609344*meta['width']/original.shape[1]
-    ys, xs = np.nonzero(lines)
-    river_km = np.zeros((H, W))
-    np.add.at(river_km, (np.minimum((ys+.5)*H/original.shape[0], H-1).astype(int),
-                         np.minimum((xs+.5)*W/original.shape[1], W-1).astype(int)), 1.12*sampling*aquatic['map_river_scale'])
+    # Exact D8 edge lengths, rather than skeleton pixels from the drawing.
+    # The inherited map/reference scale stays explicit pending a new Earth test.
+    river_km = from_metadata(meta, (H, W)).length_km * land * aquatic['map_river_scale']
     from scipy.signal import fftconvolve
     disc_km2 = disc.sum()*km_px**2
     rivers = np.maximum(fftconvolve(river_km, disc, mode='same'), 0)*100./disc_km2
@@ -270,6 +265,8 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
     """Build a reproducible resource scenario, preserving all existing climate data."""
     from .models import ForagingParams, simulate_foraging
     atlas=Path(atlas);data=atlas/'data';meta=json.loads((data/'atlas.json').read_text());spec=specification()
+    from rotclimate.river_network import require_harvest_network
+    require_harvest_network(data, meta)
     if not isinstance(coarsen,int) or coarsen<1 or not isinstance(chunk_cells,int) or chunk_cells<1:
         raise ValueError('Need positive integer analysis coarsening and chunk size')
     run=dict(spec['run']);run['years']=int(years if years is not None else run['years'])
@@ -278,8 +275,7 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
     shape=(math.ceil(native_shape[0]/coarsen),math.ceil(native_shape[1]/coarsen))
     sources=[*sorted((ROOT/'foraging').glob('*.py')),ROOT/'data/foraging_model.json',
              ROOT/'harvest/export.py',ROOT/'rotclimate/geography.py',ROOT/'scripts/land_people.py',
-             ROOT/'scripts/vector_rivers.py',ROOT/'data/source/elevation.png',ROOT/'data/source/rivers.png',
-             ROOT/'data/source/original/rivers.png']
+             ROOT/'rotclimate/river_network.py',ROOT/'data/source/elevation.png']
     if (ROOT/'data/forager_lifeways.json').exists():
         sources.append(ROOT/'data/forager_lifeways.json')
     aquatic=spec.get('aquatic')

@@ -48,7 +48,8 @@ class HiRes:
                 up = lambda a, o=1: ndi.map_coordinates(a, [sy, sx], order=o, mode="nearest")
                 self.land = up(ndi.gaussian_filter(L["land"].astype(np.float32), 0.8)) > 0.5
                 self.elev = np.where(self.land, up(elevation_fullres(p_tops(r), getattr(r.params, "terrain_file", "")).astype(np.float32)), 0)
-                self.rivers = up(ndi.gaussian_filter(L["rivers"].astype(np.float32), 0.6)) > 0.28
+                from .river_network import from_result
+                self._rivers = (up(ndi.gaussian_filter(from_result(r).channels.astype(np.float32), 0.6)) > 0.28) & self.land
                 tgt = target_fullres()
                 stack = np.stack([up(ndi.gaussian_filter((tgt == c).astype(np.float32), 0.8))
                                   for c in range(8)])
@@ -233,9 +234,9 @@ def _cmap_img(field, cmap, vmin, vmax, fr, levels=None):
 
 
 def _overlay_rivers(rgb, fr=None):
-    L = source_layers()
-    riv = getattr(fr, "rivers", L["rivers"]) if fr is not None else L["rivers"]
-    land = fr.land if fr is not None else L["land"]
+    if fr is None:
+        raise ValueError('A generated river field is required for atlas overlays')
+    riv, land = fr.rivers, fr.land
     out = rgb.copy()
     out[riv & land] = out[riv & land] * 0.35 + np.array([0.1, 0.3, 0.8]) * 0.65
     edge = ndi.binary_dilation(land, iterations=max(1, land.shape[1] // 2000)) & ~land

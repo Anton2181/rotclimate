@@ -1,11 +1,11 @@
 """Delta fans on the map (owner, 8 Nov 2026: "I don't see why we couldn't have a Nile-like delta in our world, we
 shouldn't prevent it").
 
-Every drawn river that ends at the sea or in a terminal lake builds a fan whose area comes from the Earth fit of
+Every generated river that ends at the sea or in a terminal lake builds a fan whose area comes from the Earth fit of
 calibration/delta_fans_20261108 (Edmonds et al. 2020 deltas; HydroRIVERS discharge; BQART sediment load, Syvitski &
 Milliman 2007; wave exposure of the mouth): A = 10^(c . features), the median delta for such a river. Land within
 r = sqrt(2 A / pi) of the mouth (a half disc of area A) is irrigable at s_fan x exp(-H / 5 m), H its height above the
-nearest drawn river (the D2 / D2b gate: delta land is low against its channels, not against the mouth); the map takes the larger of this and the river-distance rule.
+nearest generated river (the D2 / D2b gate: delta land is low against its channels, not against the mouth); the map takes the larger of this and the river-distance rule.
 
 The model is data/delta_fan_model.json; without it nothing changes.
 """
@@ -77,7 +77,9 @@ def fans(meta, arrays, t_months, p_months, days_per_bin):
     from rotclimate import routing as R
     from rotclimate.geography import source_layers
     model = json.loads(MODEL.read_text())
-    L = source_layers(); land = L["land"].astype(bool); rivers = L["rivers"].astype(bool) & land
+    from rotclimate.river_network import from_metadata
+    L = source_layers(); land = L["land"].astype(bool)
+    rivers = from_metadata(meta, land.shape).channels & land
     H, W = land.shape
     params = json.loads((ROOT / meta["world"].get("params_file", "")).read_text()) if meta["world"].get("params_file") else {}
     tier_tops = meta["world"]["tier_tops"]; map_width_mi = meta["width"] * meta["mi_per_px"]
@@ -101,7 +103,7 @@ def fans(meta, arrays, t_months, p_months, days_per_bin):
     mouth_cells = rivers & near_water & (recv2.reshape(H, W) < 0)
     lab, n = ndi.label(rivers, structure=np.ones((3, 3)))
     _, (iy2, ix2) = ndi.distance_transform_edt(~rivers, return_indices=True)
-    hand = np.where(land, np.maximum(z - z[iy2, ix2], 0.0), 0.0)        # height above the nearest drawn river (D2)
+    hand = np.where(land, np.maximum(z - z[iy2, ix2], 0.0), 0.0)        # height above the generated network
     out = np.zeros((H, W), np.float32); built = []
     Y, X = np.mgrid[0:H, 0:W]
     for i in range(1, n + 1):

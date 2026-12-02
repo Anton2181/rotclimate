@@ -29,7 +29,7 @@ def prepare(atlas):
                      .resize((shape[1],shape[0]),Image.BOX))>127
     route=F.block_any(F.rgba('roads.png')[...,3]>0,shape)
     road=route&land;ferry=ndi.binary_closing(route,iterations=2)&~land
-    hm,hf=decode_harvest(data)
+    hm,hf=decode_harvest(data, meta)
     density=np.where(land,hf['settlement_base']*hm['occupation']['scenarios']['central'],0.)
     paths=C.path_factor(density);towns=F.settlements(shape)
     _,nearest=ndi.distance_transform_edt(~land,return_indices=True)
@@ -49,7 +49,7 @@ def prepare(atlas):
     towns += [dict(kind='unmarked town',row=int(y),col=int(x)) for y,x in suggested]
     climate=F.map_climate(data,meta,arrays,shape)
     world=dict(elev=elev,land=land,biome=biome,swamp=swamp,density=density,cell_km=cell_km,
-               tilt=float(meta['world']['tilt']),river=F.navigable_rivers(shape),road=road,ferry=ferry,
+               tilt=float(meta['world']['tilt']),river=F.navigable_rivers(shape, meta),road=road,ferry=ferry,
                tracks=tracks,**climate)
     if forest is not None:world['forest']=forest
     st=N.statics(world);cl=N.climate(world,st)

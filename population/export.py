@@ -32,7 +32,10 @@ COLORS={**RAMPS,'pressure':['#e9efce','#c5d48c','#e9c36a','#d88442','#96394d'],
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def decode_harvest(data):
+def decode_harvest(data, expected_meta=None):
+    if expected_meta is not None:
+        from rotclimate.river_network import require_harvest_network
+        require_harvest_network(data, expected_meta)
     meta=json.loads((data/'harvest.json').read_text());blob=(data/'harvest.bin').read_bytes();arrays={}
     for name,s in meta['arrays'].items():
         raw=np.frombuffer(blob,dtype=np.dtype(s['dtype']),count=int(np.prod(s['shape'])),offset=s['offset_bytes']).reshape(s['shape'])
@@ -55,7 +58,7 @@ def views(fields,requested,pattern='markets',disease='endemic'):
 def export(atlas):
     atlas=Path(atlas);data=atlas/'data';meta=json.loads((data/'atlas.json').read_text())
     sources=['population/models.py','population/export.py','atlas/population.js','data/population_model.json',
-             'harvest/export.py','rotclimate/geography.py','scripts/vector_rivers.py',
+             'harvest/export.py','rotclimate/geography.py','rotclimate/river_network.py',
              'data/source/elevation.png','data/source/rivers.png','data/source/original/rivers.png']
     inputs=dict(climate_sha256=sha(data/'atlas.bin'),harvest_sha256=sha(data/'harvest.bin'),
                 harvest_metadata_sha256=sha(data/'harvest.json'),physical_metadata=physical_metadata(meta),places=meta['places'],
@@ -69,7 +72,7 @@ def export(atlas):
                 shutil.copy(ROOT/'atlas/population.js',atlas/'population.js')
                 print('Population export already matches '+str(atlas),flush=True);return
     print('Building population allocation and walking access: '+str(atlas),flush=True)
-    hm,hf=decode_harvest(data);arrays=climate_arrays(data,meta);geo,_=geometry(meta,arrays['elev'].shape)
+    hm,hf=decode_harvest(data, meta);arrays=climate_arrays(data,meta);geo,_=geometry(meta,arrays['elev'].shape)
     land=geo['land_fraction']>0;h,w=land.shape
     cell_km=meta['width']/w*meta['mi_per_px']*1.609344
     spec=json.loads((ROOT/'data/population_model.json').read_text())

@@ -32,7 +32,7 @@ def world(mode):
     arrays = climate_arrays(folder, meta); elev = np.asarray(arrays['elev'], float); shape = elev.shape
     geo, _ = geometry(meta, shape); land = geo['land_fraction'] > .5
     cell = meta['width'] / shape[1] * meta['mi_per_px'] * 1.609344
-    hm, hf = decode_harvest(folder)
+    hm, hf = decode_harvest(folder, meta)
     density = np.where(land, hf['settlement_base'] * hm['occupation']['scenarios']['central'], 0.)
     route = F.block_any(F.rgba('roads.png')[..., 3] > 0, shape); road = route & land
     ferry = ndi.binary_closing(route, iterations=2) & ~land
@@ -54,7 +54,7 @@ def collection_owner(w, nodes, base_bin, max_days):
     shape = w['shape']; size = shape[0] * shape[1]; land = w['land']
     climate = F.map_climate(DATA, w['meta'], w['arrays'], shape)
     wd = dict(elev=w['elev'], land=land, road=w['road'], density=w['density'], cell_km=w['cell'], biome=w['biome'],
-              swamp=w['swamp'], tilt=w['meta']['world']['tilt'], river=F.navigable_rivers(shape), **climate)
+              swamp=w['swamp'], tilt=w['meta']['world']['tilt'], river=F.navigable_rivers(shape, w['meta']), **climate)
     if w.get('forest') is not None: wd['forest'] = w['forest']
     st = N.statics(wd); cl = N.climate(wd, st); month = base_bin
     crossing = np.where(st['basin'] > 0, S.CROSS_DAYS * (1 + S.FLOOD_GAIN * S.flood_index(cl['flow'][month][st['basin']])), 0.)

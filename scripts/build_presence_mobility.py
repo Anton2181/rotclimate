@@ -42,7 +42,7 @@ def main():
         'data/presence_mobility_model.json','data/harvest_model.json','data/pasture_model.json',
         'research_notes/presence_mobility_20261104.json','research_notes/presence_mobility_scale_20261104.json',
         'scripts/regional_resource_circuits.py','harvest/mobility_landscape.py','data/source/elevation.png','data/source/rivers.png',
-        'data/source/original/rivers.png','data/source/ravages_v8/roads.png']
+        'rotclimate/river_network.py','data/source/ravages_v8/roads.png']
     sources={p:file_hash(ROOT/p) for p in sourcepaths}
     origin=ROOT/'output/presence_mobility_scale_20261104';origin.mkdir(exist_ok=True)
     # Reuse earlier geography-only examples: never select on mobility gains.
@@ -66,7 +66,7 @@ def main():
             meta=copy.deepcopy(original)
             if mode=='corrected':
                 for k in ['arrays','lapse12','cell_px','harvest']:meta[k]=original['corrected_climate'][k]
-            hm,hf=decode_harvest(folder);arrays=climate_arrays(folder,meta);shape=hf['arable'].shape;h,w=shape
+            hm,hf=decode_harvest(folder, meta);arrays=climate_arrays(folder,meta);shape=hf['arable'].shape;h,w=shape
             geo,_=geometry(meta,shape);land=geo['land_fraction']>.5;cell_km=meta['width']/w*meta['mi_per_px']*1.609344
             area=geo['land_fraction']*cell_km**2;z=np.asarray(arrays['elev'],float)
             records=json.loads((folder/'coverage_sources.json').read_text())['records'];sites=[];seen=set()
@@ -79,7 +79,7 @@ def main():
             road=F.block_any(F.rgba('roads.png')[...,3]>0,shape)&land
             swamp=np.asarray(Image.fromarray((target_fullres()==5).astype('u1')*255).resize((w,h),Image.Resampling.BOX))>127
             world=dict(elev=z,land=land,biome=np.asarray(arrays['biome']),swamp=swamp,density=np.zeros(shape),cell_km=cell_km,
-                tilt=float(meta['world']['tilt']),river=F.navigable_rivers(shape),road=road,**F.map_climate(data,meta,arrays,shape))
+                tilt=float(meta['world']['tilt']),river=F.navigable_rivers(shape, meta),road=road,**F.map_climate(data,meta,arrays,shape))
             from polity.forest_travel import enabled,map_forest     # forest in travel (C2), as polity/administrative_world.py
             if enabled():world['forest']=map_forest(data,original,mode,shape)
             st=N.statics(world);cl=N.climate(world,st)

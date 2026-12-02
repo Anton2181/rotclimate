@@ -11157,3 +11157,38 @@ Mongolia; west fetch (any length) and distance to winter-open sea do not separat
   entrance is the Bering Sea/Pacific). Ending the band at 69-70 trades Iceland back (4.01/3.86) for Kolyma 5.19/5.40.
   Next: an Atlantic-only entrance (e.g. through-sea path from an entrance whose equatorward ocean is the widest basin,
   or the e189 sea path from the gateway entrance only) - Iceland's warm water must be traced from the Atlantic.
+
+## Settlement/anthropology development and generated rivers — 2 December 2026
+
+Current user objective: continuously identify and develop settlement/data/
+anthropological map modes while keeping Earth calibration and realistic scope.
+Additional explicit request: use the generated river map everywhere, rather
+than feeding downstream models only the drawn rivers.
+
+Development branch `codex/generated-river-consumers` starts at maintained r71
+commit a268de533abbad8bf57775a0f61cca4305a26335. Read
+reports/GENERATED_RIVER_CONSUMERS_20261202.md. One shared generated geometry now
+feeds irrigation/HAND, freshwater access, delta channels, fish-resource length,
+river transport, settlement/preparation consumers and output renders. Geometry
+identities invalidate caches; new dependent exports reject old drawn-river
+Harvest provenance. Standalone satellite caches must carry generated rivers.
+Reference drawings remain terrain constraints and independent fit targets.
+
+93 focused tests pass. Actual r71 source audit: 38,619 generated river land
+pixels, 11,084 absent from the drawing; median freshwater distance 35.73 ->
+17.46 km. Production-size Harvest geometry is finite. These are geometry checks,
+NOT improved Earth food/population/navigation accuracy. The 200 m3/s large-channel
+class is an explicit scenario, not measured boat navigability; inherited density
+harmonization also needs transfer checking. Live r71 assets and all historic
+receipts stay fixed; no new climate solve or holdout exposure.
+
+NEXT settlement science: separately declare symmetric predictive-dispersion
+calibration for M0/H before any fit. Preserve existing contiguous quadrants and
+120 km exclusion buffer; tune using inner held-out city-area scores only, never
+outer totals, boundaries or labour assumptions. Retain all regional failures.
+The original parent output/urban_measurement_pilot_20261116/design.npz exists in
+the original workspace and its hash matches the frozen Roman preparation source
+receipt; it supplies the original 664 observed areas. The later Roman design
+NPZ is absent, so recover eligibility from separately verified archived receipts,
+not rounded predictions. No dispersion fit has run. Reserved pools/workbook stay
+closed. No live atlas rebuild until a coherent downstream release is ready.

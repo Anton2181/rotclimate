@@ -13,7 +13,7 @@ from harvest.models import settlement_fields, core_term, lore_cores
 from population.export import decode_harvest
 from polity import fields as F, network as N
 from scripts.land_people import analyse, NEED_KCAL
-from scripts.vector_rivers import river_classes
+from rotclimate.river_network import from_metadata
 from rotclimate.geography import source_layers, target_fullres
 from settlement_locations_earth import sha, write
 
@@ -30,9 +30,7 @@ def meta_for(mode):
 def basin_share(meta, shape):
     layers = source_layers(); land = layers['land']; H, W = land.shape; h, w = shape
     z = np.load(ROOT / meta['world']['terrain_file'])['z'].astype(float)
-    original = np.asarray(Image.open(ROOT / 'data/source/original/rivers.png'))[..., 3] / 255.; _, nav = river_classes(original)
-    Y, X = np.mgrid[:H, :W]
-    nav_src = ndi.map_coordinates(nav.astype(float), [(Y + .5) * nav.shape[0] / H - .5, (X + .5) * nav.shape[1] / W - .5], order=0, mode='nearest') > .5
+    nav_src = from_metadata(meta, land.shape).large
     cand = FP.candidate(land, np.where(land, z, 0.0), nav_src & land, meta['mi_per_px'] * 1.609344)
     block = lambda a: np.asarray(a, float).reshape(h, H // h, w, W // w).mean((1, 3))
     return block(cand) / np.maximum(block(land), 1e-12)
@@ -42,13 +40,13 @@ def run(mode):
     meta, folder = meta_for(mode); arrays = climate_arrays(folder, meta)
     year_days = float(json.loads((ROOT / 'atlases/earth_fit/params.json').read_text()).get('year_days', 365)) if (ROOT / 'atlases/earth_fit/params.json').exists() else 365.0
     fields, geo, names, _ = derive(meta, arrays, year_days); land = geo['land_fraction'] > 0; shape = land.shape
-    hm, hf = decode_harvest(folder)
+    hm, hf = decode_harvest(folder, meta)
     control = float(np.max(np.abs(np.nan_to_num(fields['settlement_base']) - hf['settlement_base'])))   # derive reproduces the published field (quantised)
     cell = meta['width'] * meta['mi_per_px'] * 1.609344 / shape[1]
     climate = F.map_climate(DATA, meta, arrays, shape); landb = geo['land_fraction'] > .5
     biome = np.asarray(arrays['biome']); swamp = np.asarray(Image.fromarray((target_fullres() == 5).astype(np.uint8) * 255).resize((shape[1], shape[0]), Image.Resampling.BOX)) > 127
     wd = dict(elev=np.asarray(arrays['elev'], float), land=landb, road=np.zeros(shape, bool), density=np.zeros(shape), cell_km=cell, biome=biome, swamp=swamp,
-              tilt=meta['world']['tilt'], river=F.navigable_rivers(shape), **climate)
+              tilt=meta['world']['tilt'], river=F.navigable_rivers(shape, meta), **climate)
     st = N.statics(wd); cl = N.climate(wd, st)
     t, p, d, latitude = surface_months(meta, arrays)
     q, ok, flood_rain = FP.qualifying(landb, st['catchment'], cl['flow'], p)

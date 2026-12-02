@@ -25,11 +25,11 @@ def main():
     source_paths=['harvest/pasture.py','harvest/food_stocks.py','harvest/export.py','harvest/models.py','population/export.py',
         'scripts/land_people.py','scripts/build_pasture_maps.py','data/pasture_model.json','data/harvest_model.json',
         'research_notes/pasture_20261104.json','polity/fields.py','data/source/ravages_v8/polities.json','data/source/ravages_v8/borders_fill.png',
-        'data/source/elevation.png','data/source/rivers.png','data/source/original/rivers.png']
+        'data/source/elevation.png','rotclimate/river_network.py']
     sources={p:file_hash(ROOT/p) for p in source_paths};out=ROOT/'output/pasture_maps_20261104';out.mkdir(exist_ok=True)
     # Freeze geographic examples BEFORE evaluating the new diagnostics. They
     # illustrate physical contexts, not ethnographic or validation samples.
-    earth=ROOT/'atlases/earth_fit/data';em=json.loads((earth/'atlas.json').read_text());eh,ef=decode_harvest(earth)
+    earth=ROOT/'atlases/earth_fit/data';em=json.loads((earth/'atlas.json').read_text());eh,ef=decode_harvest(earth, em)
     ea=climate_arrays(earth,em);shape=ef['npp'].shape;eg,_=geometry(em,shape);land=eg['land_fraction']>0
     ids,info=polity_fills(shape);named=np.isin(ids,[i for i,d in info.items() if d['name']]);imperial=np.isin(ids,[i for i,d in info.items() if (d['name'] or '').startswith('Xšāça')])
     yy,xx=np.mgrid[:shape[0],:shape[1]];pilots=[]
@@ -59,7 +59,7 @@ def main():
                 for k in ['arrays','lapse12','cell_px','harvest']:meta[k]=original['corrected_climate'][k]
             paths=[data/'atlas.json',folder/'atlas.bin',folder/'harvest.json',folder/'harvest.bin']
             inputs={str(p.relative_to(ROOT)):file_hash(p) for p in paths};all_inputs.update(inputs)
-            hm,hf=decode_harvest(folder);arrays=climate_arrays(folder,meta);geo,_=geometry(meta,hf['npp'].shape);land=geo['land_fraction']>0
+            hm,hf=decode_harvest(folder, meta);arrays=climate_arrays(folder,meta);geo,_=geometry(meta,hf['npp'].shape);land=geo['land_fraction']>0
             temperature,rain,_,_=surface_months(meta,arrays);index=np.flatnonzero(land)
             graze=old['grazing'];edible=biome_factor(arrays['biome'],graze['edible_forage_share']).ravel()[index]
             annual,cropped,remaining=forage_allocation(hf['npp'].ravel()[index],hf['arable'].ravel()[index],edible,

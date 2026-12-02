@@ -40,7 +40,7 @@ def main():
             input_paths=[data/'atlas.json',folder/'atlas.bin',folder/'harvest.json',folder/'harvest.bin',data/'crop_model.json']
             inputs={str(p.relative_to(ROOT)):file_hash(p) for p in input_paths}
             all_inputs.update(inputs)
-            hm,hf=decode_harvest(folder);land=hf['crop']>0;shape=land.shape
+            hm,hf=decode_harvest(folder, meta);land=hf['crop']>0;shape=land.shape
             energy=np.nan_to_num(np.stack([hf['kcal_'+c] for c in crops]),nan=0.)
             work=cereal_work(energy,hours,reap,food_target=1e6)
             work.crop[~land]=0

@@ -20,7 +20,7 @@ def audit_world(atlas,mode):
     for key in ['arrays','lapse12','cell_px','harvest']:selected[key]=cc[key]
     arrays=climate_arrays(data/'corrected',selected);geo,_=geometry(selected,r['land'].shape)
     if not np.array_equal(arrays['elev'],r['elev']):raise ValueError('Corrected terrain changed')
-    hm,hf=decode_harvest(data/'corrected');land=r['land'];shape=land.shape
+    hm,hf=decode_harvest(data/'corrected', selected);land=r['land'];shape=land.shape
     density=np.where(land,hf['settlement_base']*hm['occupation']['scenarios']['central'],0.)
     marked=[dict(t) for t in r['towns'] if 'x_px' in t];positions=[(t['row'],t['col']) for t in marked]
     world=dict(r['world']);world.update(biome=np.asarray(arrays['biome']),density=density)

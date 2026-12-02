@@ -49,11 +49,14 @@ def travel_note():
             f'{X.SAIL_FAIR_KNOTS:g} knots before a fair wind (Casson 1951), less along coasts and much less against '
             'the wind, by the month\'s winds from the climate model, halved when the sea is uncertain and nearly shut '
             'in the storm months (thresholds fitted to Vegetius); boarding at ports, landing on any shore. By river '
-            f'boat: {X.RIVER_DOWN_KM_DAY:.0f} km a day downstream, {X.RIVER_UP_KM_DAY:.0f} up (ORBIS), the upper '
+            f'boat: {X.RIVER_DOWN_KM_DAY:.0f} km a day downstream, {X.RIVER_UP_KM_DAY:.0f} up (ORBIS). '
+            'Channels come from the generated river map; mean discharge at least 200 m³/s is a large-channel '
+            'scenario, not measured navigability. The upper '
             'rivers shut at low water. Unmarked towns (spaced as Chinese county seats were) and their minor roads are added as on '
             'the "Unmarked towns and tracks" layer. Herding polities ride (50 km a day over open country). Year-round '
-            'values average the control of the twelve months. Fitted and tested on Han China and the Roman empire '
-            '(calibration/polity_20261025).')
+            'values average the control of the twelve months. Base transport rules were fitted and tested on Han '
+            'China and the Roman empire (calibration/polity_20261025); the generated-channel substitution still '
+            'needs its own Earth transfer check.')
 
 
 def export(atlas, trade_scheme='directed'):
@@ -224,7 +227,7 @@ def export(atlas, trade_scheme='directed'):
                        items=[dict(color='#aaaaaa', label=f"{len(r['suggested']):,} suggested unmarked towns"),
                               dict(color='#8b5a2b', label=f"minor roads · {r['tracks'].sum() * r['cell_km']:,.0f} km"),
                               dict(color='#e86a14', label='the marked roads'),
-                              dict(color='#5c8cc4', label='navigable rivers (river boats)'),
+                              dict(color='#5c8cc4', label='generated large channels (boat scenario)'),
                               dict(color='#143c78', label=f"{len(r['ports']):,} ports (boxed)")],
                        note='Where a populated countryside would have market towns and county seats that the map does not '
                             'mark, spaced as Chinese county seats were (seats go with people^0.7 × area^0.3: one per 40,000 people '
@@ -236,7 +239,8 @@ def export(atlas, trade_scheme='directed'):
                             'water. Suggestions, not canon.'))
     meta['layers'] = [l for l in meta['layers'] if not l['id'].startswith('reach_')] + layers
     manifest = json.loads((LAYERS / 'manifest.json').read_text())
-    meta['reach'] = dict(defacto=meta.get('reach', {}).get('defacto'),
+    from rotclimate.river_network import identity as river_identity
+    meta['reach'] = dict(defacto=meta.get('reach', {}).get('defacto'), river_network=river_identity(meta),
                          source_sha256=manifest['source_sha256'], held_days=HELD_DAYS, contested_days=CONTESTED_DAYS,
                          model='polity v2 (calibration/polity_20261025)', rank_offset_days=C.RANK_OFFSET_DAYS,
                          refuge_per_km=C.REFUGE_PER_KM,

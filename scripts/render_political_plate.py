@@ -71,9 +71,8 @@ def main():
     base = R.defacto_rgb(z[f"held_by_{tag}"], z["claim"], z[f"contested_{tag}"], z["second"], cols, z["elev"], coast,
                          rgba("borders.png"), (W, H), period=max(7, int(W / 420)))
     R.FILL_ALPHA = old
-    # the source map's own rivers, in blue
-    riv = np.asarray(Image.open(ROOT / "data/source/original/rivers.png").convert("RGBA").resize((W, H), Image.LANCZOS),
-                     float)[..., 3:4] / 255.0
+    from rotclimate.river_network import from_metadata
+    riv = from_metadata(meta, (H, W)).channels[..., None].astype(float)
     base = base * (1 - 0.8 * riv) + np.array([0.33, 0.52, 0.72]) * 0.8 * riv
 
     dpi = 200

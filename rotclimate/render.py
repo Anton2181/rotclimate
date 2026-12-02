@@ -50,6 +50,13 @@ class FullRes:
         self._fill = (iy, ix)
         self._lapse = result.params.lapse_rate
 
+    @property
+    def rivers(self):
+        if not hasattr(self, '_rivers'):
+            from .river_network import from_result
+            self._rivers = from_result(self.r, (self.H, self.W)).channels & self.land
+        return self._rivers
+
     def coarse_fill(self, a):
         iy, ix = self._fill
         return a[iy, ix]
@@ -104,8 +111,8 @@ def hillshade(elev, dx=1770.0):
 def decorate(ax, fr: FullRes, rivers=True, labels=True, roads=False, coast=True):
     L = source_layers()
     if rivers:
-        riv = np.zeros(L["rivers"].shape + (4,))
-        riv[L["rivers"]] = (0.12, 0.35, 0.85, 0.85)
+        riv = np.zeros(fr.land.shape + (4,))
+        riv[fr.rivers] = (0.12, 0.35, 0.85, 0.85)
         ax.imshow(riv, interpolation="nearest")
     if roads:
         rd = L["roads"].astype(float) / 255.0
