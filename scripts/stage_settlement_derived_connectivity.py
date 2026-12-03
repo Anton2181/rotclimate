@@ -180,7 +180,7 @@ def compute(stage, work, mode):
                                                         catchments_sha256=file_hash(path)))
 
 
-def statistics(grid, sites, region, design, table):
+def statistics(grid, sites, region, design, table, scenarios=SCENARIOS):
     a, b = np.asarray(design["pairs"], int).reshape(-1, 2).T
     if not (region[a].all() and (~region[b]).all()):
         raise ValueError("The fixed matched towns must use the same reporting groups")
@@ -193,7 +193,7 @@ def statistics(grid, sites, region, design, table):
                          "scenario", "days_each_way", "year_round_reachable_people", "other_reachable_towns",
                          "reachable_marketable_cereal_person_years"))
         matching = {**dict(zip(a, b)), **dict(zip(b, a))}
-        for key in SCENARIOS:
+        for key in scenarios:
             for days in (2, 4):
                 name = f"{key}_{days}"
                 values = [grid[f"{name}_{metric}"] for metric in METRICS]
@@ -209,7 +209,8 @@ def statistics(grid, sites, region, design, table):
     return summary
 
 
-def maps(target, land, north, elevation, meta, nodes, grid, summary):
+def catchment_options(target, land, north, elevation, meta, nodes, grid, summary, *,
+                      scenarios, note, directory):
     rgb, land_up, size = background(land, elevation, meta)
     target_land = np.asarray(Image.fromarray(north).resize(size, Image.Resampling.NEAREST))
     rgb[land_up] = .42 * rgb[land_up] + .58 * np.array([.96, .93, .86])
@@ -230,7 +231,7 @@ def maps(target, land, north, elevation, meta, nodes, grid, summary):
         dict(color="#a3bdcc", label="Generated rivers"),
     ]
     options = []
-    for key, label in SCENARIOS.items():
+    for key, label in scenarios.items():
         key_stats = summary[f"{key}_{MAP_DAYS}"]
         image = base.copy()
         draw = ImageDraw.Draw(image)
@@ -245,8 +246,14 @@ def maps(target, land, north, elevation, meta, nodes, grid, summary):
             draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=COLORS[c], outline="#faf6ea")
         file = f"{key}.webp"
         image.save(target / file, lossless=True)
-        options.append(dict(value=key, label=label, file=f"settlement_connectivity/{file}", items=special_items, note=NOTE,
+        options.append(dict(value=key, label=label, file=f"{directory}/{file}", items=special_items, note=note,
                             caption=f"Matched northern towns: {key_stats['Matched north']['median_people']:,.0f} median reachable residents"))
+    return options
+
+
+def maps(target, land, north, elevation, meta, nodes, grid, summary):
+    options = catchment_options(target, land, north, elevation, meta, nodes, grid, summary,
+                                scenarios=SCENARIOS, note=NOTE, directory="settlement_connectivity")
     default = options[2]
     return dict(id=LAYER, label="Town catchments by transport network", group="Administration", kind="categories",
                 file=default["file"], items=default["items"], note=NOTE, download="settlement_connectivity/towns.csv",

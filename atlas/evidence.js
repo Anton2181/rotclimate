@@ -89,6 +89,7 @@
     town_seasonal_cereal: ["diagnostic", "The annual freight basket inherits the Roman grain calibration. The timing and store sizes are sensitivity scenarios for repeated cereal deliveries and have no historical validation."],
     town_matched_catchments: ["diagnostic", "Pairs control for local geography and climate in this atlas. The association between catchment size and political hierarchy still needs Earth validation."],
     town_settlement_derived_connectivity: ["diagnostic", "The walking and seasonal transport rules inherit the staged atlas assumptions. This is a comparison of network scenarios. The formation of tracks and its link to political hierarchy have no Earth fit."],
+    town_footpath_pace_sensitivity: ["diagnostic", "The comparison matches average reference walking cost and varies the link between path pace and modeled population density. Earth walking studies inform the interpretation. The density rule has no historical fit."],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
     pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],
