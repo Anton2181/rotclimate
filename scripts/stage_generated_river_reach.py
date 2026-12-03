@@ -66,7 +66,7 @@ def inventory_identity(manifest, mode):
                 for key in ("sites.json", "fields.npz")}
 
 
-def prepare_mode(stage, work, mode):
+def prepare_mode(stage, work, mode, *, inventory_atlas_sha256=None):
     source, meta, receipt = input_receipt(stage)
     data = work / mode / "data"
     selected = meta if mode == "raw" else meta["corrected_climate"]
@@ -86,7 +86,9 @@ def prepare_mode(stage, work, mode):
     require_harvest_network(original, scratch_meta)
     source_identity = dict(mode=mode, files=inputs, stage_atlas_sha256=receipt["combined_atlas_sha256"],
                            river_network=receipt["generated_river_network"], harvest=scratch_meta["harvest"])
-    directory, manifest = inventory_source(stage, receipt)
+    inventory_receipt = receipt if inventory_atlas_sha256 is None else dict(
+        receipt, combined_atlas_sha256=inventory_atlas_sha256)
+    directory, manifest = inventory_source(stage, inventory_receipt)
     if directory is not None:
         source_identity["settlement_inventory"] = inventory_identity(manifest, mode)
     bookmark = data.parent / "inputs.json"

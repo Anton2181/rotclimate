@@ -28,6 +28,12 @@ def network(mode):
     width = r['land'].shape[1]; nodes = np.array([s['node'] for s in sites])
     if {t['row'] * width + t['col'] for t in r['towns']} != set(nodes.tolist()):
         raise ValueError('Freight world is not built on the release-3 towns')
+    owner, share, between = freight_catchments(r, nodes)
+    return r, sites, nodes, owner, share, between
+
+
+def freight_catchments(r, nodes):
+    """Seasonal inward farm catchments and directed intertown delivery shares."""
     n = r['land'].size; owner = []; share = []; between = np.zeros((len(nodes), len(nodes)))
     lookup = np.full(n, -1, int); lookup[nodes] = np.arange(len(nodes))
     for month in T.TRADE_MONTHS:
@@ -40,7 +46,7 @@ def network(mode):
         for s, c in T.costs_from(net, nodes, limit=W.VALUE_LIMIT_ROAD_KM, batch=48):
             between[lookup[s]] += W.delivered_share(c[:, nodes])
     between /= len(T.TRADE_MONTHS); np.fill_diagonal(between, 0.0)
-    return r, sites, nodes, np.array(owner), np.array(share), between
+    return np.array(owner), np.array(share), between
 
 
 def plan_for(grain, need, owner, share, between):
