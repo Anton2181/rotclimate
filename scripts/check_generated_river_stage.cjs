@@ -335,7 +335,9 @@ async function checkMatchedCatchments(page, base, mode, record) {
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'matched_catchments/pairs.csv'), 'utf8'));
 }
 
-async function checkCatchmentScenarios(page, base, mode, record, { id, directory, initial, legend }) {
+async function checkCatchmentScenarios(page, base, mode, record, {
+  id, directory, initial, legend, mapCount = 4, csvName = 'towns.csv', expectedRows,
+}) {
   const prefix = mode === 'raw' ? '' : 'corrected/';
   await page.goto(base + '/atlases/earth_fit/?test=' + id + '-' + mode +
     '#layer=' + id + '&climate=' + mode + '&all=1');
@@ -345,7 +347,7 @@ async function checkCatchmentScenarios(page, base, mode, record, { id, directory
   const dropdown = page.locator('#variant');
   assert.equal(await dropdown.inputValue(), initial);
   const files = Object.keys(record.atlas_artifacts).filter(name => name.endsWith('.webp'));
-  assert.equal(files.length, 4);
+  assert.equal(files.length, mapCount);
   for (const file of files) {
     const key = path.basename(file, '.webp');
     await page.locator('#variant').selectOption(key);
@@ -360,11 +362,11 @@ async function checkCatchmentScenarios(page, base, mode, record, { id, directory
     page.waitForEvent('download'),
     page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
   ]);
-  assert.equal(download.suggestedFilename(), 'towns.csv');
+  assert.equal(download.suggestedFilename(), csvName);
   const csv = await fs.readFile(await download.path(), 'utf8');
-  const towns = record.summary.terrain_4['Former steppe target'].towns + record.summary.terrain_4['Other land'].towns;
-  assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, towns * 8);
-  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, directory, 'towns.csv'), 'utf8'));
+  const rows = expectedRows ?? (record.summary.terrain_4['Former steppe target'].towns + record.summary.terrain_4['Other land'].towns) * 8;
+  assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, rows);
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, directory, csvName), 'utf8'));
 }
 
 async function checkViewport(browser, base, receipt, width) {
@@ -447,6 +449,15 @@ async function checkViewport(browser, base, receipt, width) {
         legend: /same atlas-wide mean reference walking cost/,
       });
     }
+    if (receipt.year_round_town_link_time) {
+      const linkTime = JSON.parse(await fs.readFile(path.join(root, 'year_round_town_link_time_receipt.json'), 'utf8'));
+      const record = linkTime.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id: 'town_year_round_link_time', directory: 'town_link_time', initial: 'neighbors_3',
+        legend: /Each neighbor is a separate trip/, mapCount: 3, csvName: 'town_links.csv',
+        expectedRows: record.summary['Former steppe target'].towns + record.summary['Other land'].towns,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -465,6 +476,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.matched_town_catchments) console.log(width + 'px: comparable town catchments verified');
   if (receipt.settlement_derived_connectivity) console.log(width + 'px: settlement-derived tracks and all four networks verified');
   if (receipt.footpath_pace_sensitivity) console.log(width + 'px: all four footpath pace scenarios verified');
+  if (receipt.year_round_town_link_time) console.log(width + 'px: all three year-round neighboring-town maps verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
