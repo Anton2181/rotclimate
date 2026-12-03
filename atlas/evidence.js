@@ -93,7 +93,7 @@
     town_year_round_link_time: ["diagnostic", "The staged transport model supplies each month of travel. The neighbor counts describe access and have no fitted association with administrative tiers."],
     earth_climate_analogue_coverage: ["diagnostic", "The layer measures environmental similarity to dated Ethnographic Atlas observations. Its four livelihood classes did not qualify for transfer to the atlas."],
     year_round_fodder: ["diagnostic", "The growth timing inherits the FLUXCOM-X comparison. The annual usable dry matter, size of storage and spoilage rate are scenario assumptions."],
-    standing_winter_forage: ["diagnostic", "The atlas supplies the seasonal growth and snow budget. Winter field studies inform the standing-forage comparison. Grazing access and the share collected as hay are scenario assumptions."],
+    standing_winter_forage: ["diagnostic", "Winter field studies inform the standing-forage comparison. Finnish snow pits contain overlapping snow-water amounts with and without ice layers. Raising the modeled closure cutoff from 25 to 50 mm removes the corrected-climate disadvantage among matched northern sites. Grazing access and the hay share are scenario assumptions."],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
     pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],
