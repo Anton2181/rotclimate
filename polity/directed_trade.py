@@ -131,7 +131,8 @@ def gravity_routes(nets, towns, mass, scale=COST_SCALE, sources=300, limit_scale
     return out.row, out.col, out.data
 
 
-def map_fields(r, scale=COST_SCALE, sources=300, outward_access=None, progress=None, checkpoint_dir=None):
+def map_fields(r, scale=COST_SCALE, sources=300, outward_access=None, progress=None, checkpoint_dir=None,
+               *, all_land=False):
     """Directed trade fields with the same geography and population scenario.
 
     Existing outward market-access indicators retain their direction and are
@@ -141,7 +142,8 @@ def map_fields(r, scale=COST_SCALE, sources=300, outward_access=None, progress=N
     from . import trade as T
     width=r['land'].shape[1]
     towns=np.array([t['row']*width+t['col'] for t in r['towns']],dtype=np.int64)
-    people=np.where(r['land']&(r['claim']>=0),r['density'],0.)*r['cell_km']**2
+    eligible = r['land'] if all_land else r['land'] & (r['claim'] >= 0)
+    people=np.where(eligible,r['density'],0.)*r['cell_km']**2
     nets=[T.cost_network(r['world'],r['statics'],r['climate'],m,r['ports'],r['river_places']) for m in T.TRADE_MONTHS]
     mass,owner=inbound_catchments(nets[2],towns,people)
     if outward_access is None:

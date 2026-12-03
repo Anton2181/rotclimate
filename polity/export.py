@@ -59,9 +59,11 @@ def travel_note():
             'needs its own Earth transfer check.')
 
 
-def export(atlas, trade_scheme='directed', *, output=None):
+def export(atlas, trade_scheme='directed', *, output=None, all_land_trade=False):
     if trade_scheme not in ('legacy','directed'):
         raise ValueError('Unknown trade scheme')
+    if all_land_trade and trade_scheme != 'directed':
+        raise ValueError('Across-land trade requires the directed model')
     from harvest.export import color_image, tiers
     from rotclimate.geography import source_layers
     atlas = Path(atlas); data = atlas / 'data'
@@ -192,7 +194,7 @@ def export(atlas, trade_scheme='directed', *, output=None):
     if trade_scheme=='directed':
         from .directed_trade import map_fields
         tr=map_fields(r,progress=lambda message:print(message,flush=True),
-                      checkpoint_dir=output/'trade_checkpoints'/atlas.name)
+                      checkpoint_dir=output/'trade_checkpoints'/atlas.name, all_land=all_land_trade)
     else:
         tr = TR.map_fields(r)
     layers.append(trade_layer(r, tr, meta, data, elev, coast))
@@ -249,6 +251,8 @@ def export(atlas, trade_scheme='directed', *, output=None):
                          mounted=sorted(MOUNTED))
     meta['reach']['trade']=dict(model=tr.get('model','legacy-outward'),cost_scale=tr['scale'],
                                market_access_direction='outbound')
+    if all_land_trade:
+        meta['reach']['trade']['population_scope'] = 'all_land'
     (data / 'atlas.json').write_text(json.dumps(meta, ensure_ascii=False))
     print('Political reach layers written to', data, flush=True)
 

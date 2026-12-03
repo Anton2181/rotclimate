@@ -97,7 +97,11 @@ async function checkPolitical(page, base, mode, packet) {
   await page.goto(url('reach_trade'));
   await page.locator('#layer-reach_trade[aria-pressed="true"]').waitFor({ state: 'visible' });
   await image('reach_trade.webp');
-  for (const [view, file] of [['markets', 'reach_market_hinterlands.webp'], ['market_people', 'reach_market_people.webp']]) {
+  const views = [['markets', 'reach_market_hinterlands.webp'], ['market_people', 'reach_market_people.webp']];
+  if (packet.reach.trade.population_scope === 'all_land') {
+    views.push(['market_claims', 'reach_market_claims.webp']);
+  }
+  for (const [view, file] of views) {
     await page.locator('#variant').selectOption(view);
     await image(file);
   }
@@ -108,6 +112,10 @@ async function checkPolitical(page, base, mode, packet) {
   assert.equal(download.suggestedFilename(), 'market_hinterlands.csv');
   const csv = await fs.readFile(await download.path(), 'utf8');
   assert.equal(csv.trimEnd().split('\n').length - 1, packet.summary.town_nodes);
+  if (packet.reach.trade.population_scope === 'all_land') {
+    assert.match(csv.split('\n')[0], /marked,named_claim,people_from_outside_named_claims/);
+    assert.match(await page.locator('#legend').innerText(), /Outside named claims at both ends/);
+  }
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'market_hinterlands.csv'), 'utf8'));
 }
 
@@ -203,7 +211,7 @@ async function checkViewport(browser, base, receipt, width) {
   assert.equal(new URL(page.url()).hash, '#footprint-evidence');
   assert.deepEqual(errors, []);
   await page.close();
-  const political = receipt.political_reach ? ', political reach and three trade views' : '';
+  const political = receipt.political_reach ? ', political reach and all trade views' : '';
   const cereal = receipt.cereal_work ? ', cereal work and calendars' : '';
   const settlements = receipt.settlement_inventory ? ', and Release 3 settlement inventory' : '';
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements} verified`);

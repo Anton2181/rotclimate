@@ -29,6 +29,9 @@ DIAGNOSTIC_ROWS = (
     ("reach_cause", None, "What closes the roads", "Main cause in the hardest month"),
     ("reach_polities", None, "Who reaches where", "Nearest polity in modeled travel time"),
 )
+MARKET_CLAIMS_ROW = (
+    ("reach_trade", "market_claims", "Markets and state claims", "From countryside to the market\nit reaches at the lowest cost"),
+)
 CEREAL_ROWS = (
     ("farm_cereal_work", "hours", "Listed cereal field work", "Hours per million net edible kcal"),
     ("farm_cereal_work", "land", "Cropped land required", "Hectares per million net edible kcal"),
@@ -53,7 +56,7 @@ def layer_catalog(stage):
 
 
 def plot(data, catalogs, rows, title, output):
-    fig = plt.figure(figsize=(14, 2.25 * len(rows)), layout="constrained", facecolor="white")
+    fig = plt.figure(figsize=(14, max(3.2, 2.25 * len(rows))), layout="constrained", facecolor="white")
     grid = fig.add_gridspec(len(rows), 3, width_ratios=(1, 1, .41))
     for row, (id, variant, label, description) in enumerate(rows):
         for column, layers in enumerate(catalogs):
@@ -83,6 +86,11 @@ def plot(data, catalogs, rows, title, output):
             if id == "reach_towns":
                 items[0].set_label("Suggested unmarked towns")
                 items[-1].set_label("Ports (boxed)")
+            if variant == "market_claims":
+                for item, caption in zip(items, ("Within one named claim", "Between named claims",
+                                                 "Claimed → outside", "Outside → claimed",
+                                                 "Outside at both ends", "No modeled connection")):
+                    item.set_label(caption)
             polity_key = id in ("reach_defacto", "reach_polities")
             key.legend(handles=items, loc="upper left", bbox_to_anchor=(0, .64), frameon=False,
                        borderaxespad=0, fontsize=7.6 if polity_key else 8.3, ncol=2 if polity_key else 1,
@@ -96,10 +104,22 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--skip-cereal", action="store_true")
     args = parser.parse_args()
     data, catalogs = layer_catalog(args.stage)
     args.output.mkdir(parents=True, exist_ok=True)
-    plot(data, catalogs, ATLAS_ROWS, "Political reach and trade on generated rivers", args.output / "reach_trade_maps.png")
-    plot(data, catalogs, DIAGNOSTIC_ROWS, "Travel and seasonal reach on generated rivers", args.output / "reach_travel_maps.png")
-    if "farm_cereal_work" in catalogs[0]:
+    main_rows, diagnostic_rows = ATLAS_ROWS, DIAGNOSTIC_ROWS
+    title = "Political reach and trade on generated rivers"
+    if "market_claims" in {view["value"] for view in catalogs[0]["reach_trade"]["variants"]["options"]}:
+        title = "Political reach and trade on the Release 3 towns"
+        main_rows = tuple((id, variant, label, description) if id not in ("reach_control", "reach_towns") else
+                          (id, variant, catalogs[0][id]["label"],
+                           "Modeled access (%)" if id == "reach_control" else "Release 3 town placement")
+                          for id, variant, label, description in main_rows)
+        diagnostic_rows = (("reach_control_winter", None, "Access in the hardest month", "Modeled access (%)"),) + diagnostic_rows[1:]
+        plot(data, catalogs, MARKET_CLAIMS_ROW, "Where market catchments cross state claims",
+             args.output / "market_claims_map.png")
+    plot(data, catalogs, main_rows, title, args.output / "reach_trade_maps.png")
+    plot(data, catalogs, diagnostic_rows, "Travel and seasonal reach on generated rivers", args.output / "reach_travel_maps.png")
+    if not args.skip_cereal and "farm_cereal_work" in catalogs[0]:
         plot(data, catalogs, CEREAL_ROWS, "Cereal field work and harvest calendars", args.output / "cereal_work_maps.png")
