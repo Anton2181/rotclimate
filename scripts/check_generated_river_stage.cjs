@@ -494,6 +494,14 @@ async function checkViewport(browser, base, receipt, width) {
         legend: /constant dry-matter intake/, mapCount: 3, csvName: 'fodder.csv', expectedRows: record.land_cells,
       });
     }
+    if (receipt.standing_winter_forage) {
+      const field = JSON.parse(await fs.readFile(path.join(root, 'standing_winter_forage_receipt.json'), 'utf8'));
+      const record = field.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id: 'standing_winter_forage', directory: 'standing_winter_forage', initial: 'snow_standing',
+        legend: /snow-water equivalent halves access/, mapCount: 6, csvName: 'winter_feed.csv', expectedRows: record.land_cells,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -515,6 +523,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.year_round_town_link_time) console.log(width + 'px: all three year-round neighboring-town maps verified');
   if (receipt.earth_climate_analogue_coverage) console.log(width + 'px: Earth climate analogue coverage verified');
   if (receipt.year_round_fodder) console.log(width + 'px: all three year-round fodder scenarios verified');
+  if (receipt.standing_winter_forage) console.log(width + 'px: all six standing winter forage scenarios verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
