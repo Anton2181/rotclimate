@@ -277,6 +277,35 @@ async function checkTownCatchments(page, base, mode, count) {
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'town_catchments/town_catchments.csv'), 'utf8'));
 }
 
+async function checkSeasonalCereal(page, base, mode, record) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  await page.goto(base + '/atlases/earth_fit/?test=seasonal-cereal-' + mode +
+    '#layer=town_seasonal_cereal&climate=' + mode + '&all=1');
+  const active = page.locator('#layer-town_seasonal_cereal[aria-pressed="true"]');
+  await active.waitFor({ state: 'visible' });
+  assert.equal(await active.getAttribute('data-evidence'), 'diagnostic');
+  const files = Object.keys(record.atlas_artifacts).filter(name => name.endsWith('.webp'));
+  assert.equal(files.length, 4);
+  for (const file of files) {
+    await page.locator('#variant').selectOption(path.basename(file, '.webp'));
+    await page.waitForFunction(path => {
+      const image = document.querySelector('#base');
+      return image.complete && image.naturalWidth === 2000 &&
+        new URL(image.src).pathname.endsWith('/data/' + path);
+    }, prefix + 'seasonal_cereal/' + file);
+    assert.match(await page.locator('#legend').innerText(), /former steppe target/);
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
+  ]);
+  assert.equal(download.suggestedFilename(), 'towns.csv');
+  const csv = await fs.readFile(await download.path(), 'utf8');
+  const count = Object.values(record.summary).reduce((sum, region) => sum + region.towns, 0);
+  assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, count * files.length);
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'seasonal_cereal/towns.csv'), 'utf8'));
+}
+
 async function checkViewport(browser, base, receipt, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -335,6 +364,10 @@ async function checkViewport(browser, base, receipt, width) {
       const regions = Object.values(catchments.climates[mode].summary.terrain_2);
       await checkTownCatchments(page, base, mode, regions.reduce((a, r) => a + r.towns, 0));
     }
+    if (receipt.seasonal_town_cereal) {
+      const cereal = JSON.parse(await fs.readFile(path.join(root, 'seasonal_town_cereal_receipt.json'), 'utf8'));
+      await checkSeasonalCereal(page, base, mode, cereal.climates[mode]);
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -349,6 +382,7 @@ async function checkViewport(browser, base, receipt, width) {
   const staffing = receipt.government_supply ? ', and food-supported staffing and reach' : '';
   if (receipt.local_service_access) console.log(width + 'px: recorded replies and potential local service access verified');
   if (receipt.town_catchments) console.log(width + 'px: all four year-round town catchment views verified');
+  if (receipt.seasonal_town_cereal) console.log(width + 'px: all four seasonal town cereal views verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
