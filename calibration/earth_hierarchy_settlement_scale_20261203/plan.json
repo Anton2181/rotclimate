@@ -1,0 +1,25 @@
+{
+  "objective": "Test whether observed local settlement scale adds transferable information about political hierarchy beyond group population, subsistence and mobility. This is a separate Earth test from the atlas's year-round travel catchments.",
+  "known_before_scoring": "EA033 hierarchy, EA031 settlement population categories and EA202 group population definitions inspected. Previous work counted EA033 by mobility. No model predictions or joined cohort scores have been inspected.",
+  "source": {
+    "repository": "https://github.com/D-PLACE/dplace-dataset-ea",
+    "revision": "5aa46eea62815daa283ac67cc757065a1b3be16e",
+    "sha256": {
+      "codes.csv": "48e26b99a563fd6086685805162f0c972b097ddb463ca6d2e5af564de74bee6f",
+      "data.csv": "13485652f24cb6a0e835feaeccad49f6272b3e353fb1d909810041b5404ccd44",
+      "societies.csv": "74912ee53ec45319534f04b9b61948d6ee31b3171c74fed9115464cf09c952af"
+    }
+  },
+  "cohort": "Each society must have one unambiguous numeric observation for EA004, EA005, EA030, EA031, EA033 and EA202. All six rows must have exact years. EA033 must be dated 1500–1970 CE, and all other rows must lie within 25 years of its date. If EA033 and EA202 each name a subcase, their normalized labels must match. Numeric missing codes never count as absence. Tabulate exclusions and retain the same cohort for each prediction model.",
+  "targets": {
+    "beyond_local": "EA033 codes 2–5, at least one tier beyond the local community",
+    "three_or_more": "EA033 codes 4–5, at least three tiers beyond the local community"
+  },
+  "models": {
+    "prevalence": "Observed prevalence in the training areas, with a half-observation at each outcome",
+    "population": "Log group population (EA202), ordered agriculture and animal husbandry codes (EA004/EA005), and three indicators for mobile, semisedentary and impermanent settlement (EA030 codes 1–2, 3 and 4). Settled forms are the reference.",
+    "settlement": "Population model plus EA031 clipped at 6 and separate indicators for EA031 at least 7 and EA031 8. The top codes describe large indigenous settlements and are not numeric means."
+  },
+  "scoring": "Leave each of six fixed continental analysis regions out entirely. Use training-only standardization and a fixed unit L2 penalty on slopes, with an unpenalized intercept. Report population-weight-free per-society pooled log loss, Brier and AUC, and equal-region mean log loss. No outcome-based model selection or atlas transfer. Also rerun all models with EA031 codes 1–6 only and reserve the listed northern Eurasian areas together as a separate transfer diagnostic.",
+  "north": ["Siberia", "Russian Far East", "Middle Asia", "Mongolia", "Northern Europe", "Eastern Europe"]
+}
