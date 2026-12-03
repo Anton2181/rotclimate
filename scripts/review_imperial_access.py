@@ -79,7 +79,7 @@ def main():
             recurrence=np.zeros(shape,np.uint8);ensemble=[]
             for seed in [1,2,3]:
                 towns,_,_=F.place_towns(r['density'],r['land'],geo['water_distance'],r['world']['road'],r['elev'],r['cell_km'],marked_legacy,
-                    allowed=r['land']&(ids>0),seed=seed,aridity=hf['aridity'],dry_water_km=F.map_dry_water_km())
+                    seed=seed,aridity=hf['aridity'],dry_water_km=F.map_dry_water_km())
                 points=np.zeros(shape,bool)
                 for y,x in towns:points[y,x]=True
                 recurrence+=(ndi.distance_transform_edt(~points)*r['cell_km']<=10)&r['land']

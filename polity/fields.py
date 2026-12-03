@@ -178,13 +178,12 @@ def compute(atlas, density=None):
     frontier = block_any(rgba("commanderies_frontier.png")[..., 3] > 128, shape, 0.5) & land
 
     ids, info = polity_fills(shape)
-    claimed = land & (ids > 0)
     # the unmarked towns and minor roads a populated countryside implies (polity/settle.py)
     open_eta = terrain_coefficient(biome, swamp, None)
     bare = travel_graph(elev, land, road, open_eta, cell_km, paths, ferry)
     marked = [(t["row"], t["col"]) for t in towns]
     suggested, coast_km, smooth_density = place_towns(density, land, geo["water_distance"], road, elev, cell_km, marked,
-                                                      allowed=claimed, aridity=hf["aridity"], dry_water_km=map_dry_water_km())
+                                                      aridity=hf["aridity"], dry_water_km=map_dry_water_km())
     tracks, routes, links = minor_roads(bare, shape, road, suggested, marked)
     towns = towns + [dict(kind="unmarked town", row=int(y), col=int(x)) for y, x in suggested]
 

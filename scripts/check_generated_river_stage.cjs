@@ -129,6 +129,32 @@ async function checkCerealWork(page, base, mode) {
   assert((await page.locator('#farm-work-grid').getAttribute('href')).endsWith(prefix + 'farm_work_grid.npz'));
 }
 
+async function checkSettlementInventory(page, base, mode, packet) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  await page.goto(base + '/atlases/earth_fit/?test=settlement-' + mode +
+    '#layer=settlement_release3_inventory&climate=' + mode);
+  const button = page.locator('#layer-settlement_release3_inventory[aria-pressed="true"]');
+  await button.waitFor({ state: 'visible' });
+  assert.equal(await button.getAttribute('data-evidence'), 'partial');
+  for (const scenario of ['central', 'low']) {
+    await page.locator('#variant').selectOption(scenario);
+    await page.waitForFunction(path => {
+      const image = document.querySelector('#base');
+      return image.complete && image.naturalWidth === 2000 &&
+        new URL(image.src).pathname.endsWith('/data/' + path);
+    }, prefix + 'settlement_inventory/towns_' + scenario + '.webp');
+    assert.match(await page.locator('#legend').innerText(), /800 km heartland prior/);
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
+  ]);
+  assert.equal(download.suggestedFilename(), 'towns.csv');
+  const csv = await fs.readFile(await download.path(), 'utf8');
+  assert.equal(csv.trimEnd().split('\n').length - 1, packet.sites);
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'settlement_inventory/towns.csv'), 'utf8'));
+}
+
 async function checkViewport(browser, base, receipt, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -166,6 +192,10 @@ async function checkViewport(browser, base, receipt, width) {
     if (receipt.cereal_work) {
       await checkCerealWork(page, base, mode);
     }
+    if (receipt.settlement_inventory) {
+      const inventory = JSON.parse(await fs.readFile(path.join(root, 'settlement_inventory_receipt.json'), 'utf8'));
+      await checkSettlementInventory(page, base, mode, inventory.climates[mode]);
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -175,7 +205,8 @@ async function checkViewport(browser, base, receipt, width) {
   await page.close();
   const political = receipt.political_reach ? ', political reach and three trade views' : '';
   const cereal = receipt.cereal_work ? ', cereal work and calendars' : '';
-  console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal} verified`);
+  const settlements = receipt.settlement_inventory ? ', and Release 3 settlement inventory' : '';
+  console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements} verified`);
 }
 
 (async () => {
