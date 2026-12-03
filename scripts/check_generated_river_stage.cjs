@@ -75,6 +75,60 @@ async function checkLayer(page, receipt, mode, id) {
   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
+async function checkPolitical(page, base, mode, packet) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  const url = id => base + '/atlases/earth_fit/?test=political-' + mode + '-' + id +
+    '#layer=' + id + '&climate=' + mode + '&all=1';
+  const image = async file => page.waitForFunction(path => {
+    const node = document.querySelector('#base');
+    return node.complete && node.naturalWidth === 2000 &&
+      new URL(node.src).pathname.endsWith('/data/' + path);
+  }, prefix + file);
+  await page.goto(url('reach_control'));
+  await page.locator('#layer-reach_control[aria-pressed="true"]').waitFor({ state: 'visible' });
+  assert.equal(await page.locator('#climate-mode').inputValue(), mode);
+  await image('reach_control.webp');
+  await page.goto(url('reach_defacto'));
+  await page.locator('#layer-reach_defacto[aria-pressed="true"]').waitFor({ state: 'visible' });
+  await image('reach_defacto_fill00.webp');
+  const polities = page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' });
+  assert((await polities.getAttribute('href')).includes('data/' + prefix + 'polities.csv'));
+
+  await page.goto(url('reach_trade'));
+  await page.locator('#layer-reach_trade[aria-pressed="true"]').waitFor({ state: 'visible' });
+  await image('reach_trade.webp');
+  for (const [view, file] of [['markets', 'reach_market_hinterlands.webp'], ['market_people', 'reach_market_people.webp']]) {
+    await page.locator('#variant').selectOption(view);
+    await image(file);
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
+  ]);
+  assert.equal(download.suggestedFilename(), 'market_hinterlands.csv');
+  const csv = await fs.readFile(await download.path(), 'utf8');
+  assert.equal(csv.trimEnd().split('\n').length - 1, packet.summary.town_nodes);
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'market_hinterlands.csv'), 'utf8'));
+}
+
+async function checkCerealWork(page, base, mode) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  await page.goto(base + '/atlases/earth_fit/?test=cereal-' + mode + '#layer=farm_cereal_work&climate=' + mode);
+  await page.locator('#layer-farm_cereal_work[aria-pressed="true"]').waitFor({ state: 'visible' });
+  const image = async file => page.waitForFunction(path => {
+    const node = document.querySelector('#base');
+    return node.complete && node.naturalWidth === 2000 &&
+      new URL(node.src).pathname.endsWith('/data/' + path);
+  }, prefix + file);
+  await image('farm_work_hours.webp');
+  await page.locator('#farm-work-section').waitFor({ state: 'visible' });
+  await page.locator('#variant').selectOption('staff_30');
+  await image('farm_work_staff_30.webp');
+  await page.locator('#layer-farm_cereal_calendars').click();
+  await image('farm_work_calendar.webp');
+  assert((await page.locator('#farm-work-grid').getAttribute('href')).endsWith(prefix + 'farm_work_grid.npz'));
+}
+
 async function checkViewport(browser, base, receipt, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -106,6 +160,12 @@ async function checkViewport(browser, base, receipt, width) {
     const segments = await overlay.locator('path[stroke="#0b3a9c"]').evaluateAll(paths =>
       paths.reduce((total, element) => total + (element.getAttribute('d').match(/M/g) ?? []).length, 0));
     assert.equal(segments, 16160);
+    if (receipt.political_reach) {
+      await checkPolitical(page, base, mode, receipt.political_reach[mode]);
+    }
+    if (receipt.cereal_work) {
+      await checkCerealWork(page, base, mode);
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -113,7 +173,9 @@ async function checkViewport(browser, base, receipt, width) {
   assert.equal(new URL(page.url()).hash, '#footprint-evidence');
   assert.deepEqual(errors, []);
   await page.close();
-  console.log(`${width}px: five layers, both climates, downloads, river overlay, and Earth evidence verified`);
+  const political = receipt.political_reach ? ', political reach and three trade views' : '';
+  const cereal = receipt.cereal_work ? ', cereal work and calendars' : '';
+  console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal} verified`);
 }
 
 (async () => {
