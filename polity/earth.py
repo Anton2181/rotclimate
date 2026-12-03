@@ -348,13 +348,14 @@ def itinere_roads(year=150):
     return out
 
 
-def orbis_edges():
+def orbis_edges(cache=None):
     """ORBIS network edges with their summer durations (days) and endpoints."""
     import csv
-    t = (CACHE / "orbis/o_sites.csv").read_text(encoding="utf-8", errors="replace").replace("\r", "\n")
+    cache = CACHE if cache is None else Path(cache)
+    t = (cache / "orbis/o_sites.csv").read_text(encoding="utf-8", errors="replace").replace("\r", "\n")
     sites = {int(r["id"]): dict(name=r["label"], lon=float(r["x"]), lat=float(r["y"]))
              for r in csv.DictReader(io.StringIO(t)) if r["id"].strip()}
-    d = json.loads((CACHE / "orbis/new_routes.topojson").read_text())
+    d = json.loads((cache / "orbis/new_routes.topojson").read_text())
     sc, tr = d["transform"]["scale"], d["transform"]["translate"]
     arcs = [np.cumsum(np.asarray(a, float), 0) * sc + tr for a in d["arcs"]]
     out = []
