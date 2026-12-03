@@ -59,12 +59,13 @@ def travel_note():
             'needs its own Earth transfer check.')
 
 
-def export(atlas, trade_scheme='directed'):
+def export(atlas, trade_scheme='directed', *, output=None):
     if trade_scheme not in ('legacy','directed'):
         raise ValueError('Unknown trade scheme')
     from harvest.export import color_image, tiers
     from rotclimate.geography import source_layers
     atlas = Path(atlas); data = atlas / 'data'
+    output = Path(output) if output is not None else ROOT / 'output'
     meta = json.loads((data / 'atlas.json').read_text())
     r = compute(atlas)
     land, elev, f = r['land'], r['elev'], r['fields']
@@ -191,13 +192,13 @@ def export(atlas, trade_scheme='directed'):
     if trade_scheme=='directed':
         from .directed_trade import map_fields
         tr=map_fields(r,progress=lambda message:print(message,flush=True),
-                      checkpoint_dir=ROOT/'output/trade_checkpoints'/atlas.name)
+                      checkpoint_dir=output/'trade_checkpoints'/atlas.name)
     else:
         tr = TR.map_fields(r)
     layers.append(trade_layer(r, tr, meta, data, elev, coast))
     from . import mapdata
     mapdata.write(r, dfs, tr, data / 'vectors', DF.FILL_DAYS)
-    cache(atlas, r, dfs, tr)
+    cache(atlas, r, dfs, tr, output=output)
     # the suggested unmarked towns and minor roads
     from PIL import ImageDraw
     base = color_image(np.zeros(land.shape), land, elev, ['#efe9d8', '#efe9d8'], 0, 1)
@@ -269,9 +270,10 @@ def fill_label(c):
     return 'none' if c == 0 else ('½ day' if c == 0.5 else f'{c:g} day' + ('s' if c > 1 else ''))
 
 
-def cache(atlas, r, dfs, tr):
+def cache(atlas, r, dfs, tr, *, output=None):
     """The arrays the political plate is drawn from (scripts/render_political_plate.py)."""
-    out = ROOT / 'output/polity_map'; out.mkdir(parents=True, exist_ok=True)
+    out = (Path(output) if output is not None else ROOT / 'output') / 'polity_map'
+    out.mkdir(parents=True, exist_ok=True)
     arrays = dict(land=r['land'], elev=r['elev'], claim=r['claim'], second=r['second'], density=r['density'],
                   towns=np.array([[t['row'], t['col']] for t in r['towns']]),
                   kinds=np.array([t['kind'] for t in r['towns']]), ports=np.array(r['ports']),
