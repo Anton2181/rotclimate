@@ -369,6 +369,30 @@ async function checkCatchmentScenarios(page, base, mode, record, {
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, directory, csvName), 'utf8'));
 }
 
+async function checkEarthClimateCoverage(page, base, mode, record) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  await page.goto(base + '/atlases/earth_fit/?test=earth-climate-coverage-' + mode +
+    '#layer=earth_climate_analogue_coverage&climate=' + mode + '&all=1');
+  const active = page.locator('#layer-earth_climate_analogue_coverage[aria-pressed="true"]');
+  await active.waitFor({ state: 'visible' });
+  assert.equal(await active.getAttribute('data-evidence'), 'diagnostic');
+  await page.waitForFunction(path => {
+    const image = document.querySelector('#base');
+    return image.complete && image.naturalWidth === 2000 &&
+      new URL(image.src).pathname.endsWith('/data/' + path);
+  }, prefix + 'earth_climate_coverage/coverage.webp');
+  assert.match(await page.locator('#legend').innerText(), /24th closest Earth observation/);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
+  ]);
+  assert.equal(download.suggestedFilename(), 'coverage.csv');
+  const csv = await fs.readFile(await download.path(), 'utf8');
+  const count = Object.values(record.summary).reduce((sum, group) => sum + group.land_cells, 0);
+  assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, count);
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'earth_climate_coverage/coverage.csv'), 'utf8'));
+}
+
 async function checkViewport(browser, base, receipt, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -458,6 +482,10 @@ async function checkViewport(browser, base, receipt, width) {
         expectedRows: record.summary['Former steppe target'].towns + record.summary['Other land'].towns,
       });
     }
+    if (receipt.earth_climate_analogue_coverage) {
+      const coverage = JSON.parse(await fs.readFile(path.join(root, 'earth_climate_analogue_coverage_receipt.json'), 'utf8'));
+      await checkEarthClimateCoverage(page, base, mode, coverage.climates[mode]);
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -477,6 +505,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.settlement_derived_connectivity) console.log(width + 'px: settlement-derived tracks and all four networks verified');
   if (receipt.footpath_pace_sensitivity) console.log(width + 'px: all four footpath pace scenarios verified');
   if (receipt.year_round_town_link_time) console.log(width + 'px: all three year-round neighboring-town maps verified');
+  if (receipt.earth_climate_analogue_coverage) console.log(width + 'px: Earth climate analogue coverage verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
