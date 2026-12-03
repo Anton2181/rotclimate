@@ -486,6 +486,14 @@ async function checkViewport(browser, base, receipt, width) {
       const coverage = JSON.parse(await fs.readFile(path.join(root, 'earth_climate_analogue_coverage_receipt.json'), 'utf8'));
       await checkEarthClimateCoverage(page, base, mode, coverage.climates[mode]);
     }
+    if (receipt.year_round_fodder) {
+      const fodder = JSON.parse(await fs.readFile(path.join(root, 'year_round_fodder_receipt.json'), 'utf8'));
+      const record = fodder.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id: 'year_round_fodder', directory: 'year_round_fodder', initial: 'store90',
+        legend: /constant dry-matter intake/, mapCount: 3, csvName: 'fodder.csv', expectedRows: record.land_cells,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -506,6 +514,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.footpath_pace_sensitivity) console.log(width + 'px: all four footpath pace scenarios verified');
   if (receipt.year_round_town_link_time) console.log(width + 'px: all three year-round neighboring-town maps verified');
   if (receipt.earth_climate_analogue_coverage) console.log(width + 'px: Earth climate analogue coverage verified');
+  if (receipt.year_round_fodder) console.log(width + 'px: all three year-round fodder scenarios verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
