@@ -73,3 +73,13 @@ def test_potential_year_round_access_merges_compatible_monthly_provider_classes(
                                        seasonal=30., no_month=40.)
     assert regions["Outside named claims"]["affiliated_year_round"] == 0.
     assert regions["Outside named claims"]["additional_year_round"] == 20.
+
+
+def test_town_catchments_keep_only_common_origins_at_the_worst_monthly_class():
+    from scripts.stage_town_catchments import retain_round_trips
+
+    land = np.array([4, 8, 15, 20, 21])
+    first = retain_round_trips(None, land, np.array([0, 1, 2, 3]), np.array([3, 2, 1, 0]))
+    second = retain_round_trips(first, land, np.array([0, 2, 3, 4]), np.array([2, 3, 2, 1]))
+    np.testing.assert_array_equal(second[0], [4, 15])
+    np.testing.assert_array_equal(second[1], [2, 1])

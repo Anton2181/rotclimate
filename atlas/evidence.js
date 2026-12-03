@@ -85,6 +85,7 @@
     reach_supply_staffing: ["scenario", "The adopted staffing scenario uses annual cereal rations for 100 institutional staff and 50 civilians, together with the recorded or modeled political affiliation."],
     administration_local_access: ["scenario", "The round-trip travel budgets and possible unaffiliated providers are scenario inputs. The paired views use the audited staffing ledger and generated-river transport."],
     administration_recorded_replies: ["scenario", "Commandery and provincial seats come from the audited campaign inventory. The atlas estimates directed travel times through their recorded links."],
+    town_year_round_catchments: ["diagnostic", "The atlas counts residents in repeatable travel catchments for each town. A relationship between catchment size and political hierarchy still needs Earth validation."],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
     pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],
