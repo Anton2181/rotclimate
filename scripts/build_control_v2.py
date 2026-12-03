@@ -25,24 +25,18 @@ CASE = "joint365"
 HELD_DAYS = 2.0
 
 
-def build(name, mode):
-    from PIL import Image
-    from matplotlib.colors import to_rgb
-    from polity import control as C, network as N
-    from polity.administrative_world import audit_world
-    t0 = time.time()
-    data = ROOT / "atlases" / name / "data"
-    folder = data / ("corrected" if mode == "corrected" else "")
-    model = json.loads(gzip.decompress((ROOT / f"output/settlement_fertility_20261106/{name}_{mode}/settled_reach.json.gz").read_bytes()))
-    case = next(c for c in model["cases"] if c["id"] == CASE)
-    sites, actors = model["sites"], model["actors"]
-    nodes = np.array([s["node"] for s in sites]); aidx = np.array([s["actor_index"] for s in sites])
-    active = np.array(case["institutional_active"], bool)
-    r, meta = audit_world(data.parent, mode)
-    land = r["land"]; shape = land.shape
+def monthly_networks(r):
+    from polity import network as N
     world, st, cl = r["world"], r["statics"], r["climate"]
-    nets = [N.month_network(world, st, cl, m, r["ports"], r["river_places"]) for m in range(12)]
-    roads = np.flatnonzero(world["road"].ravel() & land.ravel())
+    return [N.month_network(world, st, cl, m, r["ports"], r["river_places"]) for m in range(12)]
+
+
+def staffed_reach(r, nets, nodes, aidx, active, actors, progress=None):
+    """Apply the tested P2 rule to the supplied sites and travel graph."""
+    from polity import control as C
+
+    land = r["land"]
+    roads = np.flatnonzero(r["world"]["road"].ravel() & land.ravel())
     best = np.full(land.size, np.inf); who = np.full(land.size, -1, np.int16); per_actor = []
     for a in range(len(actors)):
         staffed = nodes[(aidx == a) & active]
@@ -54,8 +48,32 @@ def build(name, mode):
         upd = d2 < best
         best = np.where(upd, d2, best); who = np.where(upd, a, who)
         per_actor.append(dict(actor=actors[a]["name"], staffed=int(len(staffed)), roads=int(len(kept))))
-        print(f"   {name} {mode} {actors[a]['name']}: {len(staffed)} staffed sites, {len(kept)} road cells kept ({time.time() - t0:.0f}s)", flush=True)
+        if progress is not None:
+            progress(per_actor[-1])
     held = land.ravel() & (best <= HELD_DAYS)
+    return held, who, best, per_actor
+
+
+def build(name, mode):
+    from PIL import Image
+    from matplotlib.colors import to_rgb
+    from polity.administrative_world import audit_world
+    t0 = time.time()
+    data = ROOT / "atlases" / name / "data"
+    folder = data / ("corrected" if mode == "corrected" else "")
+    model = json.loads(gzip.decompress((ROOT / f"output/settlement_fertility_20261106/{name}_{mode}/settled_reach.json.gz").read_bytes()))
+    case = next(c for c in model["cases"] if c["id"] == CASE)
+    sites, actors = model["sites"], model["actors"]
+    nodes = np.array([s["node"] for s in sites]); aidx = np.array([s["actor_index"] for s in sites])
+    active = np.array(case["institutional_active"], bool)
+    r, meta = audit_world(data.parent, mode)
+    land = r["land"]; shape = land.shape
+
+    def progress(item):
+        print(f"   {name} {mode} {item['actor']}: {item['staffed']} staffed sites, "
+              f"{item['roads']} road cells kept ({time.time() - t0:.0f}s)", flush=True)
+
+    held, who, best, per_actor = staffed_reach(r, monthly_networks(r), nodes, aidx, active, actors, progress)
     out = OUT / f"{name}_{mode}"; out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / "control_v2.npz", held=held.reshape(shape), actor=np.where(held, who, -1).reshape(shape).astype(np.int16),
                         days=np.where(np.isfinite(best), best, 999.0).reshape(shape).astype(np.float32))

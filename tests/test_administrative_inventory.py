@@ -68,3 +68,39 @@ def test_conflicting_named_centre_and_flag_are_not_silently_resolved():
     c=match_commanderies([commandery],markers,dict(towns=[],anchors={}),evidence)[0]
     assert c['status']=='ambiguous' and c['x'] is None
     assert {m['name'] for m in c['candidate_markers']}=={'Thalamâtâs','Pitané'}
+
+
+def test_staffed_control_extends_only_through_roads_within_two_days():
+    from scripts.build_control_v2 import staffed_reach
+
+    class LinearNetwork:
+        def days(self, nodes):
+            return np.abs(np.arange(6) - nodes[:, None]).min(axis=0).astype(float)
+
+    r = dict(land=np.ones((1, 6), bool),
+             world=dict(road=np.array([[False, False, True, False, False, True]])))
+    held, owners, _, actors = staffed_reach(
+        r, [LinearNetwork()] * 12, np.array([0, 5]), np.array([0, -1]),
+        np.array([True, False]), [{"name": "State"}])
+    np.testing.assert_array_equal(held, [True, True, True, True, True, False])
+    np.testing.assert_array_equal(owners[held], 0)
+    assert actors == [dict(actor="State", staffed=1, roads=1)]
+
+
+def test_geography_fills_a_bounded_pocket_and_leaves_a_separate_island_unassigned():
+    from scripts.build_control_v21 import apply_pockets
+
+    land = np.zeros((8, 12), bool)
+    land[2:5, 2:5] = True
+    land[2:5, 8:11] = True
+    owned = np.full(land.shape, -1, int)
+    owned[2:5, 2:5] = 0
+    owned[3, 3] = -1
+    r = dict(land=land, cell_km=4.0, world=dict(elev=np.zeros(land.shape),
+             biome=np.zeros(land.shape, int), density=np.where(land, 10.0, 0.0)))
+
+    held, owner, territory, limited, _ = apply_pockets(r, owned >= 0, owned, np.ones(land.shape), 1)
+
+    assert held[3, 3] and owner[3, 3] == 0
+    np.testing.assert_array_equal(territory[2:5, 8:11], -1)
+    assert not limited.any()

@@ -81,6 +81,8 @@
     reach_trade: ["experimental", T.trade],
     settlement_release3_inventory: ["partial", "The location rule and built-up area distribution were tested on Earth. The resident and local cereal figures are modeled scenarios for this atlas."],
     settlement_grain_supply: ["partial", "The primary marketed share was calibrated on Roman towns with Egypt excluded. The paired atlas applies that share and the 270 road-km freight limit to modeled annual cereal production and transport."],
+    reach_supply_governance: ["partial", "The two-day reach and pocket rules were tested on Earth. The paired Release 3 maps apply those rules to a new annual cereal staffing scenario."],
+    reach_supply_staffing: ["scenario", "The adopted staffing scenario uses annual cereal rations for 100 institutional staff and 50 civilians, together with the recorded or modeled political affiliation."],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
     pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],

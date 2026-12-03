@@ -189,6 +189,37 @@ async function checkGrainSupply(page, base, mode, packet) {
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'grain_supply/grain_towns.csv'), 'utf8'));
 }
 
+async function checkGovernance(page, base, mode, packet) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  for (const [layer, file, evidence] of [['reach_supply_governance', 'reach', 'partial'],
+                                         ['reach_supply_staffing', 'staffing', 'scenario']]) {
+    await page.goto(base + '/atlases/earth_fit/?test=staffed-' + mode + '-' + layer +
+      '#layer=' + layer + '&climate=' + mode + '&all=1');
+    const button = page.locator('#layer-' + layer + '[aria-pressed="true"]');
+    await button.waitFor({ state: 'visible' });
+    assert.equal(await button.getAttribute('data-evidence'), evidence);
+    for (const scenario of ['central_roman', 'central_low_market']) {
+      await page.locator('#variant').selectOption(scenario);
+      await page.waitForFunction(path => {
+        const image = document.querySelector('#base');
+        return image.complete && image.naturalWidth === 2000 &&
+          new URL(image.src).pathname.endsWith('/data/' + path);
+      }, prefix + 'supply_governance/' + file + '_' + scenario + '.webp');
+    }
+  }
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
+  ]);
+  assert.equal(download.suggestedFilename(), 'staffed_towns.csv');
+  const csv = await fs.readFile(await download.path(), 'utf8');
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'supply_governance/staffed_towns.csv'), 'utf8'));
+  const lines = csv.trimEnd().split(/\r?\n/);
+  for (const [name, result] of Object.entries(packet.scenarios)) {
+    assert.equal(lines.slice(1).filter(row => row.startsWith(name + ',') && row.endsWith(',100')).length, result.staffed_sites);
+  }
+}
+
 async function checkViewport(browser, base, receipt, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -234,6 +265,10 @@ async function checkViewport(browser, base, receipt, width) {
       const grain = JSON.parse(await fs.readFile(path.join(root, 'grain_supply_receipt.json'), 'utf8'));
       await checkGrainSupply(page, base, mode, grain.climates[mode]);
     }
+    if (receipt.government_supply) {
+      const governance = JSON.parse(await fs.readFile(path.join(root, 'governance_receipt.json'), 'utf8'));
+      await checkGovernance(page, base, mode, governance.climates[mode]);
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -245,7 +280,8 @@ async function checkViewport(browser, base, receipt, width) {
   const cereal = receipt.cereal_work ? ', cereal work and calendars' : '';
   const settlements = receipt.settlement_inventory ? ', and Release 3 settlement inventory' : '';
   const grain = receipt.grain_supply ? ', and six town cereal supply scenarios' : '';
-  console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain} verified`);
+  const staffing = receipt.government_supply ? ', and food-supported staffing and reach' : '';
+  console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
 (async () => {

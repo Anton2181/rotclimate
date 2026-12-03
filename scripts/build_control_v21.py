@@ -35,6 +35,60 @@ def rule():
     return float(cs["tau"]), float(cs["r0"])
 
 
+def apply_pockets(r, held, own, ai, actor_count):
+    """Apply the adopted geography rule to directly reachable land."""
+    import geography_control_a as A
+
+    land = r["land"]; shape = land.shape; world = r["world"]
+    held = held.copy()
+    # minimum mapping unit: drop held specks below MMU cells; fill unheld specks below MMU cells inside one polity
+    lab, n = ndi.label(held, structure=np.ones((3, 3)))
+    if n:
+        size = ndi.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1)); held &= ~np.isin(lab, np.flatnonzero(size < MMU) + 1)
+    own = np.where(held, own, -1)
+    # pockets bounded by one polity's held land (and the sea): territory of that polity
+    elev = np.asarray(world["elev"], float); km = float(np.mean(r["cell_km"]))
+    gy, gx = np.gradient(elev, km * 1000); slope = np.degrees(np.arctan(np.hypot(gy, gx)))
+    forest = np.isin(np.asarray(world["biome"]), A.FOREST).astype(float); density = np.asarray(world["density"], float)
+    territory = own.copy(); unadmin = np.zeros(shape, bool); holes = np.zeros(shape, bool)
+    import geography_control_a3 as A3m
+    A3_AI, A3_EMPTY = A3m.AI_DESERT, A3m.EMPTY_DENSITY
+    for a in range(actor_count):
+        mine = own == a
+        if not mine.any():
+            continue
+        others = (own >= 0) & ~mine
+        pk, plab, ok = A.pockets(mine, land, other=others)
+        if not pk.any():
+            continue
+        # A pocket must touch this actor's directly held land. A separate
+        # island can otherwise pass the exclusion test for every actor.
+        border = ndi.binary_dilation(mine, structure=np.ones((3, 3))) & pk
+        touching = np.zeros_like(ok)
+        touching[np.unique(plab[border])] = True
+        ok &= touching
+        pk &= ok[plab]
+        if not pk.any():
+            continue
+        # plan_A3 (owner: holes such as deserts): desert or empty pockets stay holes
+        hole = np.zeros(shape, bool)
+        for k in np.flatnonzero(ok):
+            m = plab == k
+            if np.median(ai[m]) < A3_AI or np.median(density[m]) < A3_EMPTY:
+                hole |= m
+        pk = pk & ~hole; holes |= hole
+        if not pk.any():
+            continue
+        gov = A.governable(plab, ok, mine, slope, forest, density)
+        small = pk & ~gov
+        sl, sn = ndi.label(small, structure=np.ones((3, 3)))
+        if sn:                                             # tiny pockets are filled whatever their terrain
+            ss = ndi.sum(np.ones_like(sl), sl, index=np.arange(1, sn + 1)); gov |= np.isin(sl, np.flatnonzero(ss < MMU) + 1)
+        territory[pk] = a; held |= gov & pk; unadmin |= pk & ~gov
+    own = np.where(held, territory, -1)
+    return held, own, territory, unadmin, holes
+
+
 def build(name, mode):
     from PIL import Image
     from matplotlib.colors import LightSource, to_rgb
@@ -67,44 +121,10 @@ def build(name, mode):
         held = v["held"] & land; own = np.where(held, v["actor"], -1).astype(int)
         strength = np.clip(1.0 - v["days"] / 2.0, 0, 1)            # deeper inside the 2-day line: stronger tint
         best = strength.ravel()
-    # minimum mapping unit: drop held specks below MMU cells; fill unheld specks below MMU cells inside one polity
-    lab, n = ndi.label(held, structure=np.ones((3, 3)))
-    if n:
-        size = ndi.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1)); held &= ~np.isin(lab, np.flatnonzero(size < MMU) + 1)
-    own = np.where(held, own, -1)
-    # pockets bounded by one polity's held land (and the sea): territory of that polity
-    elev = np.asarray(world["elev"], float); km = float(np.mean(r["cell_km"]))
-    gy, gx = np.gradient(elev, km * 1000); slope = np.degrees(np.arctan(np.hypot(gy, gx)))
-    forest = np.isin(np.asarray(world["biome"]), A.FOREST).astype(float); density = np.asarray(world["density"], float)
-    territory = own.copy(); unadmin = np.zeros(shape, bool); holes = np.zeros(shape, bool)
     from population.export import decode_harvest
-    import geography_control_a3 as A3m
-    A3_AI, A3_EMPTY = A3m.AI_DESERT, A3m.EMPTY_DENSITY
     ai = np.nan_to_num(np.asarray(decode_harvest(folder)[1]["aridity"], float))
-    for a in range(len(actors)):
-        mine = own == a
-        if not mine.any():
-            continue
-        others = (own >= 0) & ~mine
-        pk, plab, ok = A.pockets(mine, land, other=others)
-        if not pk.any():
-            continue
-        # plan_A3 (owner: holes such as deserts): desert or empty pockets stay holes
-        hole = np.zeros(shape, bool)
-        for k in np.flatnonzero(ok):
-            m = plab == k
-            if np.median(ai[m]) < A3_AI or np.median(density[m]) < A3_EMPTY:
-                hole |= m
-        pk = pk & ~hole; holes |= hole
-        if not pk.any():
-            continue
-        gov = A.governable(plab, ok, mine, slope, forest, density)
-        small = pk & ~gov
-        sl, sn = ndi.label(small, structure=np.ones((3, 3)))
-        if sn:                                             # tiny pockets are filled whatever their terrain
-            ss = ndi.sum(np.ones_like(sl), sl, index=np.arange(1, sn + 1)); gov |= np.isin(sl, np.flatnonzero(ss < MMU) + 1)
-        territory[pk] = a; held |= gov & pk; unadmin |= pk & ~gov
-    own = np.where(held, territory, -1)
+    held, own, territory, unadmin, holes = apply_pockets(r, held, own, ai, len(actors))
+    elev = np.asarray(world["elev"], float); km = float(np.mean(r["cell_km"]))
     out = OUT / f"{name}_{mode}"; out.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(out / "control_v21.npz", held=held, owner=own.astype(np.int16), territory=territory.astype(np.int16),
                         unadministered=unadmin, strength=strength.astype(np.float32))
