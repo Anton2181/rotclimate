@@ -87,6 +87,7 @@
     administration_recorded_replies: ["scenario", "Commandery and provincial seats come from the audited campaign inventory. The atlas estimates directed travel times through their recorded links."],
     town_year_round_catchments: ["diagnostic", "The atlas counts residents in repeatable travel catchments for each town. A relationship between catchment size and political hierarchy still needs Earth validation."],
     town_seasonal_cereal: ["diagnostic", "The annual freight basket inherits the Roman grain calibration. The timing and store sizes are sensitivity scenarios for repeated cereal deliveries and have no historical validation."],
+    town_matched_catchments: ["diagnostic", "Pairs control for local geography and climate in this atlas. The association between catchment size and political hierarchy still needs Earth validation."],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
     pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],
