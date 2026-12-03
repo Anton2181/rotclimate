@@ -335,32 +335,36 @@ async function checkMatchedCatchments(page, base, mode, record) {
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'matched_catchments/pairs.csv'), 'utf8'));
 }
 
-async function checkSettlementConnectivity(page, base, mode, record) {
+async function checkCatchmentScenarios(page, base, mode, record, { id, directory, initial, legend }) {
   const prefix = mode === 'raw' ? '' : 'corrected/';
-  await page.goto(base + '/atlases/earth_fit/?test=settlement-connectivity-' + mode +
-    '#layer=town_settlement_derived_connectivity&climate=' + mode + '&all=1');
-  const active = page.locator('#layer-town_settlement_derived_connectivity[aria-pressed="true"]');
+  await page.goto(base + '/atlases/earth_fit/?test=' + id + '-' + mode +
+    '#layer=' + id + '&climate=' + mode + '&all=1');
+  const active = page.locator('#layer-' + id + '[aria-pressed="true"]');
   await active.waitFor({ state: 'visible' });
   assert.equal(await active.getAttribute('data-evidence'), 'diagnostic');
-  assert.equal(await page.locator('#variant').inputValue(), 'tracks');
-  for (const key of ['terrain', 'paths', 'roads', 'tracks']) {
+  const dropdown = page.locator('#variant');
+  assert.equal(await dropdown.inputValue(), initial);
+  const files = Object.keys(record.atlas_artifacts).filter(name => name.endsWith('.webp'));
+  assert.equal(files.length, 4);
+  for (const file of files) {
+    const key = path.basename(file, '.webp');
     await page.locator('#variant').selectOption(key);
     await page.waitForFunction(path => {
       const image = document.querySelector('#base');
       return image.complete && image.naturalWidth === 2000 &&
         new URL(image.src).pathname.endsWith('/data/' + path);
-    }, prefix + 'settlement_connectivity/' + key + '.webp');
+    }, prefix + directory + '/' + file);
+    if (key === initial) assert.match(await page.locator('#legend').innerText(), legend);
   }
-  assert.match(await page.locator('#legend').innerText(), /Town-to-town tracks/);
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
   ]);
   assert.equal(download.suggestedFilename(), 'towns.csv');
   const csv = await fs.readFile(await download.path(), 'utf8');
-  const towns = record.summary.tracks_4['Former steppe target'].towns + record.summary.tracks_4['Other land'].towns;
+  const towns = record.summary.terrain_4['Former steppe target'].towns + record.summary.terrain_4['Other land'].towns;
   assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, towns * 8);
-  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'settlement_connectivity/towns.csv'), 'utf8'));
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, directory, 'towns.csv'), 'utf8'));
 }
 
 async function checkViewport(browser, base, receipt, width) {
@@ -431,7 +435,17 @@ async function checkViewport(browser, base, receipt, width) {
     }
     if (receipt.settlement_derived_connectivity) {
       const networks = JSON.parse(await fs.readFile(path.join(root, 'settlement_derived_connectivity_receipt.json'), 'utf8'));
-      await checkSettlementConnectivity(page, base, mode, networks.climates[mode]);
+      await checkCatchmentScenarios(page, base, mode, networks.climates[mode], {
+        id: 'town_settlement_derived_connectivity', directory: 'settlement_connectivity', initial: 'tracks',
+        legend: /Town-to-town tracks/,
+      });
+    }
+    if (receipt.footpath_pace_sensitivity) {
+      const paces = JSON.parse(await fs.readFile(path.join(root, 'footpath_pace_sensitivity_receipt.json'), 'utf8'));
+      await checkCatchmentScenarios(page, base, mode, paces.climates[mode], {
+        id: 'town_footpath_pace_sensitivity', directory: 'footpath_pace', initial: 'uniform',
+        legend: /same atlas-wide mean reference walking cost/,
+      });
     }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
@@ -450,6 +464,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.seasonal_town_cereal) console.log(width + 'px: all four seasonal town cereal views verified');
   if (receipt.matched_town_catchments) console.log(width + 'px: comparable town catchments verified');
   if (receipt.settlement_derived_connectivity) console.log(width + 'px: settlement-derived tracks and all four networks verified');
+  if (receipt.footpath_pace_sensitivity) console.log(width + 'px: all four footpath pace scenarios verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
