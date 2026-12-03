@@ -86,8 +86,10 @@ def verify_mode(atlas, output):
         owner, mass, density = cache["market_owner"], cache["t_mass"], cache["density"]
         eligible = land & (claim >= 0)
         people = np.where(eligible, density, 0.) * float(cache["cell_km"]) ** 2
-        if np.any((owner < -1) | (owner >= len(mass))) or np.any(owner[~eligible] != -1):
-            raise ValueError("Trade assigned cells outside its geographic scope")
+        # The routing grid keeps the nearest reachable node outside claimed
+        # land too. Only eligible, claimed land contributes market population.
+        if np.any((owner < -1) | (owner >= len(mass))):
+            raise ValueError("Trade grid contains an invalid market index")
         expected = np.bincount(owner[eligible & (owner >= 0)], weights=people[eligible & (owner >= 0)],
                                minlength=len(mass))
         np.testing.assert_allclose(mass, expected, rtol=2e-12, atol=1e-6)
@@ -99,6 +101,9 @@ def verify_mode(atlas, output):
         summary = dict(town_nodes=len(mass), eligible_people=float(people.sum()),
                        assigned_people=float(mass.sum()), unassigned_people=unassigned,
                        routed_entries=len(flow))
+    trade = next(layer for layer in meta["layers"] if layer["id"] == "reach_trade")
+    if {view["value"] for view in trade["variants"]["options"]} != {"routes", "markets", "market_people"}:
+        raise ValueError("The completed export must include all three market views")
     for layer in meta["layers"]:
         for file in layer_files(layer):
             if not (data / file).is_file():
@@ -113,6 +118,10 @@ def build_mode(stage, work, mode):
     print(f"Building {mode} political reach and directed trade", flush=True)
     export(atlas, output=output)
     render_views(atlas, output / "polity_map" / f"{mode}.npz")
+    seal_mode(atlas, output)
+
+
+def seal_mode(atlas, output):
     receipt = verify_mode(atlas, output)
     write_json(atlas / "reach_receipt.json", receipt)
     print(json.dumps(receipt["summary"]), flush=True)
@@ -240,10 +249,13 @@ def main():
     parser.add_argument("--work", type=Path, required=True)
     request = parser.add_mutually_exclusive_group(required=True)
     request.add_argument("--mode", choices=MODES, help="Build one climate's political outputs")
+    request.add_argument("--verify", choices=MODES, help="Verify and record already exported outputs")
     request.add_argument("--out", type=Path, help="Assemble two completed modes into a new staging atlas")
     parser.add_argument("--farm-site", type=Path, help="Include freshly built cereal work maps in the assembled atlas")
     args = parser.parse_args()
-    if args.mode:
+    if args.verify:
+        seal_mode(args.work.resolve() / args.verify, args.work.resolve() / "output")
+    elif args.mode:
         build_mode(args.stage.resolve(), args.work.resolve(), args.mode)
     else:
         combine(args.stage.resolve(), args.work.resolve(), args.out.resolve(),

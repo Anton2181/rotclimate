@@ -8,13 +8,14 @@ matplotlib.use("Agg")
 from matplotlib.colors import LinearSegmentedColormap, Normalize
 import matplotlib.pyplot as plt
 from matplotlib.patches import Patch
+import numpy as np
 from PIL import Image
 
 
 ATLAS_ROWS = (
     ("reach_control", None, "Effective control", "Modeled strength (%)"),
     ("reach_capital", None, "Days from the capital", "Mean travel time (days)"),
-    ("reach_defacto", None, "De facto and de jure", "Modeled holders and painted claims\nDefault gap fill"),
+    ("reach_defacto", None, "De facto and de jure", "Modeled holders and painted claims\n0-day gap fill"),
     ("reach_towns", None, "Unmarked towns and tracks", "Base town placement scenario"),
     ("reach_trade", "routes", "Directed trade routes", "Relative modeled traffic"),
     ("reach_trade", "markets", "Market hinterlands", "Cheapest inward market\nColors identify territories"),
@@ -73,13 +74,19 @@ def plot(data, catalogs, rows, title, output):
         if layer["kind"] == "ramp":
             ramp = LinearSegmentedColormap.from_list(id, layer["stops"])
             scale = key.inset_axes([0, .49, .85, .075])
-            bar = fig.colorbar(plt.cm.ScalarMappable(Normalize(layer["vmin"], layer["vmax"]), cmap=ramp),
-                               cax=scale, orientation="horizontal")
+            limits = layer["vmin"], layer["vmax"]
+            bar = fig.colorbar(plt.cm.ScalarMappable(Normalize(*limits), cmap=ramp), cax=scale,
+                               orientation="horizontal", ticks=np.linspace(*limits, 5))
             bar.ax.tick_params(labelsize=8, length=2)
-        elif id not in ("reach_defacto", "reach_polities") and variant != "markets":
+        elif variant != "markets":
             items = [Patch(color=item["color"], label=item["label"].split(" · ")[0]) for item in view["items"]]
+            if id == "reach_towns":
+                items[0].set_label("Suggested unmarked towns")
+                items[-1].set_label("Ports (boxed)")
+            polity_key = id in ("reach_defacto", "reach_polities")
             key.legend(handles=items, loc="upper left", bbox_to_anchor=(0, .64), frameon=False,
-                       borderaxespad=0, fontsize=8.3, labelspacing=.24)
+                       borderaxespad=0, fontsize=7.6 if polity_key else 8.3, ncol=2 if polity_key else 1,
+                       labelspacing=.24, columnspacing=.7, handlelength=1, handletextpad=.5)
     fig.suptitle(title, fontsize=18, weight="bold")
     fig.savefig(output, dpi=145, facecolor="white")
     plt.close(fig)
