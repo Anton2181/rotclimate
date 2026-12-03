@@ -79,6 +79,7 @@
     reach_polities: ["partial", T.reach], reach_sea: ["partial", T.sea],
     reach_defacto: ["partial", T.reach], reach_towns: ["partial", "Unmarked towns: the count rule is Earth-fitted and blind-checked (Sui county seats of AD 610 predicted within about 11 %); about half the towns land within a day's walk of a real seat (F1 0.48) and city sites rank above random land (AUC 0.63); site weights remain assumptions (a fitted set was not adopted). Not an all-village or town-size model."],
     reach_trade: ["experimental", T.trade],
+    settlement_release3_inventory: ["partial", "The location rule and built-up area distribution were tested on Earth. The resident and local cereal figures are modeled scenarios for this atlas."],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
     pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_regional_richness: ["partial", T.langRichness],

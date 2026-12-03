@@ -28,9 +28,8 @@ def audit_world(atlas,mode):
     if enabled():world['forest']=map_forest(data,meta,'corrected',shape)
     eta=C.terrain_coefficient(world['biome'],world['swamp'],None,world.get('forest'))
     bare=C.travel_graph(r['elev'],land,world['road'],eta,r['cell_km'],C.path_factor(density),world['ferry'])
-    ids,_=F.polity_fills(shape)
     suggested,_,_=F.place_towns(density,land,geo['water_distance'],world['road'],r['elev'],r['cell_km'],positions,
-        allowed=land&(ids>0),aridity=hf['aridity'],dry_water_km=F.map_dry_water_km())
+        aridity=hf['aridity'],dry_water_km=F.map_dry_water_km())
     tracks,routes,_=F.minor_roads(bare,shape,world['road'],suggested,positions)
     towns=marked+[dict(kind='unmarked town',row=int(y),col=int(x)) for y,x in suggested]
     # Corrections change thermal/rain fields; the published circulation packet

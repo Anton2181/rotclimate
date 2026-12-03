@@ -235,7 +235,7 @@ def export(atlas, trade_scheme='directed', *, output=None):
                             'at Han densities, fewer and larger towns where people are dense, more where thin; fitted on '
                             'Han AD 2 and the best rule on Tang, Song and Qing), on the best sites (farming '
                             'people, rivers and lakes, sheltered coasts, flat ground, the marked roads), spaced by the '
-                            'density, none in unclaimed land. Minor roads join neighbouring places by their cheapest '
+                            'density across all land. Minor roads join neighbouring places by their cheapest '
                             'walking routes (a relative neighbourhood graph). Ports: any place within two cells of the '
                             'water. Suggestions, not canon.'))
     meta['layers'] = [l for l in meta['layers'] if not l['id'].startswith('reach_')] + layers
