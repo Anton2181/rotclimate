@@ -220,6 +220,38 @@ async function checkGovernance(page, base, mode, packet) {
   }
 }
 
+async function checkServiceAccess(page, base, mode, packet) {
+  const prefix = mode === 'raw' ? '' : 'corrected/';
+  const modes = [
+    ['administration_local_access', 'local_access.csv', [['1', 'access_1'], ['2', 'access_2'], ['4', 'access_4']], 9],
+    ['administration_recorded_replies', 'recorded_replies.csv', [['local', 'local_replies'], ['imperial', 'imperial_replies']],
+      packet.replies.recorded_seats * 12],
+  ];
+  for (const [layer, file, views, count] of modes) {
+    await page.goto(base + '/atlases/earth_fit/?test=service-' + mode + '-' + layer +
+      '#layer=' + layer + '&climate=' + mode);
+    const button = page.locator('#layer-' + layer + '[aria-pressed="true"]');
+    await button.waitFor({ state: 'visible' });
+    assert.equal(await button.getAttribute('data-evidence'), 'scenario');
+    for (const [key, name] of views) {
+      await page.locator('#variant').selectOption(key);
+      await page.waitForFunction(path => {
+        const image = document.querySelector('#base');
+        return image.complete && image.naturalWidth === 2000 &&
+          new URL(image.src).pathname.endsWith('/data/' + path);
+      }, prefix + 'service_access/' + name + '.webp');
+    }
+    const [download] = await Promise.all([
+      page.waitForEvent('download'),
+      page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
+    ]);
+    assert.equal(download.suggestedFilename(), file);
+    const csv = await fs.readFile(await download.path(), 'utf8');
+    assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, count);
+    assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'service_access', file), 'utf8'));
+  }
+}
+
 async function checkViewport(browser, base, receipt, width) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   const errors = [];
@@ -269,6 +301,10 @@ async function checkViewport(browser, base, receipt, width) {
       const governance = JSON.parse(await fs.readFile(path.join(root, 'governance_receipt.json'), 'utf8'));
       await checkGovernance(page, base, mode, governance.climates[mode]);
     }
+    if (receipt.local_service_access) {
+      const access = JSON.parse(await fs.readFile(path.join(root, 'service_access_receipt.json'), 'utf8'));
+      await checkServiceAccess(page, base, mode, access.climates[mode]);
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -281,6 +317,7 @@ async function checkViewport(browser, base, receipt, width) {
   const settlements = receipt.settlement_inventory ? ', and Release 3 settlement inventory' : '';
   const grain = receipt.grain_supply ? ', and six town cereal supply scenarios' : '';
   const staffing = receipt.government_supply ? ', and food-supported staffing and reach' : '';
+  if (receipt.local_service_access) console.log(width + 'px: recorded replies and potential local service access verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
