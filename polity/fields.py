@@ -141,6 +141,11 @@ def navigable_rivers(shape, meta):
     return from_metadata(meta, shape).large
 
 
+def generated_river_fields(shape, meta):
+    """Water coverage for catchments and directed reaches for boat travel."""
+    return dict(river=navigable_rivers(shape, meta), generated_rivers=meta)
+
+
 def compute(atlas, density=None):
     """All political reach fields of one atlas on its 1000 x 463 analysis grid.
     `density` (people per km², that grid) replaces the central occupation
@@ -186,8 +191,8 @@ def compute(atlas, density=None):
     # the month-by-month world (polity/network.py)
     clim = map_climate(data, meta, arrays, shape)
     world = dict(elev=elev, land=land, biome=biome, swamp=swamp, density=density, cell_km=cell_km,
-                 tilt=float(meta["world"]["tilt"]), river=navigable_rivers(shape, meta), road=road, ferry=ferry,
-                 tracks=tracks, **clim)
+                 tilt=float(meta["world"]["tilt"]), road=road, ferry=ferry,
+                 tracks=tracks, **generated_river_fields(shape, meta), **clim)
     st = N.statics(world); cl = N.climate(world, st)
     places = [(t["row"], t["col"]) for t in towns]
     from .transport import ports_of

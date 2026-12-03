@@ -49,8 +49,8 @@ def prepare(atlas):
     towns += [dict(kind='unmarked town',row=int(y),col=int(x)) for y,x in suggested]
     climate=F.map_climate(data,meta,arrays,shape)
     world=dict(elev=elev,land=land,biome=biome,swamp=swamp,density=density,cell_km=cell_km,
-               tilt=float(meta['world']['tilt']),river=F.navigable_rivers(shape, meta),road=road,ferry=ferry,
-               tracks=tracks,**climate)
+               tilt=float(meta['world']['tilt']),road=road,ferry=ferry,
+               tracks=tracks,**F.generated_river_fields(shape, meta),**climate)
     if forest is not None:world['forest']=forest
     st=N.statics(world);cl=N.climate(world,st)
     places=[(t['row'],t['col']) for t in towns]

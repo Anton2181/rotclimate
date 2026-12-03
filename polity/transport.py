@@ -26,6 +26,8 @@ downstream.
 """
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 import numpy as np
 from scipy import ndimage as ndi
 
@@ -42,6 +44,7 @@ LAND_DAYS = 0.25
 RIVER_BOARD_DAYS = 0.25
 RIVER_DOWN_KM_DAY = 70.0       # a ~1 m/s current and oars (~3.5 km/h) for 10 hours (ORBIS' file lacks it)
 RIVER_UP_KM_DAY = 17.9         # ORBIS civilian river edges off the Nile, towed upstream (median of 41)
+RIVER_LOW_FLOW = 0.4
 UNCERTAIN_FACTOR = 0.5
 CLOSED_FACTOR = 0.15
 NEIGHBOURS = [(a, b) for a in (-1, 0, 1) for b in (-1, 0, 1) if a or b]
@@ -202,6 +205,65 @@ def catchments(basin, land, cell_km, max_km=150.0):
     return np.where(np.asarray(land, bool) & (dist * cell_km <= max_km), c, 0)
 
 
+@dataclass(frozen=True)
+class GeneratedBoatChannels:
+    native_cells: np.ndarray
+    bank_cells: np.ndarray
+    origins: np.ndarray
+    receivers: np.ndarray
+    length_km: np.ndarray
+
+    def river_edges(self, basin, flow, offset, down_km_day=None, up_km_day=None):
+        """Travel legs along generated channels with inherited seasonal rules."""
+        down = RIVER_DOWN_KM_DAY if down_km_day is None else down_km_day
+        up = RIVER_UP_KM_DAY if up_km_day is None else up_km_day
+        low = flow[basin.ravel()[self.bank_cells[self.origins]]] < RIVER_LOW_FLOW
+        src, dst = offset + self.origins, offset + self.receivers
+        speed = down * np.where(low, 0.5, 1.0)
+        return (np.r_[src, dst[~low]], np.r_[dst, src[~low]],
+                np.r_[self.length_km / speed, self.length_km[~low] / up], self.bank_cells)
+
+
+def generated_boat_channels(meta, land):
+    """Unpack the validated large-channel runs into directed native water legs.
+
+    Multiple independent waterways may land in one coarser walking cell. Keep
+    a separate boat node per native pixel so boarding or landing is explicit.
+    """
+    from rotclimate.river_network import LARGE_CHANNEL_M3S
+
+    width, height = int(meta["width"]), int(meta["height"])
+    h, w = land.shape
+    km_per_pixel = meta["mi_per_px"] * 1.609344
+    flat_land = land.ravel()
+
+    def bank(native):
+        y, x = np.divmod(native, width)
+        return ((2 * y + 1) * h // (2 * height)) * w + (2 * x + 1) * w // (2 * width)
+
+    origins, receivers, lengths = [], [], []
+    for x1, y1, x2, y2, discharge in meta["rivers_sim"]:
+        if discharge < LARGE_CHANNEL_M3S:
+            continue
+        dx, dy = int(x2 - x1), int(y2 - y1)
+        sx, sy = int(np.sign(dx)), int(np.sign(dy))
+        stride = sy * width + sx
+        src = int(y1) * width + int(x1) + stride * np.arange(max(abs(dx), abs(dy)))
+        dst = src + stride
+        keep = flat_land[bank(src)] & flat_land[bank(dst)]
+        origins.append(src[keep])
+        receivers.append(dst[keep])
+        lengths.append(np.full(keep.sum(), km_per_pixel * np.hypot(sx, sy)))
+    if not origins:
+        empty = np.zeros(0, dtype=np.int64)
+        return GeneratedBoatChannels(empty, empty, empty, empty, np.zeros(0))
+    src, first = np.unique(np.concatenate(origins), return_index=True)
+    dst = np.concatenate(receivers)[first]
+    cells = np.union1d(src, dst)
+    return GeneratedBoatChannels(cells, bank(cells), np.searchsorted(cells, src),
+                                 np.searchsorted(cells, dst), np.concatenate(lengths)[first])
+
+
 def river_edges(basin, steps, flow, cell_km, offset, down_km_day=None, up_km_day=None):
     """Directed edges between river-boat nodes (node = offset + index of the
     river cell in `cells`). flow: [n_basins + 1] this month's flow index."""
@@ -221,7 +283,7 @@ def river_edges(basin, steps, flow, cell_km, offset, down_km_day=None, up_km_day
         src, dst = src[ok2], dst[ok2]
         km = cell_km * np.hypot(dy, dx)
         q_index = flow[b[src]]
-        low = q_index < 0.4
+        low = q_index < RIVER_LOW_FLOW
         downstream = s[dst] < s[src]
         upstream = s[dst] > s[src]
         speed = np.where(downstream, down * np.where(low, 0.5, 1.0), up)
@@ -234,13 +296,20 @@ def river_harbour_edges(cells, offset, places, shape, reach=1):
     """Boarding a river boat at a settlement on (or beside) the river, and
     landing from any river cell onto its own bank."""
     h, w = shape
-    boat = {int(c): offset + i for i, c in enumerate(cells)}
+    boat = {}
+    for i, cell in enumerate(cells):
+        boat.setdefault(int(cell), []).append(offset + i)
     rows, cols, cost = [], [], []
-    for y, x in places:
+    for y, x in dict.fromkeys(map(tuple, places)):
         for dy in range(-reach, reach + 1):
             for dx in range(-reach, reach + 1):
                 q, c = int(y) + dy, int(x) + dx
-                if 0 <= q < h and 0 <= c < w and q * w + c in boat:
-                    rows.append(int(y) * w + int(x)); cols.append(boat[q * w + c]); cost.append(RIVER_BOARD_DAYS)
-    rows += list(boat.values()); cols += list(boat.keys()); cost += [LAND_DAYS] * len(boat)
+                if 0 <= q < h and 0 <= c < w:
+                    nodes = boat.get(q * w + c, ())
+                    rows.extend([int(y) * w + int(x)] * len(nodes))
+                    cols.extend(nodes)
+                    cost.extend([RIVER_BOARD_DAYS] * len(nodes))
+    rows.extend(range(offset, offset + len(cells)))
+    cols.extend(cells)
+    cost.extend([LAND_DAYS] * len(cells))
     return np.asarray(rows, np.int64), np.asarray(cols, np.int64), np.asarray(cost, float)

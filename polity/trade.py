@@ -22,6 +22,7 @@ import numpy as np
 from scipy.sparse.csgraph import dijkstra
 
 from . import control as C
+from . import network as N
 from . import seasons as S
 from . import transport as X
 
@@ -57,9 +58,9 @@ def cost_network(world, st, cl, m, ports=(), river_places=()):
         edges.append((a, b, d * sea_day))
     extra = 0
     if len(st["river_cells"]):
-        rr, rc, rd, cells = X.river_edges(st["basin"], st["steps"], cl["flow"][m], cell_km, land.size,
-                                          down_km_day=ROAD_PER_KM / RIVER_DOWN_PER_KM,
-                                          up_km_day=ROAD_PER_KM / RIVER_UP_PER_KM)
+        rr, rc, rd, cells = N.river_legs(st, cl["flow"][m], cell_km,
+                                       down_km_day=ROAD_PER_KM / RIVER_DOWN_PER_KM,
+                                       up_km_day=ROAD_PER_KM / RIVER_UP_PER_KM)
         edges.append((rr, rc, rd))
         a, b, d = X.river_harbour_edges(cells, land.size, list(river_places), land.shape)
         edges.append((a, b, d * X.RIVER_DOWN_KM_DAY * RIVER_DOWN_PER_KM / ROAD_PER_KM))
