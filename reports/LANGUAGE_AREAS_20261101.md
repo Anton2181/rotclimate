@@ -419,6 +419,33 @@ the simulated one for the free and Whittaker fits. The expected counts
 are 130, 181 and 144 languages. Language families are not drawn, because
 the hearths are the owner's choice.
 
+### Regional language richness in the r71 atlas
+
+The **Regional language richness** layer applies the existing C1 fit once
+per region, at the benchmark's 2° scale. Regions span 222 km north to south.
+Their east-west widths depend on latitude, and the grid follows the atlas's
+north bearing. The grid's longitude origin is the centre of the atlas.
+Complete regions enter the fit with at least half land and mean normalized
+crop suitability of at least 0.05, as in the Earth analysis. The map uses the
+Earth-corrected climate and its Harvest packet in both display climates.
+
+On r71, 79 of 141 regions with land meet the coverage rules. There are 24
+partial regions and 38 complete regions with less than half land. The
+median fitted richness is 1.71 languages, with a range of 0.65 to 2.40.
+Sixty-three regions fall in the 1 to under 2 band. The CSV includes the
+coverage reason, region dimensions, land fraction, and fit predictors.
+
+C1 explained 34% of variation in log counts across macroareas held out on
+Earth, compared with 28% for climate alone over 2,733 Glottolog regions.
+Each mapped value is the inverse-log transform of a fitted value on that
+scale. The Earth benchmark concerns catalogue counts. Estimating historical
+language inventories or quantifying error for individual atlas regions
+would require further evidence.
+
+- [Protocol](../calibration/language_areas_20261101/regional_atlas_view.json)
+- [Map](../atlases/earth_fit/data/language_regional_richness.webp)
+- [Region data](../atlases/earth_fit/data/language_regional_richness.csv)
+
 ### The seas in the model's picture of the surroundings
 
 The map's owner noticed that the model's picture of the surroundings

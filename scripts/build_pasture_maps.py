@@ -9,12 +9,14 @@ sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
 from atlas_set import active as active_atlases  # noqa: E402  (free and Whittaker fits retired, 8 Nov 2026)
 
 
-def main():
+def main(atlases_root=ROOT/'atlases', out=ROOT/'output/pasture_maps_20261104'):
     import numpy as np
     from scipy import ndimage as ndi
     from PIL import Image
     from matplotlib.colors import to_rgb
-    from harvest.pasture import forage_allocation,seasonal_forage,feed_diagnostics
+    from harvest.pasture import forage_allocation,feed_diagnostics
+    from harvest.pasture_growth import (FIELD, OCEAN, append_peak_field, peak_layer, peak_season,
+                                       seasonal_supply, timing_evidence)
     from harvest.export import climate_arrays,geometry,surface_months
     from harvest.models import biome_factor
     from population.export import decode_harvest
@@ -22,14 +24,16 @@ def main():
     from polity.fields import polity_fills
     from local_benchmark_protocol import file_hash,write_json
     spec=json.loads((ROOT/'data/pasture_model.json').read_text());old=json.loads((ROOT/'data/harvest_model.json').read_text())
-    source_paths=['harvest/pasture.py','harvest/food_stocks.py','harvest/export.py','harvest/models.py','population/export.py',
+    evidence=timing_evidence(spec['phenology'])
+    source_paths=['harvest/pasture.py','harvest/pasture_growth.py','calibration/forage_season_20261121/blind.json',
+        'harvest/food_stocks.py','harvest/export.py','harvest/models.py','population/export.py',
         'scripts/land_people.py','scripts/build_pasture_maps.py','data/pasture_model.json','data/harvest_model.json',
         'research_notes/pasture_20261104.json','polity/fields.py','data/source/ravages_v8/polities.json','data/source/ravages_v8/borders_fill.png',
         'data/source/elevation.png','rotclimate/river_network.py']
-    sources={p:file_hash(ROOT/p) for p in source_paths};out=ROOT/'output/pasture_maps_20261104';out.mkdir(exist_ok=True)
+    sources={p:file_hash(ROOT/p) for p in source_paths};out.mkdir(parents=True,exist_ok=True)
     # Freeze geographic examples BEFORE evaluating the new diagnostics. They
     # illustrate physical contexts, not ethnographic or validation samples.
-    earth=ROOT/'atlases/earth_fit/data';em=json.loads((earth/'atlas.json').read_text());eh,ef=decode_harvest(earth, em)
+    earth=atlases_root/'earth_fit/data';em=json.loads((earth/'atlas.json').read_text());eh,ef=decode_harvest(earth, em)
     ea=climate_arrays(earth,em);shape=ef['npp'].shape;eg,_=geometry(em,shape);land=eg['land_fraction']>0
     ids,info=polity_fills(shape);named=np.isin(ids,[i for i,d in info.items() if d['name']]);imperial=np.isin(ids,[i for i,d in info.items() if (d['name'] or '').startswith('Xšāça')])
     yy,xx=np.mgrid[:shape[0],:shape[1]];pilots=[]
@@ -51,21 +55,21 @@ def main():
     write_json(out/'protocol.json',protocol)
     all_inputs={};overall=[]
     for name in active_atlases(['free_fit','earth_fit','whittaker_fit']):
-        data=ROOT/'atlases'/name/'data';original=json.loads((data/'atlas.json').read_text());packets={}
+        data=atlases_root/name/'data';original=json.loads((data/'atlas.json').read_text());packets={}
         for mode in ['raw']+(['corrected'] if original.get('corrected_climate') else []):
             print('Building',name,mode,flush=True);prefix='' if mode=='raw' else 'corrected/';folder=data/prefix
             meta=copy.deepcopy(original)
             if mode=='corrected':
                 for k in ['arrays','lapse12','cell_px','harvest']:meta[k]=original['corrected_climate'][k]
             paths=[data/'atlas.json',folder/'atlas.bin',folder/'harvest.json',folder/'harvest.bin']
-            inputs={str(p.relative_to(ROOT)):file_hash(p) for p in paths};all_inputs.update(inputs)
+            hashes={p:file_hash(p) for p in paths};all_inputs.update(hashes)
+            inputs={str(Path('atlases')/p.relative_to(atlases_root)):digest for p,digest in hashes.items()}
             hm,hf=decode_harvest(folder, meta);arrays=climate_arrays(folder,meta);geo,_=geometry(meta,hf['npp'].shape);land=geo['land_fraction']>0
             temperature,rain,_,_=surface_months(meta,arrays);index=np.flatnonzero(land)
             graze=old['grazing'];edible=biome_factor(arrays['biome'],graze['edible_forage_share']).ravel()[index]
             annual,cropped,remaining=forage_allocation(hf['npp'].ravel()[index],hf['arable'].ravel()[index],edible,
                 farmed_share=FARMED_SHARE,aboveground_share=graze['aboveground_npp_share'],usable_share=graze['sustainable_use'])
-            ph=spec['phenology'];supply,resolved=seasonal_forage(temperature.reshape(12,-1)[:,index],rain.reshape(12,-1)[:,index],annual,
-                temperature_floor=ph['temperature_floor_c'],temperature_span=ph['temperature_span_c'],rain_half=ph['rain_half_saturation_mm'],rain_memory=ph.get('rain_memory',0))
+            supply,resolved=seasonal_supply(temperature[:,land],rain[:,land],annual,spec['phenology'])
             budget=feed_diagnostics(supply,intake_kg_day=spec['reference_intake_kg_dm_day'],year_days=spec['year_days'],
                 demand_fraction=spec['test_demand_fraction_of_annual_supply'],buffer_days=spec['test_buffer_days'])
             fields={}
@@ -88,12 +92,14 @@ def main():
                 descriptors[key]=dict(offset=len(blob),dtype={'<u2':'uint16','<f4':'float32','u1':'uint8'}[dtype],scale=scale,nodata=nodata)
                 blob.extend(packed.tobytes())
             descriptors['land']=dict(offset=len(blob),dtype='uint8',scale=1.,nodata=0);blob.extend(land.astype('u1').tobytes())
+            peak=np.full(land.shape,OCEAN,dtype='uint8');peak[land]=peak_season(supply)
+            append_peak_field(blob,descriptors,peak)
             binary=folder/'pasture.bin';binary.write_bytes(blob)
-            grid=folder/'pasture_grid.npz';np.savez_compressed(grid,**{k:v.astype('f4') for k,v in fields.items()},land=land)
+            grid=folder/'pasture_grid.npz';np.savez_compressed(grid,**{k:v.astype('f4') for k,v in fields.items()},land=land,**{FIELD:peak})
             colours=['#eee8d5','#d2d69b','#a5c18b','#73ac94','#438b87','#285f72']
             stress=['#286f70','#72a58c','#b8bd7d','#d5af65','#b8795a','#824754'];images={}
             common=('Dry-matter resource scenarios across all land, independent of political claims. '
-                'Annual supply inherits current NPP and forage assumptions; seasonal growth is an uncalibrated proxy. '
+                'Annual supply inherits current NPP and forage assumptions. Seasonal timing uses an Earth-tested plant productivity proxy. '
                 'No protein/energy adequacy, herd dynamics, mobility or human population is inferred. Grey is unresolved seasonality or no forage where a ratio is undefined.')
             def image(key,value,bounds,labels,palette,note):
                 valid=land&np.isfinite(value);rgb=np.full((*land.shape,3),to_rgb('#b7b4ae'))
@@ -119,6 +125,9 @@ def main():
                 layer=dict(id='pasture_'+key,label=label,group='Livelihoods',kind='categories',controls=[],file=views[0]['file'],items=views[0]['items'],note=views[0]['note'])
                 if len(views)>1:layer['variants']=dict(label='Resource view',default=views[0]['value'],options=views)
                 layers.append(layer)
+            growth=peak_layer(folder,prefix,meta,peak,evidence)
+            images[growth['file']]=file_hash(data/growth['file'])
+            layers.append(growth)
             samples=[]
             for p in pilots:
                 if p['status']!='selected':continue
@@ -138,9 +147,11 @@ def main():
                 inputs_sha256=inputs,summary=summary,pilots=samples)
             print(name,mode,summary,flush=True)
         manifest=dict(version=1,status='conditional_dm_resource_diagnostics',specification=spec,packets=packets,sources_sha256=sources,
+            growth_evidence=evidence,
             pilot_protocol_sha256=file_hash(out/'protocol.json'),existing_climate_population_ownership_unchanged=True)
         write_json(data/'pasture.json',manifest);overall.append(dict(atlas=name,manifest_sha256=file_hash(data/'pasture.json'),summaries={m:p['summary'] for m,p in packets.items()}))
-    if any(file_hash(ROOT/p)!=h for p,h in {**sources,**all_inputs}.items()):raise ValueError('Pasture source/input changed during build')
+    if any(file_hash(p)!=h for p,h in {**{ROOT/p:h for p,h in sources.items()},**all_inputs}.items()):
+        raise ValueError('Pasture source/input changed during build')
     write_json(out/'review.json',dict(status='complete',atlases=overall,sources_sha256=sources,protocol_sha256=file_hash(out/'protocol.json')))
 
 

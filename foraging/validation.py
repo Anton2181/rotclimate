@@ -5,20 +5,17 @@ import hashlib
 import json
 import numpy as np
 from PIL import Image
+from .variability import MODE as VARIABILITY_MODE
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def verify(data, climate=None):
+def read_packet(data):
+    """Load fields from a checksum-checked packet with verified offsets."""
     data=Path(data)
-    if climate is None:climate=json.loads((data/'atlas.json').read_text())
     m=json.loads((data/'foraging.json').read_text());blob=(data/'foraging.bin').read_bytes()
-    assert sha(data/'foraging.bin')==m['binary_sha256'],'Foraging binary checksum differs'
-    assert sha(data/'atlas.bin')==m['original_climate_sha256']==m['inputs']['climate_sha256'],'Foraging climate input differs'
-    assert hashlib.sha256(json.dumps(m['inputs'],sort_keys=True).encode()).hexdigest()==m['fingerprint']
-    assert climate['foraging']['fingerprint']==m['fingerprint']
-    assert sha(data/'foraging_model.json')==m['inputs']['sources']['data/foraging_model.json']
+    assert hashlib.sha256(blob).hexdigest()==m['binary_sha256'],'Foraging binary checksum differs'
     shape=tuple(m['shape']);arrays={};end=0
     for key,s in m['arrays'].items():
         dtype=np.dtype(s['dtype']);count=int(np.prod(s['shape']));start=s['offset_bytes'];stop=start+count*dtype.itemsize
@@ -26,6 +23,18 @@ def verify(data, climate=None):
         arrays[key]=np.frombuffer(blob,dtype=dtype,count=count,offset=start).reshape(shape)
         end=stop
     assert end==len(blob),'Trailing or incomplete foraging binary'
+    return m, arrays
+
+
+def verify(data, climate=None):
+    data=Path(data)
+    if climate is None:climate=json.loads((data/'atlas.json').read_text())
+    m,arrays=read_packet(data)
+    shape=tuple(m['shape'])
+    assert sha(data/'atlas.bin')==m['original_climate_sha256']==m['inputs']['climate_sha256'],'Foraging climate input differs'
+    assert hashlib.sha256(json.dumps(m['inputs'],sort_keys=True).encode()).hexdigest()==m['fingerprint']
+    assert climate['foraging']['fingerprint']==m['fingerprint']
+    assert sha(data/'foraging_model.json')==m['inputs']['sources']['data/foraging_model.json']
     fraction=arrays['land_fraction'];land=np.isfinite(fraction)&(fraction>0)
     assert land.any() and np.all((fraction[land]>0)&(fraction[land]<=1+1e-6))
     for key,value in arrays.items():
@@ -55,6 +64,8 @@ def verify(data, climate=None):
     modes=5 if 'fish_share' in arrays else 4            # the fish-share map comes with the aquatic food stock
     if any(l['id']=='forage_lifeway' for l in layers):  # F14: lifeways and camp moves
         modes+=2
+    if any(l['id']==VARIABILITY_MODE for l in layers):
+        modes+=1
     assert len(layers)==modes and all(l['group']=='Foraging' and l['controls']==[] for l in layers)
     if 'fish_share' in arrays:
         assert np.all((arrays['fish_share'][land]>=0)&(arrays['fish_share'][land]<=arrays['meat_fraction'][land]+1e-6))
@@ -62,7 +73,7 @@ def verify(data, climate=None):
         for name in [layer['file']]+([layer['tiers']['file']] if 'tiers' in layer else []):
             with Image.open(data/name) as image:
                 assert image.size==(m['width'],m['height']);image.verify()
-    return dict(status='passed',fields=len(arrays),binary_bytes=len(blob),analysis_shape=list(shape),
+    return dict(status='passed',fields=len(arrays),binary_bytes=(data/'foraging.bin').stat().st_size,analysis_shape=list(shape),
         land_cells=int(land.sum()),scenario_people=summary['total_scenario_people'],
         converged_land_share=summary['converged_land_share'],
         maximum_relative_resource_residual=float(arrays['maximum_relative_resource_residual'][land].max()),

@@ -1,9 +1,9 @@
-"""Add the language-areas preview to an atlas as a 'Languages' topic (illustrative).
+"""Add language richness and the language-areas preview to an atlas.
 
-Three layers, from scripts/language_map_preview.compute on the atlas's own
-(Earth-corrected, where it has one) climate:
+Layers use the atlas's own climate (Earth-corrected where available):
   language_density      languages per 10,000 km2 (layer 2c on farmland, adopted;
                         FORGE density / 3,000 elsewhere, illustrative)
+  language_regional_richness  fitted languages per region at the Earth study scale
   language_territories  one random draw of territories, with the de jure borders
   language_edges        where language boundaries are likely (20 draws), with the
                         de jure borders
@@ -26,6 +26,7 @@ from scipy import ndimage as ndi  # noqa: E402
 from harvest.export import color_image, tiers  # noqa: E402
 from language_map_preview import compute  # noqa: E402
 from language_families_map import HEARTHS, families, palette, render  # noqa: E402
+from regional_language_richness import add_regional_richness  # noqa: E402
 
 IDS = ("language_density", "language_territories", "language_edges", "language_farming_arrival", "language_families")
 SEA = np.array([214, 227, 240], np.uint8)
@@ -115,6 +116,7 @@ def add(atlas: Path):
     meta["layers"] = [L for L in meta["layers"] if L["id"] not in IDS] + layers
     meta["languages"] = dict(summary={k: v for k, v in summ.items() if k != "polities"}, polities=summ["polities"],
                              method="reports/LANGUAGE_AREAS_20261101.md (layers 1-2d)")
+    add_regional_richness(atlas, meta)
     (data / "atlas.json").write_text(json.dumps(meta))
     print(atlas, f"{summ['expected_languages']:.0f} languages; climate {summ['climate']}; edge share {summ['language_edge_frequency_on_polity_borders']:.2f} vs {summ['language_edge_frequency_on_land']:.2f}")
 
@@ -157,10 +159,17 @@ def family_layers(atlas, R, meta, elev, land, coast, data):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--regional-richness-only", action="store_true", help="Update the regional map from existing atlas packets")
     ap.add_argument("atlases", nargs="+", type=Path)
     a = ap.parse_args()
     for atlas in a.atlases:
-        add(atlas)
+        if a.regional_richness_only:
+            catalog = atlas / "data/atlas.json"
+            meta = json.loads(catalog.read_text())
+            add_regional_richness(atlas, meta)
+            catalog.write_text(json.dumps(meta))
+        else:
+            add(atlas)
 
 
 if __name__ == "__main__":

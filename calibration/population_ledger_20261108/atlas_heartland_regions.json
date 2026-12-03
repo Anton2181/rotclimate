@@ -1,0 +1,7 @@
+{
+  "question": "What does the Domesday-tested crop-capacity and heartland weighting look like in the atlas when displayed at the 20 km scale of the Earth benchmark?",
+  "method": "Start with the selected climate's archived crop-capacity packet. Multiply by the existing lore-core travel attenuation exp(-D/800 km), with the original forest, relief and sea costs. Use the nearest whole native-grid multiple of the Earth test's 15 arc-minute north-south spacing for the travel grid. Normalize to the selected climate's existing central endemic population budget.",
+  "spatial_output": "Conservatively intersect native cell areas and weighted population with 20 × 20 km blocks aligned to the map axes. Retain the smaller final rows or columns and use land area for the density denominator. Preserve the land mask in the map image. Bands are <1, 1–5, 5–15, 15–30, 30–60, 60–120, and ≥120 people per land km².",
+  "comparison": "Roll up the existing heartland map's settlement-index weights on the same grid at the same budget. Report rank correlation and the share of the budget redistributed across blocks, plus export both patterns. Track any cells above the crop-capacity weights when scaled.",
+  "scope": "A transfer of the tested pattern and display scale using campaign lore cores. The archived 20 km Domesday rank score describes England in 1086. Both atlas patterns use supplied totals. The previous benchmark did not validate the total, atlas locations or fine-grid population."
+}
