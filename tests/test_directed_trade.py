@@ -1,3 +1,5 @@
+import csv
+import json
 from types import SimpleNamespace
 
 import numpy as np
@@ -107,3 +109,56 @@ def test_map_fields_use_inbound_population_without_predicting_town_sizes(monkeyp
     cached=map_fields(r,sources=2,outward_access=np.stack([fresh['ma_local'],fresh['ma']]))
     np.testing.assert_allclose(cached['mass'],fresh['mass'])
     for a,b in zip(cached['edges'],fresh['edges']):np.testing.assert_allclose(a,b)
+
+
+def test_staged_trade_populates_unaffiliated_markets_and_their_hinterlands(monkeypatch):
+    from polity import trade
+
+    net = network([(0, 1, 1.), (1, 0, 10.), (2, 1, 9.), (1, 2, 2.)])
+    monkeypatch.setattr(trade, 'cost_network', lambda *args: net)
+    world = dict(land=np.ones((1, 3), bool), claim=np.array([[0, -1, -1]]),
+                 density=np.array([[10., 100., 20.]]), cell_km=1.,
+                 towns=[dict(row=0, col=0), dict(row=0, col=2)],
+                 world={}, statics={}, climate={}, ports=[], river_places=[])
+    historical = map_fields(world, sources=2)
+    staged = map_fields(world, sources=2, all_land=True)
+    np.testing.assert_array_equal(historical['mass'], [10., 0.])
+    np.testing.assert_array_equal(staged['mass'], [10., 120.])
+    np.testing.assert_array_equal(staged['catchment'], historical['catchment'])
+    assert staged['eligible_people'] == 130. and staged['unassigned_people'] == 0.
+    assert len(historical['edges'][2]) == 0
+    assert (staged['edges'][2] > 0).all() and len(staged['edges'][2]) > 0
+
+
+def test_market_claim_classes_distinguish_the_direction_across_claim_boundaries():
+    from scripts.add_market_views import market_claim_classes
+
+    claim = np.array([[0, 0, 0, -1, -1, -1]])
+    owner = np.array([[0, 1, 2, 0, 2, -1]])
+    classes = market_claim_classes(claim, np.array([0, 1, -1]), owner, owner >= 0)
+    np.testing.assert_array_equal(classes, [[0, 1, 2, 3, 4, 5]])
+
+
+def test_staged_market_renderer_exports_claims_view_and_catchment_csv(tmp_path, monkeypatch):
+    from scripts import add_market_views
+
+    data = tmp_path / 'data'
+    data.mkdir()
+    meta = dict(width=180, height=90, layers=[dict(id='reach_trade', file='reach_trade.webp', items=[], note='')],
+                reach=dict(trade=dict(model='inbound-directed', population_scope='all_land')))
+    (data / 'atlas.json').write_text(json.dumps(meta))
+    cache = tmp_path / 'markets.npz'
+    np.savez(cache, land=np.ones((1, 3), bool), claim=np.array([[0, -1, -1]]),
+             market_owner=np.array([[0, 1, 1]]), t_mass=np.array([10., 120.]),
+             towns=np.array([[0, 0], [0, 2]]), density=np.array([[10., 100., 20.]]),
+             cell_km=1., names=np.array(['Named claim']), kinds=np.array(['capital', 'unmarked town']))
+    monkeypatch.setattr(add_market_views, 'source_layers', lambda: {'land': np.ones((9, 18), bool)})
+
+    result = add_market_views.render_views(tmp_path, cache)
+
+    assert result['variants'] == 4
+    assert (data / 'reach_market_claims.webp').is_file()
+    with (data / 'market_hinterlands.csv').open() as stream:
+        rows = list(csv.DictReader(stream))
+    assert [row['named_claim'] for row in rows] == ['Named claim', '']
+    assert [float(row['people_from_outside_named_claims']) for row in rows] == [0., 120.]

@@ -15,7 +15,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "scripts")]
 from add_corrected_climate import layer_files, relocate
-from add_market_views import render_views
+from add_market_views import MARKET_CLAIMS, market_claim_classes, render_views
 from local_benchmark_protocol import file_hash, write_json
 from polity.export import export
 from rotclimate.river_network import identity, require_harvest_network
@@ -39,6 +39,33 @@ def input_receipt(stage):
     return data, meta, receipt
 
 
+def inventory_source(stage, receipt):
+    if "settlement_inventory" not in receipt:
+        return None, None
+    directory = stage / "output/generated_river_settlements"
+    manifest = load(stage / "settlement_inventory_receipt.json")
+    if (manifest["atlas_sha256"] != receipt["combined_atlas_sha256"]
+            or manifest["river_network"] != receipt["generated_river_network"]
+            or set(manifest["climates"]) != set(MODES)):
+        raise ValueError("The town inventory uses a different staged atlas or river network")
+    for mode, packet in manifest["climates"].items():
+        if packet["atlas_artifacts"] != receipt["settlement_inventory"][mode]:
+            raise ValueError(f"{mode} has conflicting settlement inventory manifests")
+        for name, checksum in packet["atlas_artifacts"].items():
+            if file_hash(stage / "atlases/earth_fit/data" / name) != checksum:
+                raise ValueError(f"{mode} settlement atlas differs from its receipt: {name}")
+        for name, checksum in packet["outputs"].items():
+            if file_hash(directory / name) != checksum:
+                raise ValueError(f"{mode} settlement inventory differs from its receipt: {name}")
+    return directory, manifest
+
+
+def inventory_identity(manifest, mode):
+    if manifest is not None:
+        return {key: manifest["climates"][mode]["outputs"][f"placed_{mode}_{key}"]
+                for key in ("sites.json", "fields.npz")}
+
+
 def prepare_mode(stage, work, mode):
     source, meta, receipt = input_receipt(stage)
     data = work / mode / "data"
@@ -59,16 +86,21 @@ def prepare_mode(stage, work, mode):
     require_harvest_network(original, scratch_meta)
     source_identity = dict(mode=mode, files=inputs, stage_atlas_sha256=receipt["combined_atlas_sha256"],
                            river_network=receipt["generated_river_network"], harvest=scratch_meta["harvest"])
+    directory, manifest = inventory_source(stage, receipt)
+    if directory is not None:
+        source_identity["settlement_inventory"] = inventory_identity(manifest, mode)
     bookmark = data.parent / "inputs.json"
     data.mkdir(parents=True, exist_ok=True)
     if bookmark.exists() and load(bookmark) != source_identity:
         raise ValueError(f"Staging inputs for {mode} changed. Use a fresh work folder.")
     for name in INPUTS:
         shutil.copyfile(original / name, data / name)
+    if directory is not None:
+        shutil.copyfile(directory / f"placed_{mode}_sites.json", data / "routing_sites.json")
     shutil.copyfile(source / "winds12.npz", data / "winds12.npz")
     write_json(data / "atlas.json", scratch_meta)
     write_json(bookmark, source_identity)
-    return data.parent
+    return data.parent, directory
 
 
 def verify_mode(atlas, output):
@@ -80,14 +112,18 @@ def verify_mode(atlas, output):
     reach = meta["reach"]
     if reach["river_network"] != recorded["river_network"] or reach["trade"]["model"] != "inbound-directed":
         raise ValueError("Expected generated rivers and an inbound-directed build")
+    inventory = recorded.get("settlement_inventory")
+    all_land = reach["trade"].get("population_scope") == "all_land"
+    if all_land != bool(inventory):
+        raise ValueError("The trade population scope has to match the staged town inventory")
     path = output / "polity_map" / f"{atlas.name}.npz"
     with np.load(path, allow_pickle=False) as cache:
         land, claim = cache["land"], cache["claim"]
         owner, mass, density = cache["market_owner"], cache["t_mass"], cache["density"]
-        eligible = land & (claim >= 0)
+        eligible = land if all_land else land & (claim >= 0)
         people = np.where(eligible, density, 0.) * float(cache["cell_km"]) ** 2
-        # The routing grid keeps the nearest reachable node outside claimed
-        # land too. Only eligible, claimed land contributes market population.
+        # The routing grid assigns the nearest reachable town. Only the
+        # declared population scope contributes market weight.
         if np.any((owner < -1) | (owner >= len(mass))):
             raise ValueError("Trade grid contains an invalid market index")
         expected = np.bincount(owner[eligible & (owner >= 0)], weights=people[eligible & (owner >= 0)],
@@ -101,22 +137,57 @@ def verify_mode(atlas, output):
         summary = dict(town_nodes=len(mass), eligible_people=float(people.sum()),
                        assigned_people=float(mass.sum()), unassigned_people=unassigned,
                        routed_entries=len(flow))
+        if inventory:
+            routing_sites = data / "routing_sites.json"
+            if file_hash(routing_sites) != inventory["sites.json"]:
+                raise ValueError("Routing town records differ from the staged inventory")
+            roster = load(routing_sites)["sites"]
+            by_coord = {(s["row"], s["column"]): s for s in roster}
+            positions = [tuple(row) for row in cache["towns"]]
+            if (len(by_coord) != len(roster) or set(positions) != by_coord.keys()
+                    or len(positions) != len(roster)):
+                raise ValueError("Reach and markets must use exactly the staged town coordinates")
+            np.testing.assert_array_equal(cache["kinds"] != "unmarked town", [by_coord[p]["marked"] for p in positions])
+            market_claim = claim[tuple(cache["towns"].T)]
+            outside = market_claim < 0
+            unaffiliated = np.array([by_coord[p]["actor_index"] < 0 for p in positions])
+            outside_proposed = outside & (cache["kinds"] == "unmarked town")
+            if np.any(outside_proposed & ~unaffiliated):
+                raise ValueError("A proposed market outside named claims acquired a political affiliation")
+            classes = market_claim_classes(claim, market_claim, owner, (people > 0) & (owner >= 0))
+            people_by_class = np.bincount(classes[land], weights=people[land], minlength=len(MARKET_CLAIMS))
+            np.testing.assert_allclose(people_by_class[-1], unassigned, rtol=2e-12, atol=1e-6)
+            summary.update(outside_proposed_markets=int(outside_proposed.sum()),
+                           outside_proposed_markets_with_people=int((outside_proposed & (mass > 0)).sum()),
+                           people_served_by_outside_proposed_markets=float(mass[outside_proposed].sum()),
+                           population_outside_claims=float(people[claim < 0].sum()),
+                           market_claim_populations={label: float(p) for (_, label), p in
+                                                     zip(MARKET_CLAIMS, people_by_class)})
     trade = next(layer for layer in meta["layers"] if layer["id"] == "reach_trade")
-    if {view["value"] for view in trade["variants"]["options"]} != {"routes", "markets", "market_people"}:
-        raise ValueError("The completed export must include all three market views")
+    expected_views = {"routes", "markets", "market_people"}
+    if all_land:
+        expected_views.add("market_claims")
+    if {view["value"] for view in trade["variants"]["options"]} != expected_views:
+        raise ValueError("The completed export must include all market views for its population scope")
     for layer in meta["layers"]:
         for file in layer_files(layer):
             if not (data / file).is_file():
                 raise ValueError(f"Missing political layer file {file}")
-    return dict(inputs=recorded, reach=reach, summary=summary, cache_sha256=file_hash(path),
-                layer_sha256={file: file_hash(data / file) for layer in meta["layers"] for file in layer_files(layer)})
+    result = dict(inputs=recorded, reach=reach, summary=summary, cache_sha256=file_hash(path),
+                  layer_sha256={file: file_hash(data / file) for layer in meta["layers"] for file in layer_files(layer)})
+    if inventory:
+        result["vector_sha256"] = {file.name: file_hash(file) for file in sorted((data / "vectors").iterdir())}
+    return result
 
 
 def build_mode(stage, work, mode):
-    atlas = prepare_mode(stage, work, mode)
+    atlas, directory = prepare_mode(stage, work, mode)
     output = work / "output"
     print(f"Building {mode} political reach and directed trade", flush=True)
-    export(atlas, output=output)
+    if directory is not None:
+        from polity.release3_placement import install
+        install(directory)
+    export(atlas, output=output, all_land_trade=directory is not None)
     render_views(atlas, output / "polity_map" / f"{mode}.npz")
     seal_mode(atlas, output)
 
@@ -169,11 +240,26 @@ def table_hashes(data, cache_path):
         np.testing.assert_array_equal([int(row["market_id"]) for row in rows], np.arange(len(cache["t_mass"])) + 1)
         np.testing.assert_array_equal([(int(row["row"]), int(row["col"])) for row in rows], cache["towns"])
         np.testing.assert_array_equal([float(row["inbound_catchment_people"]) for row in rows], cache["t_mass"])
+        if "named_claim" in rows[0]:
+            claim = cache["claim"]
+            market_claim = claim[tuple(cache["towns"].T)]
+            names = cache["names"]
+            np.testing.assert_array_equal([row["named_claim"] for row in rows],
+                                          [names[i] if i >= 0 else "" for i in market_claim])
+            np.testing.assert_array_equal([int(row["marked"]) for row in rows], cache["kinds"] != "unmarked town")
+            owner = cache["market_owner"]
+            outside = cache["land"] & (claim < 0) & (owner >= 0)
+            outside_people = cache["density"][outside] * float(cache["cell_km"]) ** 2
+            expected = np.bincount(owner[outside], weights=outside_people, minlength=len(rows))
+            np.testing.assert_array_equal([float(row["people_from_outside_named_claims"]) for row in rows], expected)
     return {name: file_hash(data / name) for name in TABLES.values()}
 
 
 def add_layers(stage, target, work, farm_site=None):
     source, meta, receipt = input_receipt(stage)
+    _, inventory = inventory_source(stage, receipt)
+    if inventory and farm_site is not None:
+        raise ValueError("The settlement stage already includes its verified cereal work inputs")
     receipts = {}
     for mode in MODES:
         atlas = work / mode
@@ -182,6 +268,7 @@ def add_layers(stage, target, work, farm_site=None):
         result = verify_mode(atlas, work / "output")
         if (result != load(atlas / "reach_receipt.json")
                 or result["inputs"]["stage_atlas_sha256"] != receipt["combined_atlas_sha256"]
+                or result["inputs"].get("settlement_inventory") != inventory_identity(inventory, mode)
                 or result["inputs"]["files"]["winds12.npz"] != file_hash(source / "winds12.npz")):
             raise ValueError(f"{mode} political build differs from its stage inputs or receipt")
         receipts[mode] = result
@@ -202,7 +289,9 @@ def add_layers(stage, target, work, farm_site=None):
         political_cache = work / "output/polity_map" / f"{mode}.npz"
         result["tables_sha256"] = table_hashes(folder, political_cache)
         shutil.copytree(origin / "vectors", folder / "vectors", dirs_exist_ok=True)
-        selected["layers"] = [layer for layer in selected["layers"] if layer["group"] != "Political reach"]
+        selected["layers"] = [layer for layer in selected["layers"] if not layer["id"].startswith("reach_")]
+        if inventory:
+            update_inventory_labels(reach_layers, selected["layers"])
         selected["layers"] += [relocate(layer) if corrected else layer for layer in reach_layers]
         selected["reach"] = result["reach"]
     catalog = data / "atlas.json"
@@ -212,6 +301,11 @@ def add_layers(stage, target, work, farm_site=None):
     before = ("foraging, pasture and language layers. Political and administrative maps are pending a release rebuild.")
     after = ("foraging, pasture and language layers, plus political reach and trade under the base town placement model. "
              "Supply-supported settlement and administrative layers are pending a release rebuild.")
+    if inventory:
+        before = ("The staged Release 3 inventory places towns across all eligible land. "
+                  "Existing reach and trade views use the earlier town inventory. Supply-supported reach and administration are pending.")
+        after = ("Settlement, transport, political reach and trade use the same staged Release 3 town positions. "
+                 "Market hinterlands include inhabited land beyond named claims. Supply-supported reach and administration are pending.")
     if html.count(before) != 1:
         raise ValueError("Unexpected heading in the staging atlas")
     page.write_text(html.replace(before, after, 1))
@@ -222,14 +316,50 @@ def add_layers(stage, target, work, farm_site=None):
     receipt["political_reach"] = receipts
     write_json(target / "stage_receipt.json", receipt)
     result = dict(
-        status="base_political_reach_and_directed_trade_staged",
+        status="release3_political_reach_and_directed_trade_staged" if inventory
+        else "base_political_reach_and_directed_trade_staged",
         atlas_sha256=receipt["combined_atlas_sha256"], river_network=receipt["generated_river_network"],
         sources_sha256={str(path.relative_to(ROOT)): file_hash(path) for path in
-                        [Path(__file__), ROOT / "output/herders_20261120/v2_dev.json", *sorted((ROOT / "polity").glob("*.py"))]},
+                        [Path(__file__), ROOT / "scripts/add_market_views.py", ROOT / "output/herders_20261120/v2_dev.json",
+                         *sorted((ROOT / "polity").glob("*.py"))]},
         packets=receipts)
+    if inventory:
+        result["settlement_inventory_sha256"] = file_hash(stage / "settlement_inventory_receipt.json")
+        report = "GENERATED_RIVER_MARKETS_AND_CLAIMS_20261203.md"
+        shutil.copyfile(ROOT / "reports" / report, target / "reports" / report)
     if farm_site is not None:
         result["cereal_work"] = receipt["cereal_work"]
     write_json(target / "reach_stage_receipt.json", result)
+
+
+def update_inventory_labels(reach_layers, other_layers):
+    layers = {layer["id"]: layer for layer in reach_layers}
+    for key, label in (("reach_control", "Access to roads and towns"),
+                       ("reach_control_winter", "Access in the hardest month"),
+                       ("reach_months", "Months within a day of roads and towns")):
+        layer = layers[key]
+        layer["label"] = label
+        layer["unit"] = layer["unit"].replace("control", "access")
+        layer["note"] = (
+            "This travel measure includes unaffiliated towns. Use De facto and de jure for the model of named state holdings. "
+            "The access score uses exp(−effective travel days), with adjustments for the rank of the destination "
+            "and local relief. The annual view averages access across the twelve months. "
+            "The hardest-month option uses each cell’s least accessible month. "
+            "A day of travel corresponds to about 37% access."
+        )
+    layers["reach_towns"]["note"] = (
+        "The verified Release 3 town inventory supplies the proposed positions. The 800 km heartland "
+        "placement rule was tested in Han China and Roman regions. The generated freshwater network and "
+        "modeled countryside density inform placement across eligible land. Minor roads join neighbouring "
+        "places by the cheapest modeled walking routes. Ports lie within two cells of the water."
+    )
+    for layer in other_layers:
+        if layer["id"] == "settlement_release3_inventory":
+            stale = "Trade, political reach and administration still need the new inventory for their downstream rebuild."
+            current = "Trade and base political reach use these town positions. Supply-supported reach and administration are pending."
+            layer["note"] = layer["note"].replace(stale, current)
+            for view in layer["variants"]["options"]:
+                view["note"] = view["note"].replace(stale, current)
 
 
 def combine(stage, work, output, farm_site=None):

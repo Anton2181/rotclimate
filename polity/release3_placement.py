@@ -18,19 +18,19 @@ import os
 OUT = ROOT / os.environ.get('ROTCLIMATE_RELEASE3_DIR', 'output/settlement_release3_20261113')   # override: a staged release (chain build)
 
 
-def _load():
+def _load(directory):
     known = []
     for mode in ('raw', 'corrected'):
-        with np.load(OUT / f'placed_{mode}_fields.npz') as f:
+        with np.load(directory / f'placed_{mode}_fields.npz') as f:
             density = f['density'].copy(); marked = {tuple(int(v) for v in m) for m in f['marked_cells']}
-        sites = json.loads((OUT / f'placed_{mode}_sites.json').read_text())['sites']
+        sites = json.loads((directory / f'placed_{mode}_sites.json').read_text())['sites']
         towns = [(s['row'], s['column']) for s in sites if not s['marked']]
         known.append((mode, density, marked, towns))
     return known
 
 
-def install():
-    known = _load(); used = []
+def install(directory=OUT):
+    known = _load(Path(directory)); used = []
 
     def place_towns(density, land, water_km, road, elev, cell_km, marked, allowed=None, **_):
         land = np.asarray(land, bool); given = np.where(land, np.asarray(density, float), 0.0)
