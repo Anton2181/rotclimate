@@ -70,6 +70,7 @@
     pop_density: ["scenario", T.population], pop_pressure: ["scenario", T.population], pop_headroom: ["scenario", T.population],
     pop_shift: ["diagnostic", T.popDiag], pop_travel: ["diagnostic", T.popDiag], pop_attraction: ["diagnostic", T.popDiag],
     forage_density: ["earth", T.forage], forage_fish: ["earth", T.forage],
+    forage_density_variability: ["diagnostic", "Variation in modeled annual density under repeated inputs. Earth tests scored density and diet, while this diagnostic describes numerical behavior within a run."],
     forage_effort: ["partial", T.forageDerived], forage_shortfall: ["partial", T.forageDerived],
     forage_carnivory: ["partial", T.forageDerived], forage_lifeway: ["partial", T.forageDerived], forage_moves: ["partial", T.forageDerived],
     reach_control: ["partial", T.reach], reach_control_winter: ["partial", T.reach], reach_months: ["partial", T.reach],
