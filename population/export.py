@@ -9,6 +9,7 @@ from PIL import Image
 from scipy import ndimage as ndi
 from harvest.export import climate_arrays,geometry,color_image,RAMPS,physical_metadata,people_bounds,tiers
 from .models import allocate,market_access,attraction_fields
+from .heartland_regions import BLIND, MODE as REGIONAL_MODE, regional_layer
 
 ROOT=Path(__file__).resolve().parents[1]
 DEFINITIONS=[
@@ -60,14 +61,17 @@ def export(atlas):
     sources=['population/models.py','population/export.py','atlas/population.js','data/population_model.json',
              'harvest/export.py','rotclimate/geography.py','rotclimate/river_network.py',
              'data/source/elevation.png','data/source/rivers.png','data/source/original/rivers.png']
+    sources+=['population/heartland_regions.py','harvest/models.py','data/lore_cores.json',str(BLIND.relative_to(ROOT))]
     inputs=dict(climate_sha256=sha(data/'atlas.bin'),harvest_sha256=sha(data/'harvest.bin'),
                 harvest_metadata_sha256=sha(data/'harvest.json'),physical_metadata=physical_metadata(meta),places=meta['places'],
                 sources={p:sha(ROOT/p) for p in sources})
     fingerprint=hashlib.sha256(json.dumps(inputs,sort_keys=True).encode()).hexdigest()
     if (data/'population.json').exists():
         previous=json.loads((data/'population.json').read_text())
-        if previous.get('fingerprint')==fingerprint and meta.get('population',{}).get('fingerprint')==fingerprint:
-            if all((data/p).exists() for p in ['population.bin','population_model.json','population_provinces.csv']+
+        if (previous.get('fingerprint')==fingerprint and meta.get('population',{}).get('fingerprint')==fingerprint
+                and any(layer['id']==REGIONAL_MODE for layer in meta['layers'])):
+            if all((data/p).exists() for p in ['population.bin','population_model.json','population_provinces.csv',
+                                             f'{REGIONAL_MODE}.webp',f'{REGIONAL_MODE}.csv']+
                    ['pop_'+d[0]+'.webp' for d in DEFINITIONS]):
                 shutil.copy(ROOT/'atlas/population.js',atlas/'population.js')
                 print('Population export already matches '+str(atlas),flush=True);return
@@ -136,7 +140,8 @@ def export(atlas):
             if not fields['area'][mask].sum():continue
             writer.writerow([name,float(fields['area'][mask].sum()),float(people[mask].sum()),
                              float((fields['capacity'][mask].astype(float)*fields['area'][mask]).sum())])
-    meta['layers']=[l for l in meta['layers'] if not l['id'].startswith('pop_')]+layers
+    regional=regional_layer(data,meta,fields['area'],hf,arrays,hm['summary']['population']['endemic']['central'])
+    meta['layers']=[l for l in meta['layers'] if not l['id'].startswith('pop_') and l['id']!=REGIONAL_MODE]+layers+[regional]
     meta['population']=dict(metadata='population.json',binary='population.bin',fingerprint=fingerprint)
     (data/'atlas.json').write_text(json.dumps(meta,ensure_ascii=False))
     shutil.copy(ROOT/'atlas/population.js',atlas/'population.js')

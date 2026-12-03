@@ -88,6 +88,8 @@ def relocate(layer):
     L = json.loads(json.dumps(layer))
     pre = lambda f: 'corrected/' + f
     L['file'] = pre(L['file'])
+    if L.get('download'):
+        L['download'] = pre(L['download'])
     if L.get('frames'):
         L['frames'] = [pre(f) for f in L['frames']]
     if 'scenario_files' in L:
@@ -105,8 +107,10 @@ def relocate(layer):
 
 
 def layer_files(layer):
-    """Every file a layer's images use (frames, tiers, scenarios, variants)."""
+    """Every image or download used by a layer."""
     files = [layer['file']]
+    if layer.get('download'):
+        files.append(layer['download'])
     files += list(layer.get('frames') or [])
     files += list(layer.get('scenario_files', {}).values())
     tiers = layer.get('tiers')
