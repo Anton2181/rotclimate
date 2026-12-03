@@ -1,0 +1,28 @@
+{
+  "source": {
+    "url": "https://raw.githubusercontent.com/Seshat-Global-History-Databank/build_polaris_dataset/55ca5fbc2b563ddbbc1a3413071d4bd243d0a5fa/Polaris2026.xlsx",
+    "sha256": "cf60c9f76eeda6db545521831a9201e65c64d2b74d4aeb55445cd2b564456c41",
+    "codebook": "https://seshatdatabank.info/sites/g/files/vzsiac1631/files/seshatdatabank/documents/media/code-book-4.20.2021.pdf",
+    "codebook_sha256": "31442ad457955c768a67a5eb4675f8e4cbf23616dcc1f1fc1cfabae05482601d"
+  },
+  "chronology": "Within each named polity, count complete and usable explicit dated road and administrative records. Compare nonoverlapping absent-to-present road windows with below-to-at-or-above administrative threshold windows. Never infer date order from a parent scope or a first surviving positive record.",
+  "targets": [4, 3],
+  "comparison": "Same-polity comparison; one row with a clean value per variable and a common overlapping scope. Explicit dates are kept where present, and the project's documented parent-scope adapter can extend a singleton undated record. Numeric outcome bounds must agree on the side of the threshold.",
+  "road_cohorts": {
+    "direct": {"A": 0, "P": 1},
+    "include_inferred": {"A": 0, "P": 1, "IA": 0, "IP": 1}
+  },
+  "predictor_bounds": ["lower", "upper"],
+  "baseline": ["log_population_of_largest_settlement", "settlement_hierarchy"],
+  "added_predictor": "road",
+  "fit": "Same rows for all models within a cohort; unit ridge on standardized slopes with an unpenalized intercept, the same method used by the earlier D-PLACE study. Scale on training data only. Train once with each macroregion left out. Score log loss and Brier loss with equal weighting of regions and provide pooled scores.",
+  "macroregions": {
+    "Africa": ["Central Africa", "East Africa", "Maghreb", "Northeast Africa", "Sahel", "Southern Africa", "West Africa"],
+    "Europe": ["Central Europe", "Eastern Europe", "Northern Europe", "Pontic-Caspian", "Southeastern Europe", "Southern Europe", "Western Europe"],
+    "West and Central Asia": ["Afghanistan", "Anatolia-Caucasus", "Arabia", "Iran", "Levant", "Mesopotamia", "Turkestan"],
+    "South Asia": ["Eastern South Asia", "North India", "Pakistan", "Southern India", "Sri Lanka"],
+    "East Asia and Pacific": ["Mainland Southeast Asia", "Maritime Southeast Asia", "Mongolia", "New Guinea", "North China", "Northeast Asia", "Polynesia", "Siberia", "South China"],
+    "Americas": ["Amazonia", "Andes", "Caribbean", "East Coast", "Mexico", "Mississippi Basin", "Western North America"]
+  },
+  "public_artifacts": "Code and aggregate tables and figure only. Keep the upstream workbook and polity-level extracts outside the repository."
+}
