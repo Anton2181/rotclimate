@@ -519,6 +519,15 @@ async function checkViewport(browser, base, receipt, width) {
         legend: /including large lakes/, mapCount: 3, csvName: 'fish_shoreline.csv', expectedRows: record.land_cells,
       });
     }
+    if (receipt.lake_harvest) {
+      const harvest = JSON.parse(await fs.readFile(path.join(root, 'lake_harvest_receipt.json'), 'utf8'));
+      const record = harvest.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id: 'lake_harvest', directory: 'lake_harvest', initial: 'finland',
+        legend: /Each allocated kilogram is counted once/, mapCount: 3,
+        csvName: 'lake_harvest.csv', expectedRows: record.land_cells,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -543,6 +552,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.standing_winter_forage) console.log(width + 'px: all six standing winter forage scenarios verified');
   if (receipt.seasonal_town_contact) console.log(width + 'px: all three seasonal town contact maps verified');
   if (receipt.fish_shoreline_sensitivity) console.log(width + 'px: all three fish shoreline input maps verified');
+  if (receipt.lake_harvest) console.log(width + 'px: all three lake harvest maps verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
