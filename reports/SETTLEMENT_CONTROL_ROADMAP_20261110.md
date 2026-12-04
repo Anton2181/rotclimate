@@ -909,6 +909,82 @@ All release1–4/S1–S5 empirical/resource/mobile obligations above remain open
 calendar publication does not complete dated size/occupation/provider evidence,
 prospective transfer,complete diets/household/draft work or daily provisioning.
 
+**Merged parallel line, 12 November.** While steps 4–13 ran on
+`claude/friendly-turing-43ygeu`, a second session worked on
+`claude/project-continuation-a484h1` from the same parent (2179335e). Both lines
+are now merged on `claude/project-continuation-a484h1`. Its steps, each declared
+before outputs:
+
+14. **Completed city-key join** (94e7266c, 79bb070f): pinned Hanson 2016 workbook
+    recovered from the older OxREP host with identical SHA-256; all 50 housing
+    samples joined by author key; 7 extents differ from the catalogue, 4 places
+    ended before AD150, 44 have no recorded end; smaller samples report denser
+    housing. Zero AD150 labels. See SETTLEMENT_SIZE_IDENTITY_20261112.md.
+15. **Completed size-shape diagnostic** (e52e6d89): 862 measured AD150 catalogue
+    areas under three density scenarios against the eight original coupled
+    scenarios. Allocator more equal than every reference at all tail levels
+    (Gini 0.35–0.37 against 0.48–0.88; largest town 8 times the median against
+    58–436). Requests before the finite budget are flatter still. See
+    SETTLEMENT_SIZE_SHAPE_20261112.md.
+16. **Completed two-day market-hierarchy test** (f17deb2a): lower towns pass a
+    share of residents and collected grain to the largest same-actor town inside
+    the cached two-day year-round footprint. Only 31 of 1053 corrected and 39 of
+    1034 raw towns have such a parent; Gini moves 0.35→0.36 and 0.37→0.38. Inert.
+17. **Completed and published longer-leg test** (2b2fea71): same mechanism
+    with 6- and 12-day year-round legs on the seasonal transport graph and grain
+    retention 0.95 per travel day. Eight scenarios independently reviewed. At a
+    50% share the Gini is 0.60 (6 days) and 0.65–0.66 (12 days) and both tail
+    checks sit inside the Roman reference band in both climates; at 25% the
+    result is mixed. Costs: 889→657/597 corrected cohorts, total residents
+    419,264→415,045/403,950, area-weighted reach 6.38→5.26/4.84 bins. These use
+    the ORIGINAL coupled parents of 061e6ef8, not the later threshold-seeded
+    dispatch versions. All 12 cases (steps 16–17) are published as a separate
+    optional atlas family (data/settlement_market.json; 24 map options, exact
+    audit downloads), with report SETTLEMENT_HIERARCHY_20261112.md, two figures
+    and an evidence panel. 220 existing atlas data files verified unchanged.
+18. **Next on this line, each with its own prior declaration:** (a) re-run the
+    forwarding on the threshold-seeded dispatch parents so collection work also
+    limits forwarded grain; (b) test whether larger centres should carry larger
+    or additional cohorts, which decides whether hierarchy must cost reach
+    (S3). No share or range is calibrated. Known page issue, not from this
+    line: the default Settlements view scrolls sideways at 344 and 390 px.
+
+19. **Completed and published cohort-protected forwarding** (declaration 8e798f32;
+    owner's chosen next test). A cohort-capable town keeps 150 residents (the
+    existing cohort plus civilian minimum) and forwards from the rest. Larger
+    cohorts living at a centre were not tested because the binary source rule
+    gives them no effect on reach. Eight cases: 6/12-day legs, 50% share, two
+    rules, both climates. Flat share capped at the floor, 6 days, corrected:
+    888 of 889 sources staffed (657 under the plain flat share), reach 6.38 of
+    6.38 bins, largest town 10,625, Gini 0.57, 6 of 6 shape checks inside the
+    band; raw 865 sources against 861 base. Share-of-excess rule: sources kept
+    but Gini 0.47–0.50 and 4–5 of 6 checks. Twelve-day legs keep 867/833
+    sources; the rest is grain lost on long legs. Draws equal the published
+    flat-share cases; a zero floor reproduces them exactly. Independent
+    recursion-based review, 16-file byte replay, 17 unit tests; the market
+    family now has 10 cases per climate (40 map options). See
+    SETTLEMENT_COHORT_FORWARDING_20261112.md. No rule is calibrated or adopted.
+20. **Next on this line (declare first, after the other line's continuous
+    collection calendar):** re-run forwarding on the dispatch-limited,
+    continuous-inventory parents so collection work and worker calendars
+    constrain forwarded grain.
+
+21. **Default Settlements map changed by owner decision** (decision record
+    62ef5706, committed first). The Earth atlas Settlements layer now opens on
+    market6_50_capped (cohort-kept forwarding, 6-day legs, 50%), shown as a
+    scenario: development-fitted, not prospectively validated. This overrides,
+    for this one layer, the rule that defaults change only on qualified
+    evidence; the rule stands otherwise. Previous default joint365 remains in
+    the core view; Supply-supported reach keeps control v2.1; a missing market
+    packet falls back to joint365; no data file modified. Against the previous
+    default (corrected): town residents 812,546 to 415,045 and staffed sources
+    1,011 to 888, because residents now come out of a finite population;
+    largest town 2,804 to 10,625. Release 4 is therefore PARTLY met for
+    settlements, without calibration. See SETTLEMENT_DEFAULT_20261112.md.
+    Six older browser checks now request joint365 explicitly in the URL
+    (edited, not run here). Revisit after forwarding on dispatch-limited
+    parents or when qualified size or transfer evidence exists.
+
 ### Whole-plan review log
 
 |Completed step|Whole-plan reassessment|Expansion / next action|
@@ -942,13 +1018,22 @@ prospective transfer,complete diets/household/draft work or daily provisioning.
 |Fixed-staff civilian meal bounds,12 November,declarationed6ae653|All16 matched cases and every scored provider retained;staff-only demand feasible throughout. Civilian meal-equivalent reductions463.824–627.013 percase close the numeric destination gap with original physical stores;source work/exports remain frozen. Independent scalar endpoints/separate brackets,fresh3files,all outcomes/twofigures published. Entire release1–4/S1–S5/allactor/mobile scope reviewed;no resident-map or empirical adoption|Declare continuous destination food inside full resident/source/field-work/dispatch feedback. New maps additionally require new jobs/coherentyears/return-phase food. Keep dated size/occupation/provider roles,prospective transfer,source timing,crew ration/location,complete diets/work andmobile/nonstate/unaffiliated resources open;pushandCONTINUE|
 |Continuous destination resident feedback,12 November,declarationaacf2ddb|Allfour old/four new rows and144actor/8348provider comparisons retained. Finite source/rural/field/crop/export/dispatch/staff ledger recomputed everytrial;164.036–721.505 fewer town residents,one source fewer each300h case. Independentphysical/continuousstock/threshold/ceil/export review and11freshfiles pass. Entire release1–4/S1–S5/allactor/mobile scope reviewed;no newmaps/default/empirical adoption|Freeze NEWcollector calendars and planned/packed/return food comparison,retaining partial-delivery providers and separating omissions fromphase. Keep newvisit jobs/calendar/food gate and datedsize/occupation/provider evidence,transfer,source timing,rations/location,complete diets/work,mobile/nonstate/unaffiliated resources open;pushCONTINUE|
 |NEW collector calendars and food,12 November,declaration4b42b703|Everyactiveprovider retained inall12 A/B/Crows;independent10.82Mpacked/31767missing IDs,3.87Mworker-bins/9684foods/216actors;63freshoutputs andall56archive/12522provider exports pass. Caggregate foodgaps shrinkwhilemoreindividualfoodchecks fail;6Cfoodpass entrieslackmandatorywork. Entire release1–4/S1–S5/allactor/mobile scope reviewed;no newmaps/defaultadoption|Freeze NEWreservedpointjobs,two fulljoborders andONEwholeprovider-year requiringOWNfood+12mandatorybins. Preserveeverybaseline BOTHqualifiedtask andoriginalfundedjobs;optionalpointmaps needallchecks. Keepdatedoccupation/size/providerroles,transfer,source timing,ration/location,complete diets/work andmobile/nonstate/unaffiliated scope open;pushCONTINUE|
+|City workbook recovery and key join, 12 November (94e7266c, 79bb070f; merged line)|Identity dependency closed: 50 of 50 joined, independent raw-XML review, 600-field CSV cross-check and byte replay pass. Extents conflict for 7, 4 places predate AD150, sample selection visible. Release 2 open|Catalogue available again: declare catalogue-area comparison before scores|
+|Size-shape diagnostic, 12 November (e52e6d89; merged line)|First size result, and negative: no original coupled scenario produces large centres; flatness is in catchment budgets and requests. 63 Roman sets, 378 resampling ranges and 78 allocator sets recomputed|Declare one hierarchy mechanism at a time against the same metrics; no transfer-share tuning|
+|Market-hierarchy tests, 12 November (f17deb2a, 2b2fea71; merged line)|Two-day links are nearly inert; 6- and 12-day legs with distance-scaled loss reach the Roman relative band at a 50% share, at a visible cost in cohorts, residents and reach. 12 cases independently reviewed for links, chains, people, grain, cohorts and metrics; reach masks rebuilt by a second implementation|Published as 24 optional map options with report, figures and panel; next a declared re-run on the threshold-seeded dispatch parents and a cohort-scaling test|
+|Branch merge, 12 November|Both 12 November lines combined without dropping either; evidence page, registry and release manifest regenerated; whole release 1–4 / S1–S5 queue reviewed across both lines|Finish the pending calendar publication (step 13) and the hierarchy maps (step 17)|
+|Second branch merge, 12 November (late)|friendly-turing advanced to 4b42b703 (worker-calendar publication, joint job orders, provider-year visit maps, destination timing, meal bounds, continuous destination replans) while this line published the market-hierarchy maps. Merged again without dropping either; the other line's calendar publication replaces this line's duplicate; map scripts carry both new families. Whole release 1–4 / S1–S5 queue reviewed across both lines|Finish and publish the cohort-protected forwarding test (step 19); the other line continues with its declared continuous collection calendar|
+|Cohort-protected forwarding, 12 November (8e798f32)|Hierarchy does not have to cost reach within this ledger: with the cohort kept, sources and reach return to the no-forwarding level and the 6-day case keeps all six shape checks. 8 cases reviewed by recursion from the roots; reach for all 20 hierarchy cases rebuilt by the dense implementation; 40 atlas options checked. Release 2 still has no calibrated size model; release 3/4 and S1c–S5 unchanged and reviewed|Re-run on the other line's dispatch-limited parents under a new declaration; absolute sizes, occupancy, transfer, diets, S5 remain open|
+|Default Settlements map adopted by owner decision, 12 November (62ef5706)|Release 4 gains a new default for one layer on an explicitly development-fitted basis; release 2 remains uncalibrated (failed transfer, no dated sizes) and release 3 partial. Reach default, all packets and all other layers unchanged; fallback and previous default checked in the browser. Whole S1–S5 queue reviewed|Re-run forwarding on dispatch-limited parents and reconsider the default; seek a transfer region and dated size evidence|
 
 ## Working rules
 
 * Every milestone records code, Earth data exposure, results, limitations, adoption
   decision, atlas consequences, and the next unfinished task. Commit and push
-  milestones to the single maintained/default branch, `claude/friendly-turing-43ygeu`
-  (owner consolidation request,11 November2026). A failed experiment does not complete
+  milestones to the branch your session can push. Two sessions are active:
+  `claude/friendly-turing-43ygeu` (local sessions) and `claude/project-continuation-a484h1`
+  (cloud session, which merges friendly-turing in at every resumption and so
+  contains both lines). Fetch and merge the other branch before starting work. A failed experiment does not complete
   its parent stage or cancel later stages.
 * Follow the dependency chain: environment → occupancy and land use → settlements
   → shared people/food allocation → institutions and transport → differentiated
@@ -1492,3 +1577,11 @@ ignored cache. This restores access,not measurement/phase qualification. No join
 new labels,fits,scores or atlas adoption. Next agent should execute this declared
 source audit,then the empirical milestone2 calibration path. Later food/staff/
 loss-aware-reserve work remains parked.
+12 November, merged line: the pinned Hanson (2016) workbook is recovered and all
+50 housing samples join it by author key; this settles place identity and
+qualifies no resident size. A declared scale-free comparison then showed the
+original coupled allocator has no large centres, and two declared mechanism
+tests showed that forwarding along two-day links is inert while 6- and 12-day
+market legs can reach the Roman relative band at a 50% share, at a cost in
+cohorts and reach. None of this is calibrated or adopted. See the merged-line
+steps 14–18 in the live review.

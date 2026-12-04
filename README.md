@@ -16,7 +16,7 @@ The launcher identifies the **actually served atlas snapshot** from
 not relabel older maps. Normal atlas publication includes matching Earth
 corrections and every climate, farming, population, foraging, trade and language
 export before browser/portable checks and the push to the maintained branch,
-`claude/friendly-turing-43ygeu` (the repository's default branch). The two former publication branches were
+`claude/project-continuation-a484h1` (maintained since 12 November 2026; the earlier default was `claude/friendly-turing-43ygeu`). The two former publication branches were
 consolidated on 11 November 2026; historical experiment records retain their
 original branch names for provenance.
 
@@ -32,6 +32,12 @@ plans and saved checkpoints. It reports actual process presence, rather than
 calling an old running marker live. Re-run after a workspace shutdown; no job
 continues while its machine is stopped. This is separate from the normal
 Windows atlas launcher described below. Current job details: [handoff](HANDOFF.md).
+
+**Default Settlements map (12 November 2026).** The Earth atlas opens its
+Settlements layer on the cohort-kept market-hierarchy scenario by owner
+decision. It is development-fitted, not prospectively validated; the previous
+default stays selectable and Supply-supported reach keeps its Earth-tested
+default. See `reports/SETTLEMENT_DEFAULT_20261112.md`.
 
 ## Historical release notes
 
@@ -286,8 +292,8 @@ a Git checkout:
 ```sh
 git config --replace-all remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
 git fetch origin
-git switch claude/friendly-turing-43ygeu
-git pull --ff-only origin claude/friendly-turing-43ygeu
+git switch claude/project-continuation-a484h1
+git pull --ff-only origin claude/project-continuation-a484h1
 ```
 
 The fetch setting also repairs single-branch checkouts that still name the

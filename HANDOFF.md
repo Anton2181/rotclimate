@@ -6258,6 +6258,86 @@ andcurrentparent+oldatlas hashpins. Fresh fields/results/all54casepackets exact;
 normalresearch all12/actors/providerCSV/figures posted/packets/downloads/browser/
 Windows/wholequeue thenpushCONTINUE. CurrentpriorHTTP8766session11719 afterenv
 resume ready;oldserver89347dead. Scientific .venv/bin/python,globalPlaywright.
+# DEFAULT Settlements map changed by owner decision — 12 November 2026 (late)
+
+* Owner: "Let's get a better default map for now and we can develop further
+  later." Decision record calibration/settlement_default_adoption_20261112/
+  decision.json committed FIRST (62ef5706). Branch claude/project-continuation-a484h1.
+* Earth atlas Settlements (reach_towns) now defaults to market6_50_capped in both
+  climates, tier "Scenario", text "development-fitted, not prospectively
+  validated". Implemented in atlas/settled-reach.js (default prefers the market
+  option when its manifest loaded; otherwise joint365) and atlas/evidence.js
+  (tier text; core visibility for this option in reach_towns only; joint365 is
+  "Previous default"). Manifest data/settlement_market.json records
+  default_settlements. NO data file modified.
+* NOT changed: Supply-supported reach default v21_joint365 (Earth blind-tested);
+  every other layer. With Experimental ON the page carries a scenario across
+  layers by design; with it OFF reach opens on v21_joint365.
+* Against the previous default (corrected / raw): town residents 812,546 ->
+  415,045 / 807,770 -> 411,514; staffed sources 1,011 -> 888 / 987 -> 865;
+  largest town 2,804 -> 10,625 / 2,918 -> 11,525; Gini 0.33 -> 0.57 / 0.34 -> 0.57.
+  Fewer residents and sources because residents now come out of a finite
+  population. Owner was told this.
+* Six older check scripts assumed joint365 as the opening scenario
+  (check_dispatch/feedback/network_visits/provider_year/seeded_dispatch/
+  settlement_integration_browser.py). Their URLs now carry &variant=joint365.
+  EDITED BUT NOT RUN (no Python Playwright here): run them once locally.
+* scripts/check_settlement_market_browser.js covers the default path, previous
+  default, reach default, all 40 options, other families and the fallback.
+  scripts/publish_settlement_default.py writes the report, before/after figure
+  (posted) and the settlement-default evidence panel.
+* This is NOT calibration: release 2 still open (failed transfer, no dated
+  sizes). REVISIT the default after forwarding runs on the dispatch-limited
+  parents (new declaration) or when qualified evidence exists.
+
+# Cohort-protected forwarding published — 12 November 2026 (late)
+
+* Owner chose this test first. Declaration 8e798f32 preceded all distributions.
+  Branch claude/project-continuation-a484h1 (contains friendly-turing to
+  4b42b703; see the merge entry below).
+* Finding recorded BEFORE running: reach is binary per staffed site and staff
+  numbers may not become a travel-strength multiplier, so larger cohorts living
+  at a centre cannot change reach. The test is a retention floor of 150
+  residents at cohort-capable towns (affiliated, request >= 50), two rules:
+  'excess' = pass 50% of what is above 150; 'capped' = flat 50% but never below
+  150 (below-floor towns pass the flat share).
+* New polity/settlement_cohort_forwarding.py (older modules untouched so their
+  recorded hashes stay valid), scripts build/review/replay_settlement_cohort_
+  forwarding.py, publish_settlement_cohort_evidence.py, 17 unit tests.
+  build_hierarchy_reach.py and publish_settlement_market.py now include the 4
+  cohort cases per climate: market family = 10 cases per climate, 40 options.
+* RESULT (corrected, 6-day legs, capped): 888/889 sources (flat share 657),
+  reach 6.383 vs base 6.382, largest town 10,625, Gini 0.568, 6/6 shape checks.
+  Raw: 865 sources vs base 861, 6/6. Excess rule: 884/856 sources, Gini
+  0.47/0.48, 4-5 of 6. Twelve days capped: 867/833 sources, Gini 0.61/0.61,
+  5-6 of 6; the remaining loss is grain lost on long legs. Viable 50-civilian
+  communities still fall under capped (1024 -> 975 corrected, 6 d).
+  Draws equal the published flat-share cases; zero floor reproduces them exactly.
+* Gotcha fixed during the run: empty towns still collect grain; under flat and
+  capped rules that grain moves up at the flat share (as published), under
+  excess it stays. Documented in passed_fraction.
+* NOT calibrated, NOT adopted; original coupled parents only. Figures posted.
+* NEXT (new declaration): forwarding on the other line's dispatch-limited,
+  continuous-inventory parents. Other line's own NEXT: continuous collection
+  calendar. Release 2 sizes/occupation/transfer, diets, S5 remain open.
+
+# Second merge of the two active lines — 12 November 2026 (late)
+
+* friendly-turing-43ygeu advanced to 4b42b703 while this branch published the
+  market-hierarchy maps; merged again on claude/project-continuation-a484h1.
+  BOTH sessions are active. The cloud session can push only to this branch and
+  merges friendly-turing at every resumption; local sessions should fetch and
+  merge this branch too, or the owner should fast-forward friendly-turing to it.
+* Resolution: the other line's worker-calendar publication (script, report,
+  figures, panel) REPLACES this line's duplicate. Map scripts atlas/settled-reach.js
+  and atlas/evidence.js are the other line's versions plus the market-hierarchy
+  family. Evidence page = other line's page plus the identity, shape and market
+  panels re-run by their publishers. Registry is the union; release.json rebuilt.
+* The other line's own NEXT (see its entry below): declared continuous
+  collection calendar. This line's NEXT: finish the declared cohort-protected
+  forwarding test (calibration/settlement_cohort_forwarding_20261112; 8 cases
+  built and independently reviewed in 127fbab5; replay, reach, maps, report
+  pending at the time of the merge).
 
 # Continuous destination resident replans published; continue NEW calendars — 12 November 2026
 
@@ -6612,6 +6692,69 @@ to continue,so the earlier usage-limit publication pause is now resolved.
 * Full historical evidence publisher still needs omitted private Vidarbha Earth
   cache. This change uses its reviewed direct publisher and registers the hook;
   it does not claim a full historical rebuild.
+# Calendar audit and market-hierarchy maps published after the merge — 12 November 2026
+
+* On claude/project-continuation-a484h1, which contains friendly-turing up to
+  a60e853f plus the merged line (see the next entry for the merge itself).
+* Worker-calendar audit PUBLISHED (the other line's pending item): panel
+  visit-calendar, 2 figures, 4 downloads, report rewritten;
+  scripts/publish_visit_calendars.py. 86.0-92.7% of planned visits pack in
+  their month; 1.7-4.3% of relevant provider-months miss a collector trip.
+* Market-hierarchy family PUBLISHED: 12 cases per the two declarations
+  (2-day links f17deb2a; 6/12-day legs 2b2fea71), shares 25/50%, both climates,
+  600 h, 7.5%. New separate atlas family data/settlement_market.json +
+  data/market/<mode>/, enabled by data-settlement-market-enabled; 24 options in
+  Settlements and Supply-supported reach under Experimental. atlas/settled-reach.js
+  and atlas/evidence.js gained the family, readouts and note. No existing data
+  file changed (220 verified); defaults unchanged.
+* Results: 2-day links inert (31/1053 corrected towns linked; Gini 0.35->0.36).
+  50% share: Gini 0.60 (6 d) and 0.65 (12 d) corrected, 0.60/0.66 raw; all six
+  declared checks inside the Roman relative band in both climates. 25% share:
+  mixed (3-5 of 6). Costs at 50%: cohorts 889->657/597, reach 6.38->5.26/4.84
+  bins, residents -1.0%/-3.7%, 19%/30% of forwarded grain lost. NOT calibrated,
+  NOT adopted; built on the ORIGINAL coupled parents, not the dispatch versions.
+* Review: scripts/review_settlement_hierarchy.py (links, forest, chain walks,
+  pooled and full-chain food, closures, cohorts, production, metrics; travel
+  spot-check ~9,900 pairs per climate), review_hierarchy_reach.py (dense second
+  implementation), replay_settlement_hierarchy.py (24 files byte exact), 10 unit
+  tests, Node atlas check scripts/check_settlement_market_browser.js (24 maps,
+  downloads, other families, default, missing manifest, phone widths).
+* Reusable: scripts/check_windows_style_clone.py --receipt <path> (run after
+  committing). Evidence-panel checks: scripts/check_settlement_size_identity_browser.js
+  <identity|shape|calendar|market>.
+* Known, not from this work: the DEFAULT Settlements view scrolls sideways at
+  344/390 px (page width 400/423). Optional-family views do not.
+* NEXT (declare first): (a) forwarding on the threshold-seeded dispatch parents;
+  (b) cohort scaling at larger centres; or any alternative calendar packing
+  order. Release 2 sizes/occupation/transfer, complete diets and work, S5 open.
+
+# Two 12 November lines merged on claude/project-continuation-a484h1 — 12 November 2026
+
+* TWO sessions worked in parallel from 2179335e. friendly-turing-43ygeu (to
+  a60e853f): housing density diagnostic, monthly work, dispatch, threshold
+  seeding, point visits, spare providers, target grid, worker calendar.
+  project-continuation-a484h1 (to e3dec540): workbook recovery and key join,
+  size-shape diagnostic, market-hierarchy tests. This cloud session can push
+  ONLY to project-continuation-a484h1, so the merge lives there; it contains
+  everything on friendly-turing up to a60e853f. Owner should fast-forward
+  friendly-turing to this branch or direct future sessions here; do not let the
+  two diverge again.
+* Merge resolution: handoff and roadmap keep both lines (roadmap: other line's
+  live review plus merged-line steps 14-18); dataset registry is the union;
+  evidence page = other line's page plus the identity and shape panels re-run by
+  their publishers; release.json rebuilt by build_fit_hub.py.
+* PENDING from the other line (its top entry below): normal research publisher,
+  figures, downloads and browser/Windows checks for the worker-calendar audit
+  (NETWORK_VISIT_CALENDAR_20261112.md). Resume there.
+* PENDING from this line: atlas maps, report and figures for the 12 reviewed
+  market-hierarchy cases (output/settlement_hierarchy_20261112 and
+  output/settlement_market_range_20261112; reach in the latter). They use the
+  ORIGINAL coupled parents (output/settlement_feedback_20261112), not the
+  threshold-seeded dispatch versions.
+* Container notes: fresh venv from requirements-settlement-research.txt; Node
+  playwright via NODE_PATH=/opt/node-tools/node_modules; shallow clone, so the
+  full publish_earth_evidence.py cannot run; Hanson workbook must be re-fetched
+  into data/cache/hanson2016 by scripts/recover_settlement_sources.py (hash-checked).
 
 # Usage-limit checkpoint — push calendar work, publication pending — 12 November 2026
 
@@ -6964,6 +7107,85 @@ work and resume HERE next session; do not restart or repeat completed maps.
   against SAME supported cohorts andhours,not a fresh fullstaffbudget peractivity.
   Retain origin grain/population/food gates,unsupportedprovider andunmetwork;all
   rates remain suppliedscenarios. Datedhousingacquisition stays separate/open.
+# Size-shape diagnostic: allocator has no large centres — 12 November 2026
+
+* Continued after pushing the key join (08147b13). Declaration e52e6d89 was
+  committed and pushed BEFORE any metric; it recorded the expected outcome, the
+  support rule and the consequences in advance.
+* New polity/settlement_size_shape.py: scale-free metrics (Gini, top 1%/10%
+  shares, log10 sd, largest/median, rank-size slope of top 100), extent-basis
+  groups, relative sizes area^(1+g), and a whole-site date gate that refuses
+  ended/unfounded places and flags an unrecorded end. It refuses 22 ended and
+  12 unfounded catalogue places and the four ended housing places.
+* Roman references: 862 measured of 1354 AD150 cohort (492 unmeasured, NOT
+  filled); bases walls 382, inhabited area 228, urban grid 166, other 86;
+  g = 0, 0.2, 0.5 (scaling-theory bounds, not fitted). Allocator: 8 coupled
+  scenarios, town totals, civilian only, frozen-rural references, requests.
+* RESULT: allocator more equal than every reference, all 12 declared checks.
+  Corrected 600 h 7.5%: Gini 0.35 vs 0.53/0.62/0.74 (all measured) and
+  0.48-0.88 (all sets); largest/median 7.6 vs 58/129/436; top 1% hold 4% vs
+  11-29%; rank-size slope -0.22 vs -0.45 to -0.67. All 8 scenarios Gini
+  0.35-0.37; requests before finite budget Gini 0.20. Transfer share cannot
+  change these metrics. NO fit, NO adoption, NO absolute-size claim.
+* Reviewer rebuilds cohort from raw XML, 63 Roman sets (pairwise Gini), 378
+  resampling ranges (Lorenz Gini), 78 allocator/request sets, band and
+  conclusion. Fresh replay byte exact; 15 analytic tests; 50 focused tests in
+  total. New evidence panel above the identity panel; both panels pass Node
+  browser checks (links byte exact, keyboard, mobile, themes). release.json
+  refreshed. Both figures posted in chat. Windows-style clone check after the
+  join commit: 1725 atlas files byte exact, 76 line-ending-only text files, 134
+  of 134 release-pinned evidence files exact, launcher verifies r44.
+* Report reports/SETTLEMENT_SIZE_SHAPE_20261112.md; roadmap live review step 5
+  complete, step 6 next.
+* NEXT: declare ONE size-hierarchy mechanism test before running it, inside the
+  same finite ledger: (a) higher-order markets drawing on lower-order towns,
+  (b) supply of a centre from beyond its catchment, (c) administrative
+  residents at marked seats. Score on the same metrics/tails; report costs to
+  rural people and small towns. Do not tune transfer share, minimum or staffing.
+  Release 3 rebuild should not proceed on flat sizes. Absolute sizes, urban
+  share, phases, failed transfer, complete diets/work, S5 all remain open.
+
+# City catalogue recovered; all 50 housing samples joined by key — 12 November 2026
+
+* Resumed after the usage pause. Branch note: this session can push only to
+  claude/project-continuation-a484h1, which already held 8745b931, fef3e9e8 and
+  2179335e. claude/friendly-turing-43ygeu stops at 061e6ef8. Owner to decide
+  which is canonical; do not push both without being asked.
+* Environment in a fresh container: `python3 -m venv .venv` then
+  `pip install -r requirements-settlement-research.txt`. Browser checks: Python
+  playwright is absent; use Node with NODE_PATH=/opt/node-tools/node_modules.
+  The clone is shallow, so scripts/publish_earth_evidence.py fails on old
+  commits; run the single panel publisher instead and then build_fit_hub.py.
+* Pinned Hanson 2016 workbook RECOVERED from the older OxREP host, SHA-256
+  identical to 5b9fc019...; recover_settlement_sources.py now uses that URL and
+  checks the hash. The DOI/ORA copy is a different file and stays unused. Cache
+  only: data/cache/hanson2016/cities.xlsx and cities_legacy_export.csv.
+* Declaration 94e7266c before any row was read; key-format amendment 79bb070f
+  after a zero-join first run (keys are 'Hanson2016_<n>'). Recovery gate
+  reproduces 1388/885/503 and AD150 1354/862/492.
+* Result: 50 of 50 joined; 49 names and 50 provinces identical (Corinium is
+  'Corinium Dobunnorum'); no duplicate places; 43 extents equal, 7 different
+  (Metapontum 150 vs 14 ha); catalogue dates: 4 ended before AD150 (Cassope,
+  Morgantina, Herculaneum, Pompeii), 2 cover it, 44 have end 'NULL'. 46 are in
+  the exposed AD150 cohort. Still ZERO AD150-eligible; catalogue dates clear no
+  gate. Models and defaults unchanged.
+* Sampling: median properties per investigated ha 40.8 (<1% of site), 20.0
+  (1-10%), 31.3 (10-100%), 43.5 (whole). Spearman density vs investigated share
+  -0.24 (p 0.10), -0.30 (p 0.04) without the 2 whole-extent rows; vs site area
+  +0.36 (p 0.01). Descriptive, 12 declared correlations all reported.
+* New: polity/settlement_place_groups.py (kept separate so the earlier reviewed
+  hash of settlement_size_evidence.py stays valid); join/review/replay/plot/
+  publish scripts; Node browser check. Independent raw-XML review, 600-field
+  CSV cross-check, byte-exact replay, 35 focused tests, 6 served links, keyboard,
+  mobile and themes pass. Figure posted in chat. New evidence panel above the
+  housing panel; release.json refreshed.
+* Report reports/SETTLEMENT_SIZE_IDENTITY_20261112.md. Roadmap live review and
+  log updated (step 4 complete, step 5 next).
+* NEXT: declare the catalogue-area size comparison BEFORE scores: extent bases,
+  constant and area-dependent density scenarios, allocator outputs, place
+  groups, baselines, metrics, exclusions, support rule. Add explicit refusal for
+  samples from places ended before the comparison year. Otherwise advance
+  complete diets/draft/household work. S1-S5, all actors, mobile/nonstate remain.
 
 # Usage pause: reviewed housing evidence and living whole-plan checkpoint — 12 November 2026
 

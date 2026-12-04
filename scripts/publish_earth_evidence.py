@@ -155,6 +155,16 @@ def main():
         subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_paid_groundwater.py')],cwd=ROOT,check=True)
     if (ROOT/'output/matched_regional_fields_20261114/review.json').exists():
         subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_matched_regional_fields.py')],cwd=ROOT,check=True)
+    if (ROOT/'output/settlement_market_range_20261112/atlas_publication.json').exists():
+        subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_settlement_market_evidence.py')],cwd=ROOT,check=True)
+    if (ROOT/'output/settlement_cohort_forwarding_20261112/replay.json').exists():
+        subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_settlement_cohort_evidence.py')],cwd=ROOT,check=True)
+    if (ROOT/'output/settlement_default_adoption_20261112/comparison.json').exists():
+        subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_settlement_default.py')],cwd=ROOT,check=True)
+    if (ROOT/'output/settlement_size_identity_20261112/review.json').exists():
+        subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_settlement_size_identity.py')],cwd=ROOT,check=True)
+    if (ROOT/'output/settlement_size_shape_20261112/review.json').exists():
+        subprocess.run([sys.executable,'-I',str(ROOT/'scripts/publish_settlement_size_shape.py')],cwd=ROOT,check=True)
     (origin/'presentation.json').write_text(json.dumps(dict(status='published',page='atlases/earth_evidence/index.html',page_sha256=hashlib.sha256((out/'index.html').read_bytes()).hexdigest(),publisher_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()),indent=2)+'\n')
     print('Published Earth evidence dashboard; production map values unchanged')
 
