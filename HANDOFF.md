@@ -11471,3 +11471,5 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   (weights 0.3-0.5 vs 0.27-0.64). An upwind-sea fade can't tell Hudson Bay from the Kara/Barents fetch. Next options:
   a barrier-aware off-grid west fetch (earth.py), or drop e203 and target the Yakutia inversion and West Siberia air
   mass directly. The hot-dry cold bias has no lead yet.
+- 4 Dec, owner decision: no atlas / release rebuild or full calibration before r80 at the earliest. Keep developing and
+  adopting mechanisms (r72, r73, ...) through the gates in the meantime.
