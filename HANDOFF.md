@@ -11489,3 +11489,13 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
 - Claude copy: https://claude.ai/artifact/HyyjhQofSC8HFDFGtm8rK3 (v1-4: 96 files in 2 batches + downloads capability +
   evidence.js). Packed copy smoke-tested (scripts/check_atlas_smoke.js passed, no errors/404s).
 - Fix: build_atlas_variant.py did not copy atlas/evidence.js (page 404); now copied.
+
+## Calibration method check: geometric mean for the Earth finalist? (4 Dec 2026) -> NO CHANGE
+- Question: the world objective moved to a geometric mean (uneven zones). Does the Earth finalist (S97 = ratio of pooled
+  means + 0.25 x mean top-5 regional excess) have the same problem?
+- Retrospective on 47 stored campaigns (360 finalist.json; calibration/method_geo_20261204/geostudy.py):
+  * G = exp(mean log T ratio / 2 + mean log P ratio / 2) over 97 regions, picking by G alone: differs in 28/47 campaigns;
+    the G pick harms MORE regions (>1% worse) in 18, fewer in 4. G rewards large relative gains in low-error regions.
+  * G + the same harm penalty: same finalist in 41/47.
+- Conclusion: the Earth finalist is already unevenness-aware through its harm penalty; a geometric pool would not help.
+  Keep finalist policy as is; geometric scoring stays for world fits (zonefit_geo).
