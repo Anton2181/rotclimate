@@ -21,6 +21,7 @@ window.PastureAtlas=(()=>{
       views[key]=new Type(blob,s.offset,count);end=s.offset+count*Type.BYTES_PER_ELEMENT;
     }
     if(blob.byteLength!==end)throw Error('Incomplete pasture grid');
+    const peaks=packet.layers.find(layer=>layer.id==='pasture_growth_peak');
     const field=(key,i)=>{const value=views[key][i],s=packet.fields[key];return !Number.isFinite(value)||(s.nodata!==null&&value===s.nodata)?null:value*s.scale;};
     const fmt=(v,d=1)=>v===null?'Unavailable':v.toLocaleString(undefined,{maximumFractionDigits:d});
     let selection=null,record=null;
@@ -42,6 +43,12 @@ window.PastureAtlas=(()=>{
       const rows=[[annual===null?'Unavailable':fmt(annual/1000)+' t','usable DM /land km²/year'],[fmt(units,2),'annual DM feed-equivalent units /land km²'],
         [lean===null?'Unavailable':fmt(lean*100)+'%','lean-bin new growth /mean'],[fmt(reserve),'minimum reserve · demand-days'],
         [shortfall===null?'Unavailable':shortfall+'/12','shortfall bins · 90-day buffer'],[water===null?'Unavailable':fmt(water)+' km','mean distance to mapped water']];
+      if(views.peak_season&&peaks){
+        const code=field('peak_season',i);
+        const label=peaks.items.find(item=>item.value===code)?.label||'Unavailable';
+        record.peak_forage_growth_season=label;
+        rows.push([label,'peak modeled forage growth']);
+      }
       $('pasture-readouts').innerHTML=rows.map(([v,k])=>`<div class="readout"><div class="v">${esc(v)}</div><div class="k">${esc(k)}</div></div>`).join('');
       $('pasture-selection-note').textContent=annual===0?'No usable forage under the current assumptions. This does not establish an uninhabitable cell.':reserve===null?
         'Annual forage exists but seasonal allocation is unresolved; no uniform growing season is invented.':
@@ -55,7 +62,8 @@ window.PastureAtlas=(()=>{
     });
     return {select:(...s)=>{selection=s;point();},show:(id,variant)=>{
       const active=id.startsWith('pasture_');$('pasture-section').hidden=!active;
-      if(active){$('harvest-section').hidden=true;$('pasture-view-note').textContent=variant?.caption||'Proximity to mapped water; permanence, salinity and wells remain unknown.';point();}
+      if(active){$('harvest-section').hidden=true;$('pasture-view-note').textContent=variant?.caption||
+        packet.layers.find(layer=>layer.id===id)?.caption||'Proximity to mapped water; permanence, salinity and wells remain unknown.';point();}
     }};
   }
   return {extend,attach};

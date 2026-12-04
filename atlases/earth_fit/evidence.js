@@ -78,6 +78,7 @@
     reach_defacto: ["partial", T.reach], reach_towns: ["partial", "Unmarked towns: the count rule is Earth-fitted and blind-checked (Sui county seats of AD 610 predicted within about 11 %); about half the towns land within a day's walk of a real seat (F1 0.48) and city sites rank above random land (AUC 0.63); site weights remain assumptions (a fitted set was not adopted). Not an all-village or town-size model."],
     reach_trade: ["experimental", T.trade],
     reach_coverage_audit: ["diagnostic", T.coverage], presence_food: ["experimental", T.presence],
+    pasture_growth_peak: ["partial", "FLUXCOM-X tests support the timing curve. Annual usable forage follows a separate resource scenario."],
     language_density: ["partial", T.langDensity], language_farming_arrival: ["partial", T.langSpread],
     language_edges: ["scenario", T.langOther], language_families: ["scenario", T.langOther],
     language_territories: ["experimental", T.langDraw],
