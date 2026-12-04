@@ -1229,6 +1229,56 @@ class ClimateModel:
             acc += w * val; wsum += w
         return 1.0 - acc / wsum
 
+    def _subpolar_weight(self):
+        # e183 geometry: open subpolar sea of a pole-open basin, fading from its open-ocean entrance
+        p = self.p
+        lat = self.lat
+        fb = self.f_band
+        g = self.g
+        sea_f = (~g.land).astype(float)
+        r = p.gateway_km / g.cell_km
+        share = ndi.gaussian_filter(sea_f, r / 2.0, mode="nearest")
+        drow = np.sign(np.nanmean(np.gradient(np.asarray(g.lat, float), axis=0))) or 1.0
+        north = ndi.shift(share, (-drow * r, 0.0), order=1, mode="nearest")
+        south = ndi.shift(share, (drow * r, 0.0), order=1, mode="nearest")
+        pole = np.where(lat >= 0, north, south)
+        openp = np.clip((pole - p.gateway_share) / max(1.0 - p.gateway_share, 1e-6), 0.0, 1.0)
+        al = np.abs(lat)
+        bands = np.clip((al - p.subpolar_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.subpolar_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
+        big = g.land
+        if p.subpolar_island_km2 > 0:
+            # e183f: only large land masses (or ones the map edge cuts) hold a cold coastal current
+            lab, nl = ndi.label(g.land)
+            if nl:
+                area = np.bincount(lab.ravel(), minlength=nl + 1) * float(g.cell_km) ** 2
+                edge = np.zeros_like(g.land)
+                edge[0, :] = edge[-1, :] = edge[:, 0] = edge[:, -1] = True
+                inm = getattr(g, 'inmap', None)
+                if inm is not None:
+                    edge = edge | ndi.binary_dilation(~np.asarray(inm, bool))
+                cut = np.zeros(nl + 1, bool); cut[np.unique(lab[edge & g.land])] = True
+                keep = (area >= p.subpolar_island_km2) | cut; keep[0] = False
+                big = keep[lab]
+        off = np.clip(ndi.distance_transform_edt(~big) * g.cell_km / p.subpolar_offshore_km, 0.0, 1.0)
+        w = np.where(g.land, 0.0, openp * bands * off)
+        if p.subpolar_west:
+            # e183b: western side of the basin only (land to the west: Greenland for the Irminger Sea)
+            sd = -self.side if p.retrograde else self.side
+            w = w * np.clip(-sd / p.gateway_side, 0.0, 1.0)
+        if p.gateway_path_km > 0:
+            es183 = p.subpolar_entry_share if p.subpolar_entry_share > 0 else p.gateway_entry_share
+            entry = (~g.land) & (al < (p.subpolar_lat0 + 6.0) * fb) & (share >= es183)
+            if p.gateway_entry_eq > 0:
+                # e183c: the overturning heat enters from an open ocean equatorward (the Atlantic), not from a
+                # shelf sea backed by land (the East Siberian Sea under e183b warmed the Kolyma coast)
+                entry = entry & (self._equatorward_sea(1500.0) >= p.gateway_entry_eq)
+            if entry.any():
+                pk183 = p.subpolar_path_km if p.subpolar_path_km > 0 else p.gateway_path_km
+                w = w * np.exp(-ndi.distance_transform_edt(~entry) * g.cell_km / pk183)
+            else:
+                w = w * 0.0
+        return w
+
     def sst(self, day, To, Tl):
         p = self.p
         lat = self.lat
@@ -1345,50 +1395,7 @@ class ClimateModel:
             # from land, so the cold coastal currents (East Greenland, Labrador) stay; basins closed poleward
             # (Gulf of Alaska, Bering, Hudson) get none; fades from the basin entrance (Novaya Zemlya, sealed YY).
             if getattr(self, '_subpolar_w', None) is None:
-                g = self.g
-                sea_f = (~g.land).astype(float)
-                r = p.gateway_km / g.cell_km
-                share = ndi.gaussian_filter(sea_f, r / 2.0, mode="nearest")
-                drow = np.sign(np.nanmean(np.gradient(np.asarray(g.lat, float), axis=0))) or 1.0
-                north = ndi.shift(share, (-drow * r, 0.0), order=1, mode="nearest")
-                south = ndi.shift(share, (drow * r, 0.0), order=1, mode="nearest")
-                pole = np.where(lat >= 0, north, south)
-                openp = np.clip((pole - p.gateway_share) / max(1.0 - p.gateway_share, 1e-6), 0.0, 1.0)
-                al = np.abs(lat)
-                bands = np.clip((al - p.subpolar_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.subpolar_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
-                big = g.land
-                if p.subpolar_island_km2 > 0:
-                    # e183f: only large land masses (or ones the map edge cuts) hold a cold coastal current
-                    lab, nl = ndi.label(g.land)
-                    if nl:
-                        area = np.bincount(lab.ravel(), minlength=nl + 1) * float(g.cell_km) ** 2
-                        edge = np.zeros_like(g.land)
-                        edge[0, :] = edge[-1, :] = edge[:, 0] = edge[:, -1] = True
-                        inm = getattr(g, 'inmap', None)
-                        if inm is not None:
-                            edge = edge | ndi.binary_dilation(~np.asarray(inm, bool))
-                        cut = np.zeros(nl + 1, bool); cut[np.unique(lab[edge & g.land])] = True
-                        keep = (area >= p.subpolar_island_km2) | cut; keep[0] = False
-                        big = keep[lab]
-                off = np.clip(ndi.distance_transform_edt(~big) * g.cell_km / p.subpolar_offshore_km, 0.0, 1.0)
-                w = np.where(g.land, 0.0, openp * bands * off)
-                if p.subpolar_west:
-                    # e183b: western side of the basin only (land to the west: Greenland for the Irminger Sea)
-                    sd = -self.side if p.retrograde else self.side
-                    w = w * np.clip(-sd / p.gateway_side, 0.0, 1.0)
-                if p.gateway_path_km > 0:
-                    es183 = p.subpolar_entry_share if p.subpolar_entry_share > 0 else p.gateway_entry_share
-                    entry = (~g.land) & (al < (p.subpolar_lat0 + 6.0) * fb) & (share >= es183)
-                    if p.gateway_entry_eq > 0:
-                        # e183c: the overturning heat enters from an open ocean equatorward (the Atlantic), not from a
-                        # shelf sea backed by land (the East Siberian Sea under e183b warmed the Kolyma coast)
-                        entry = entry & (self._equatorward_sea(1500.0) >= p.gateway_entry_eq)
-                    if entry.any():
-                        pk183 = p.subpolar_path_km if p.subpolar_path_km > 0 else p.gateway_path_km
-                        w = w * np.exp(-ndi.distance_transform_edt(~entry) * g.cell_km / pk183)
-                    else:
-                        w = w * 0.0
-                self._subpolar_w = w
+                self._subpolar_w = self._subpolar_weight()
             cur = cur + p.subpolar_heat * self._subpolar_w
         pull = self.enclosure * p.inland_sea_warming * 0.1 * (Tl - To)
         if p.inland_sea_warm_lat > 0:
@@ -2336,6 +2343,16 @@ class ClimateModel:
                 shift = p.storm_reach * self.synoptic_scale * np.clip(side, 0, 1)
                 storm = np.maximum(storm, np.exp(-((lat - (phi_h + so - shift)) / sw) ** 2)
                                    * (1 - p.storm_seasonality * s) * np.clip(side, 0, 1) * p.storm_asym)
+            if p.subpolar_storm > 0:
+                # e198: the ocean storm track runs north-east with the warm water into the pole-open subpolar basin
+                # (the Icelandic Low: Iceland 1,190 mm, SE Greenland 1,160 mm, the model 240 / 180 with its zonal band
+                # at 45-50 N in winter); same basin geometry as e183, spread a synoptic radius onto the coasts
+                if getattr(self, '_subpolar_storm_w', None) is None:
+                    wsp = getattr(self, '_subpolar_w', None)
+                    if wsp is None:
+                        wsp = self._subpolar_weight()
+                    self._subpolar_storm_w = gauss(wsp, p.subpolar_storm_km / g.cell_km)
+                storm = storm + p.subpolar_storm * self._subpolar_storm_w * (1 - p.storm_seasonality * s)
             if p.cold_high_storms > 0 and getattr(self, "last_pres", None) is not None and T_prev is not None:
                 # e48: depressions travel around a cold anticyclone, not through
                 # it: the Siberian High keeps the winter storm track off

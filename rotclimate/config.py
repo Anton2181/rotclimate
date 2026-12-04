@@ -147,6 +147,8 @@ class Params:
     subpolar_entry_share: float = 0.0  # e183d: sea share (Gaussian, gateway_km/2) an e183 entrance needs; 0 = gateway_entry_share. The Atlantic south of Iceland is wide open ocean; the semi-enclosed Bering Sea fed the Kolyma/Chukotka coasts under e183b
     subpolar_path_km: float = 0.0    # e183e: the e183 heat fades as exp(-distance / this) from its entrance; 0 = gateway_path_km. Iceland lies 300-600 km from its Atlantic entrance, the Kolyma coast > 1,200 km from the Pacific one
     subpolar_island_km2: float = 0.0  # e183f: subpolar_offshore_km is measured only from land masses of at least this area (km2) or cut by the map edge; smaller islands (Iceland 1e5 km2) take the open-sea heat on their own coasts while the cold boundary current along Greenland stays; 0 = all land
+    subpolar_storm: float = 0.0     # e198: storm-track strength added over the e183 subpolar basin (pole-open, entrance fade), spread subpolar_storm_km onto its coasts; 0 = off
+    subpolar_storm_km: float = 400.0  # e198: Gaussian spread (km) of the e198 storms
     island_maritime: float = 0.0     # e197: the land's seasonal swing x (1 - this x clip((0.6 - land share within island_km) / 0.3, 0, 1)): an island in the ocean swings with the sea, not with its latitude's continental land column (Iceland Jan land_eq -18.7 C, swing ~28 vs ~12 observed); 0 = off
     island_km: float = 300.0         # e197: Gaussian radius (km) of that land share
     island_lat0: float = 0.0         # e197b: e197 only poleward of this |latitude| (5-deg ramp): the latitude band's continental swing is extreme only at high latitude (e197 alone damped the British Isles, Japan and New Zealand, whose swing was right); 0 = everywhere
