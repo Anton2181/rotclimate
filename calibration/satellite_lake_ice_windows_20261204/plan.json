@@ -1,0 +1,13 @@
+{
+  "objective": "Test whether satellite observations can support atlas comparisons of the duration and seasonal distribution of lake ice spans.",
+  "sample": "Join the prior LI-CCR status and shoreline climate cohort to LI-CCR phenology by HydroLAKES ID and August-to-July ice year (2002–2023 starts). Retain lakes with at least 18 seasons with both spans known. Ice-free winters contribute zero to both spans and partial winters contribute zero to the complete span. Missing endpoints for a span expected from the annual status exclude the winter from both means.",
+  "endpoints": "Use inclusive spans between first-to-last dates at the 10% ice threshold and at the 90% threshold. Cross-check dates and reported durations. Monthly bins count the days of a span overlapping each calendar month of the ice year. Spans are observations of phenology, with possible interruptions within the endpoints.",
+  "features": "Reuse lake shoreline coldest and warmest monthly means divided by 5 C and log10 surface area in square km. Use 12 closest Earth lakes with fractional weights for ties at the cutoff.",
+  "validation": "Hold out eastern and western longitude sectors split at 30 W. Compare against the training-sector mean for each endpoint. Score the mean absolute error in lake mean annual days. As a secondary check, score the mean absolute error across the 12 monthly mean day counts for each endpoint.",
+  "display": "Show each endpoint in atlas maps only if it improves on the training mean across all lakes and both warm sectors (warmest monthly mean at least 23 C, at least ten lakes per sector). Use the 90th percentile of the 12th-neighbor distance in the geographic holdouts as the atlas coverage cutoff. Summarize covered lake area separately from all lake area. Earth monthly distributions may appear in the report if they meet the same gate, using the Earth ice-year calendar.",
+  "sources_sha256": {
+    "earth_satellite_lake_ice.npz": "e08bcec26b57dd850f842b7d625dc2fd5349a3ca90893b2fdf50daa913395de8",
+    "latest-status.csv": "7917f3317255fd16f242e45f3961ce99282c36771196718b503029a463bdaab9",
+    "Lake_ice_phenology.csv": "343a0c9158d973bd026e0902e3e135b4d854d57f1bfa8ab7786e16b2e097d344"
+  }
+}
