@@ -559,6 +559,15 @@ async function checkViewport(browser, base, receipt, width) {
         await checkCoverageMap(page, base, mode, { id, directory: id, legend, expectedRows: record.lakes });
       }
     }
+    if (receipt.satellite_lake_ice_windows) {
+      const id = 'satellite_lake_ice_windows';
+      const windows = JSON.parse(await fs.readFile(path.join(root, id + '_receipt.json'), 'utf8'));
+      const record = windows.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id, directory: id, initial: windows.passed.annual[0], legend: /Mean days in first-to-last spans/,
+        mapCount: windows.passed.annual.length, csvName: 'ice_spans.csv', expectedRows: record.lakes,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -587,6 +596,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.seasonal_lake_catch) console.log(width + 'px: all three seasonal lake catch maps verified');
   if (receipt.lake_ice_timing) console.log(width + 'px: lake ice climate coverage verified');
   if (receipt.satellite_lake_ice) console.log(width + 'px: satellite lake ice analogue coverage and enabled views verified');
+  if (receipt.satellite_lake_ice_windows) console.log(width + 'px: satellite lake ice duration views and download verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
