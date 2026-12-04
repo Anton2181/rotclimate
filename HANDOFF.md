@@ -11415,3 +11415,14 @@ receipt; it supplies the original 664 observed areas. The later Roman design
 NPZ is absent, so recover eligibility from separately verified archived receipts,
 not rounded predictions. No dispersion fit has run. Reserved pools/workbook stay
 closed. No live atlas rebuild until a coherent downstream release is ready.
+
+## Iceland fix (W45, e183b-e) vs the dev6 rule (4 Dec 2026): POLICY QUESTION FOR THE OWNER
+- W45 (west-side, coastal, Atlantic-entrance subpolar heat; calibration/ppe_20261123/plan_W45.json) finished 41/41.
+  Emulated optimum s70 (heat 70, path 693 km, entry 0.99, lat 60-74) screened: S142 0.9965, finalist 0.9970 PASS
+  (Iceland T MAE 4.95 -> 3.49 C, worst SE Greenland 1.010); dev6 FAIL only on its bootstrap upper bound (q95 1.0001;
+  T -0.5 %, P -0.2 %, regime max 1.000); fine28 / sentinel neutral (1.000).
+- Every W45 point with any effect has dev6 q95 = 1.0001 exactly (best S 0.9987 / obj 0.9992 for w1_039). Cause: the
+  fix changes 1-3 of 142 regions; the region bootstrap draws resamples without Iceland but with SE Greenland, so q95
+  cannot fall below 1. Policy v6's "q95 < 1" can only be met by gains spread over many regions; any real single-region
+  fix with a small side effect fails it. Decision needed: keep q95 < 1 for all adoptions, or allow localized fixes on
+  point S + finalist + a declared sealed draw from the boxes they target (fourth bank available). Not changed here.
