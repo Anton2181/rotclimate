@@ -2,7 +2,7 @@
 waves of emulator-chosen candidates (history-matching style). Replaces one-knob-at-a-time coordinate descent.
 
     python3 -I scripts/ppe.py design   PLAN.json      # space-filling (scrambled Sobol) design -> OUT/design.json
-    python3 -I scripts/ppe.py run      PLAN.json      # evaluate every pending point (resumable) -> OUT/results.jsonl
+    python3 -I scripts/ppe.py run      PLAN.json [--limit N] [--workers N]  # resume pending points
     python3 -I scripts/ppe.py fit      PLAN.json      # fit emulators, leave-one-out check, sensitivities -> OUT/emulator.json
     python3 -I scripts/ppe.py propose  PLAN.json K    # K new points from the emulator (best ranked + spread) -> design
     python3 -I scripts/ppe.py report   PLAN.json      # evaluated points ranked by the plan objective
@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import refit_e75 as R  # noqa: E402
 from gate_v3 import load, paired  # noqa: E402
 from finalist import error_scores, finalist_score  # noqa: E402
-from local_benchmark_protocol import ForcingMismatch  # noqa: E402
 
 
 def load_plan(path):
@@ -91,9 +90,9 @@ def region_values(name, *, require_forcing=False):
                 Rr[n]["temperature"]["monthly_mae_C"], Rr[n]["rain"]["loss"]] for n in Rr}
 
 
-def run(plan, out):
+def run(plan, out, *, limit=None, workers=4):
     done = {r["name"] for r in read_results(out)}
-    pending = [pt for pt in read_design(out) if pt["name"] not in done]
+    pending = [pt for pt in read_design(out) if pt["name"] not in done][:limit]
     if not pending:
         return
     missing = [R.REF / f"{R.REF_NAME}_{part}" / "summary.json" for part in R.PARTS
@@ -109,13 +108,11 @@ def run(plan, out):
         p = dict(base)
         p.update(pt["x"])
         try:
-            R.evaluate(pt["name"], p)
+            R.evaluate(pt["name"], p, workers=workers)
             regions = region_values(pt["name"], require_forcing=require_forcing)
             rec = dict(name=pt["name"], wave=pt["wave"], x=pt["x"], regions=regions, ok=True)
-        except ForcingMismatch:
-            raise
-        except Exception as e:  # a failed numerical check is data too: infeasible
-            rec = dict(name=pt["name"], wave=pt["wave"], x=pt["x"], ok=False, error=repr(e)[:300])
+        except R.NumericalCandidateFailure as e:
+            rec = dict(name=pt["name"], wave=pt["wave"], x=pt["x"], ok=False, error=str(e))
         with (out / "results.jsonl").open("a") as f:
             f.write(json.dumps(rec) + "\n")
         print(pt["name"], "ok" if rec["ok"] else "FAILED", flush=True)
@@ -317,7 +314,15 @@ def main():
     if cmd == "design":
         design(plan, out)
     elif cmd == "run":
-        run(plan, out)
+        import argparse
+
+        parser = argparse.ArgumentParser(prog=f"{Path(sys.argv[0]).name} run PLAN")
+        parser.add_argument("--limit", type=int)
+        parser.add_argument("--workers", type=int, default=4)
+        args = parser.parse_args(sys.argv[3:])
+        if (args.limit is not None and args.limit < 1) or args.workers < 1:
+            parser.error("--limit and --workers must be positive")
+        run(plan, out, limit=args.limit, workers=args.workers)
     elif cmd == "fit":
         fit(plan, out)
     elif cmd == "propose":

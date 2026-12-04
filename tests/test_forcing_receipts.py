@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 
 from scripts import benchmark_local as benchmark, gate_v3, ppe
-from scripts.local_benchmark_protocol import case_hash
+from scripts.local_benchmark_protocol import ForcingMismatch, case_hash
 from test_local_benchmark import setup_case
 
 
@@ -54,11 +54,11 @@ def test_different_forcing_does_not_consume_a_ppe_candidate(tmp_path, monkeypatc
     monkeypatch.setattr(ppe.R, "PARTS", {"dev31": None})
     monkeypatch.setattr(ppe, "base_params", lambda _: {})
 
-    def wrong_forcing(*_):
-        raise ppe.ForcingMismatch("Prepared forcing differs")
+    def wrong_forcing(*_, **kwargs):
+        raise ForcingMismatch("Prepared forcing differs")
 
     monkeypatch.setattr(ppe.R, "evaluate", wrong_forcing)
-    with pytest.raises(ppe.ForcingMismatch):
+    with pytest.raises(ForcingMismatch):
         ppe.run({"require_forcing_receipts": True}, tmp_path)
     assert not (tmp_path / "results.jsonl").exists()
 
