@@ -46,3 +46,16 @@ def test_flat_access_and_duplicate_sources_have_deterministic_market_ids():
     hours,markets=market_access(np.zeros((1,3)),np.ones((1,3),bool),2,[(0,0),(0,0)])
     np.testing.assert_allclose(hours,[[0,2/walking_speed(0),4/walking_speed(0)]])
     np.testing.assert_array_equal(markets,[[1,1,1]])
+
+
+def test_20km_rollup_splits_native_cells_and_conserves_edge_remainder():
+    from population.heartland_regions import overlaps
+
+    weights, edges = overlaps(45., 5)
+    np.testing.assert_array_equal(edges,[0.,20.,40.,45.])
+    np.testing.assert_allclose(weights.toarray(),[
+        [1.,1.,2/9,0.,0.],
+        [0.,0.,7/9,1.,4/9],
+        [0.,0.,0.,0.,5/9],
+    ])
+    np.testing.assert_allclose(weights @ np.full(5,9.),[20.,20.,5.])
