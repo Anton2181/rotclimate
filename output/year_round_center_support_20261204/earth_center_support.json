@@ -1,0 +1,1572 @@
+{
+  "protocol_sha256": "9815741f51649f82b126907f2ce855dd2e810bc23b6e9e2f44c07d573d8eaf44",
+  "producer_sha256": "034469e2f29ab93fc81a8822104121a889c189134021ba673234c18956bb6113",
+  "source_sha256": "cf60c9f76eeda6db545521831a9201e65c64d2b74d4aeb55445cd2b564456c41",
+  "polities": 626,
+  "facilities": [
+    "road",
+    "food_storage_site"
+  ],
+  "passes_primary_transfer": {
+    "roads": false,
+    "roads_and_stores": false
+  },
+  "thresholds": {
+    "4": {
+      "direct": {
+        "cases": 71,
+        "positives": 50,
+        "explicit_scopes_all": 0,
+        "exclusions": {
+          "no_singleton_for_every_field": 407,
+          "facility_state_outside_cohort": 126,
+          "missing_invalid_or_threshold_spanning_number": 22
+        },
+        "lower": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 71,
+                "positives": 50,
+                "log_loss": 0.3453752651906936,
+                "brier": 0.10783754749083554,
+                "auc": 0.9047619047619048
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3935288185938048,
+                "brier": 0.12425082138382164
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 71,
+                "positives": 50,
+                "log_loss": 0.2921388181481231,
+                "brier": 0.08734025244023283,
+                "auc": 0.9142857142857143
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3196718690067048,
+                "brier": 0.09493193633498216
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 71,
+                "positives": 50,
+                "log_loss": 0.31339587993614015,
+                "brier": 0.09194966384058635,
+                "auc": 0.9057142857142857
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3383728782273911,
+                "brier": 0.09870790189135581
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 10,
+              "settlements": {
+                "n": 10,
+                "positives": 9,
+                "log_loss": 0.31834243193686673,
+                "brier": 0.08423438804490034,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 10,
+                "positives": 9,
+                "log_loss": 0.265167759639258,
+                "brier": 0.06469763618538987,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 10,
+                "positives": 9,
+                "log_loss": 0.26140188438283907,
+                "brier": 0.06435314233883348,
+                "auc": 1.0
+              }
+            },
+            "Americas": {
+              "cases": 8,
+              "settlements": {
+                "n": 8,
+                "positives": 1,
+                "log_loss": 0.2864022035083553,
+                "brier": 0.09327931986092303,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 8,
+                "positives": 1,
+                "log_loss": 0.06515468921818124,
+                "brier": 0.01005188953022781,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 8,
+                "positives": 1,
+                "log_loss": 0.06209336262236059,
+                "brier": 0.00906625972877563,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 16,
+              "settlements": {
+                "n": 16,
+                "positives": 10,
+                "log_loss": 0.07072622173721749,
+                "brier": 0.007143428222649895,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 16,
+                "positives": 10,
+                "log_loss": 0.06785796568284028,
+                "brier": 0.009389412511146753,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 16,
+                "positives": 10,
+                "log_loss": 0.0666389844496732,
+                "brier": 0.008925143947692536,
+                "auc": 1.0
+              }
+            },
+            "Europe": {
+              "cases": 16,
+              "settlements": {
+                "n": 16,
+                "positives": 15,
+                "log_loss": 0.5073944939090757,
+                "brier": 0.1710035744627747,
+                "auc": 0.6
+              },
+              "roads": {
+                "n": 16,
+                "positives": 15,
+                "log_loss": 0.4405988742852099,
+                "brier": 0.1442696171701262,
+                "auc": 0.6
+              },
+              "roads_and_stores": {
+                "n": 16,
+                "positives": 15,
+                "log_loss": 0.5076963462489036,
+                "brier": 0.1582723842510647,
+                "auc": 0.6
+              }
+            },
+            "South Asia": {
+              "cases": 7,
+              "settlements": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 0.9570336308336208,
+                "brier": 0.32004052263105726,
+                "auc": 0.9166666666666666
+              },
+              "roads": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 0.8108422020166349,
+                "brier": 0.25162012947451273,
+                "auc": 0.9166666666666666
+              },
+              "roads_and_stores": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 0.8432453205380749,
+                "brier": 0.25508893640882646,
+                "auc": 0.9166666666666666
+              }
+            },
+            "West and Central Asia": {
+              "cases": 14,
+              "settlements": {
+                "n": 14,
+                "positives": 12,
+                "log_loss": 0.2212739296376928,
+                "brier": 0.0698036950806245,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 14,
+                "positives": 12,
+                "log_loss": 0.26840972319810447,
+                "brier": 0.08956293313848963,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 14,
+                "positives": 12,
+                "log_loss": 0.28916137112249485,
+                "brier": 0.09654154467294208,
+                "auc": 1.0
+              }
+            }
+          }
+        },
+        "upper": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 71,
+                "positives": 50,
+                "log_loss": 0.25748310701724847,
+                "brier": 0.07785183206491711,
+                "auc": 0.94
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3075385690964624,
+                "brier": 0.0956751177507787
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 71,
+                "positives": 50,
+                "log_loss": 0.22723961492750483,
+                "brier": 0.0653090390232801,
+                "auc": 0.9466666666666667
+              },
+              "equal_region_weight": {
+                "log_loss": 0.26266877972308983,
+                "brier": 0.0769273309596396
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 71,
+                "positives": 50,
+                "log_loss": 0.2328197153944933,
+                "brier": 0.06757316057092745,
+                "auc": 0.9438095238095238
+              },
+              "equal_region_weight": {
+                "log_loss": 0.26698647092352934,
+                "brier": 0.07854053535175551
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 10,
+              "settlements": {
+                "n": 10,
+                "positives": 9,
+                "log_loss": 0.2513419834880897,
+                "brier": 0.062467210350934874,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 10,
+                "positives": 9,
+                "log_loss": 0.21991545461127396,
+                "brier": 0.04958805686435543,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 10,
+                "positives": 9,
+                "log_loss": 0.21528512243417225,
+                "brier": 0.04860931941374752,
+                "auc": 1.0
+              }
+            },
+            "Americas": {
+              "cases": 8,
+              "settlements": {
+                "n": 8,
+                "positives": 1,
+                "log_loss": 0.2362772585178031,
+                "brier": 0.08112893940437713,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 8,
+                "positives": 1,
+                "log_loss": 0.06771262239980604,
+                "brier": 0.014030516363244643,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 8,
+                "positives": 1,
+                "log_loss": 0.05944545742645869,
+                "brier": 0.010979511076547445,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 16,
+              "settlements": {
+                "n": 16,
+                "positives": 10,
+                "log_loss": 0.050245267566092607,
+                "brier": 0.004994115115501057,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 16,
+                "positives": 10,
+                "log_loss": 0.04512906676745404,
+                "brier": 0.004286527170246673,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 16,
+                "positives": 10,
+                "log_loss": 0.040845157429939966,
+                "brier": 0.0036163061821603074,
+                "auc": 1.0
+              }
+            },
+            "Europe": {
+              "cases": 16,
+              "settlements": {
+                "n": 16,
+                "positives": 15,
+                "log_loss": 0.2935098172988002,
+                "brier": 0.0907402444201864,
+                "auc": 0.6666666666666666
+              },
+              "roads": {
+                "n": 16,
+                "positives": 15,
+                "log_loss": 0.26764196757669395,
+                "brier": 0.0770690807893509,
+                "auc": 0.6666666666666666
+              },
+              "roads_and_stores": {
+                "n": 16,
+                "positives": 15,
+                "log_loss": 0.2875298467804257,
+                "brier": 0.08395575341757694,
+                "auc": 0.6666666666666666
+              }
+            },
+            "South Asia": {
+              "cases": 7,
+              "settlements": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 0.830916841506972,
+                "brier": 0.2805794365282384,
+                "auc": 0.6666666666666666
+              },
+              "roads": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 0.7528241932472948,
+                "brier": 0.24358998860559203,
+                "auc": 0.6666666666666666
+              },
+              "roads_and_stores": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 0.7622286483846752,
+                "brier": 0.24493433487097338,
+                "auc": 0.6666666666666666
+              }
+            },
+            "West and Central Asia": {
+              "cases": 14,
+              "settlements": {
+                "n": 14,
+                "positives": 12,
+                "log_loss": 0.1829402462010165,
+                "brier": 0.054140760685434434,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 14,
+                "positives": 12,
+                "log_loss": 0.222789373736016,
+                "brier": 0.07299981596504794,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 14,
+                "positives": 12,
+                "log_loss": 0.23658459308550414,
+                "brier": 0.07914798714952746,
+                "auc": 1.0
+              }
+            }
+          }
+        }
+      },
+      "include_inferred": {
+        "cases": 125,
+        "positives": 80,
+        "explicit_scopes_all": 0,
+        "exclusions": {
+          "no_singleton_for_every_field": 407,
+          "facility_state_outside_cohort": 49,
+          "missing_invalid_or_threshold_spanning_number": 45
+        },
+        "lower": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 125,
+                "positives": 80,
+                "log_loss": 0.29770004227398855,
+                "brier": 0.08674382302594236,
+                "auc": 0.9390277777777778
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3623137152161698,
+                "brier": 0.11050054752442438
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 125,
+                "positives": 80,
+                "log_loss": 0.2601098970462939,
+                "brier": 0.07293103311619097,
+                "auc": 0.9470833333333334
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3118604162768723,
+                "brier": 0.09031601995695311
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 125,
+                "positives": 80,
+                "log_loss": 0.27644114513951523,
+                "brier": 0.07400846686414089,
+                "auc": 0.9376388888888889
+              },
+              "equal_region_weight": {
+                "log_loss": 0.32851013325319517,
+                "brier": 0.09144627204789187
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 28,
+              "settlements": {
+                "n": 28,
+                "positives": 22,
+                "log_loss": 0.17336784940854064,
+                "brier": 0.03647685582667019,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 28,
+                "positives": 22,
+                "log_loss": 0.15509993973993627,
+                "brier": 0.03385434351336762,
+                "auc": 0.9924242424242424
+              },
+              "roads_and_stores": {
+                "n": 28,
+                "positives": 22,
+                "log_loss": 0.15389536473669393,
+                "brier": 0.032931825348268925,
+                "auc": 0.9924242424242424
+              }
+            },
+            "Americas": {
+              "cases": 17,
+              "settlements": {
+                "n": 17,
+                "positives": 1,
+                "log_loss": 0.3330787176424385,
+                "brier": 0.10738610735512305,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 17,
+                "positives": 1,
+                "log_loss": 0.1874407077875087,
+                "brier": 0.05628194943750202,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 17,
+                "positives": 1,
+                "log_loss": 0.18804745357079078,
+                "brier": 0.056499882186966784,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 22,
+              "settlements": {
+                "n": 22,
+                "positives": 15,
+                "log_loss": 0.07024107209943274,
+                "brier": 0.01497893970950308,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 22,
+                "positives": 15,
+                "log_loss": 0.06202353923561969,
+                "brier": 0.009331653300015117,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 22,
+                "positives": 15,
+                "log_loss": 0.059334178814779676,
+                "brier": 0.008410402273798781,
+                "auc": 1.0
+              }
+            },
+            "Europe": {
+              "cases": 22,
+              "settlements": {
+                "n": 22,
+                "positives": 21,
+                "log_loss": 0.5746795910042389,
+                "brier": 0.17337659854432522,
+                "auc": 0.47619047619047616
+              },
+              "roads": {
+                "n": 22,
+                "positives": 21,
+                "log_loss": 0.5448710018916935,
+                "brier": 0.15571432543976738,
+                "auc": 0.3333333333333333
+              },
+              "roads_and_stores": {
+                "n": 22,
+                "positives": 21,
+                "log_loss": 0.6363500309628524,
+                "brier": 0.16616647083863295,
+                "auc": 0.3333333333333333
+              }
+            },
+            "South Asia": {
+              "cases": 8,
+              "settlements": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 0.8061404499689548,
+                "brier": 0.2704866847715588,
+                "auc": 0.9333333333333333
+              },
+              "roads": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 0.7087798885650668,
+                "brier": 0.22236674484965183,
+                "auc": 0.9333333333333333
+              },
+              "roads_and_stores": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 0.7195965998076446,
+                "brier": 0.22214777016484977,
+                "auc": 0.9333333333333333
+              }
+            },
+            "West and Central Asia": {
+              "cases": 28,
+              "settlements": {
+                "n": 28,
+                "positives": 18,
+                "log_loss": 0.2163746111734131,
+                "brier": 0.06029809893936592,
+                "auc": 0.9861111111111112
+              },
+              "roads": {
+                "n": 28,
+                "positives": 18,
+                "log_loss": 0.21294742044140885,
+                "brier": 0.06434710320141482,
+                "auc": 0.9861111111111112
+              },
+              "roads_and_stores": {
+                "n": 28,
+                "positives": 18,
+                "log_loss": 0.21383717162640958,
+                "brier": 0.06252128147483399,
+                "auc": 0.9861111111111112
+              }
+            }
+          }
+        },
+        "upper": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 125,
+                "positives": 80,
+                "log_loss": 0.2653922141105268,
+                "brier": 0.08027704335944455,
+                "auc": 0.9488888888888889
+              },
+              "equal_region_weight": {
+                "log_loss": 0.32469669497540105,
+                "brier": 0.10144491179152182
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 125,
+                "positives": 80,
+                "log_loss": 0.22868171667469217,
+                "brier": 0.062122726521479,
+                "auc": 0.9575
+              },
+              "equal_region_weight": {
+                "log_loss": 0.28228955084483626,
+                "brier": 0.07982443682969158
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 125,
+                "positives": 80,
+                "log_loss": 0.23627482643244624,
+                "brier": 0.06079109225558111,
+                "auc": 0.9527777777777777
+              },
+              "equal_region_weight": {
+                "log_loss": 0.28952221485711693,
+                "brier": 0.0786202793182433
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 28,
+              "settlements": {
+                "n": 28,
+                "positives": 22,
+                "log_loss": 0.17502236420210707,
+                "brier": 0.04224276522534567,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 28,
+                "positives": 22,
+                "log_loss": 0.14546113874555452,
+                "brier": 0.03216294690908171,
+                "auc": 0.9924242424242424
+              },
+              "roads_and_stores": {
+                "n": 28,
+                "positives": 22,
+                "log_loss": 0.14308234895867436,
+                "brier": 0.03042494459321295,
+                "auc": 1.0
+              }
+            },
+            "Americas": {
+              "cases": 17,
+              "settlements": {
+                "n": 17,
+                "positives": 1,
+                "log_loss": 0.3256136384981346,
+                "brier": 0.11080980084374482,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 17,
+                "positives": 1,
+                "log_loss": 0.16875197863512684,
+                "brier": 0.04807022410465274,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 17,
+                "positives": 1,
+                "log_loss": 0.1565616322692876,
+                "brier": 0.04383372433621605,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 22,
+              "settlements": {
+                "n": 22,
+                "positives": 15,
+                "log_loss": 0.08485127526111812,
+                "brier": 0.02434282012952962,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 22,
+                "positives": 15,
+                "log_loss": 0.05815269798606761,
+                "brier": 0.011208111975061474,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 22,
+                "positives": 15,
+                "log_loss": 0.05464732419236267,
+                "brier": 0.010196491900856287,
+                "auc": 1.0
+              }
+            },
+            "Europe": {
+              "cases": 22,
+              "settlements": {
+                "n": 22,
+                "positives": 21,
+                "log_loss": 0.4132003825906334,
+                "brier": 0.1300891073663328,
+                "auc": 0.5238095238095238
+              },
+              "roads": {
+                "n": 22,
+                "positives": 21,
+                "log_loss": 0.4148544069367183,
+                "brier": 0.10601132275782615,
+                "auc": 0.5238095238095238
+              },
+              "roads_and_stores": {
+                "n": 22,
+                "positives": 21,
+                "log_loss": 0.47694137034808665,
+                "brier": 0.10980985736520656,
+                "auc": 0.5238095238095238
+              }
+            },
+            "South Asia": {
+              "cases": 8,
+              "settlements": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 0.7402479010730767,
+                "brier": 0.24313076933943645,
+                "auc": 0.7333333333333333
+              },
+              "roads": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 0.7072557781536428,
+                "brier": 0.2206537749327401,
+                "auc": 0.7333333333333333
+              },
+              "roads_and_stores": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 0.7096834334867497,
+                "brier": 0.22035556651112403,
+                "auc": 0.7333333333333333
+              }
+            },
+            "West and Central Asia": {
+              "cases": 28,
+              "settlements": {
+                "n": 28,
+                "positives": 18,
+                "log_loss": 0.2092446082273364,
+                "brier": 0.05805420784474158,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 28,
+                "positives": 18,
+                "log_loss": 0.1992613046119073,
+                "brier": 0.06084024029878724,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 28,
+                "positives": 18,
+                "log_loss": 0.19621717988754053,
+                "brier": 0.05710109120284391,
+                "auc": 1.0
+              }
+            }
+          }
+        }
+      }
+    },
+    "3": {
+      "direct": {
+        "cases": 78,
+        "positives": 63,
+        "explicit_scopes_all": 0,
+        "exclusions": {
+          "no_singleton_for_every_field": 407,
+          "facility_state_outside_cohort": 126,
+          "missing_invalid_or_threshold_spanning_number": 15
+        },
+        "lower": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 78,
+                "positives": 63,
+                "log_loss": 0.3409417304949583,
+                "brier": 0.09689297464904519,
+                "auc": 0.8507936507936508
+              },
+              "equal_region_weight": {
+                "log_loss": 0.4564068811808453,
+                "brier": 0.1290893363964303
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 78,
+                "positives": 63,
+                "log_loss": 0.29798181500327037,
+                "brier": 0.07905259523352814,
+                "auc": 0.8724867724867725
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3877190947188018,
+                "brier": 0.10172220696088687
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 78,
+                "positives": 63,
+                "log_loss": 0.31490926377472245,
+                "brier": 0.07941544655079286,
+                "auc": 0.8470899470899471
+              },
+              "equal_region_weight": {
+                "log_loss": 0.41769788443723527,
+                "brier": 0.09995440109829475
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 10,
+              "settlements": {
+                "n": 10,
+                "positives": 10,
+                "log_loss": 0.12904303279568446,
+                "brier": 0.019598219674763,
+                "auc": null
+              },
+              "roads": {
+                "n": 10,
+                "positives": 10,
+                "log_loss": 0.07132291165276491,
+                "brier": 0.005501870449626731,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 10,
+                "positives": 10,
+                "log_loss": 0.05621505357948755,
+                "brier": 0.0033110532229255613,
+                "auc": null
+              }
+            },
+            "Americas": {
+              "cases": 10,
+              "settlements": {
+                "n": 10,
+                "positives": 4,
+                "log_loss": 0.39008007227081587,
+                "brier": 0.1226024467681879,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 10,
+                "positives": 4,
+                "log_loss": 0.2639871690925879,
+                "brier": 0.06717433845912679,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 10,
+                "positives": 4,
+                "log_loss": 0.2835865583184923,
+                "brier": 0.07694666107455068,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 18,
+              "settlements": {
+                "n": 18,
+                "positives": 13,
+                "log_loss": 0.3027068194134102,
+                "brier": 0.09315583121323916,
+                "auc": 0.9230769230769231
+              },
+              "roads": {
+                "n": 18,
+                "positives": 13,
+                "log_loss": 0.4009188854657475,
+                "brier": 0.12714851293432974,
+                "auc": 0.9153846153846154
+              },
+              "roads_and_stores": {
+                "n": 18,
+                "positives": 13,
+                "log_loss": 0.384424282944428,
+                "brier": 0.12051556633468358,
+                "auc": 0.9153846153846154
+              }
+            },
+            "Europe": {
+              "cases": 18,
+              "settlements": {
+                "n": 18,
+                "positives": 18,
+                "log_loss": 0.16090162450998566,
+                "brier": 0.050081100899738634,
+                "auc": null
+              },
+              "roads": {
+                "n": 18,
+                "positives": 18,
+                "log_loss": 0.09460875264208143,
+                "brier": 0.020755173844496558,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 18,
+                "positives": 18,
+                "log_loss": 0.12452075918369346,
+                "brier": 0.03651821137082547,
+                "auc": null
+              }
+            },
+            "South Asia": {
+              "cases": 7,
+              "settlements": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 1.659796766763378,
+                "brier": 0.47238696464717295,
+                "auc": 0.9166666666666666
+              },
+              "roads": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 1.4327711831292242,
+                "brier": 0.3836532767571667,
+                "auc": 0.9166666666666666
+              },
+              "roads_and_stores": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 1.6072142614771625,
+                "brier": 0.3589130036892286,
+                "auc": 0.9166666666666666
+              }
+            },
+            "West and Central Asia": {
+              "cases": 15,
+              "settlements": {
+                "n": 15,
+                "positives": 15,
+                "log_loss": 0.09591297133179806,
+                "brier": 0.01671145517548033,
+                "auc": null
+              },
+              "roads": {
+                "n": 15,
+                "positives": 15,
+                "log_loss": 0.06270566633040449,
+                "brier": 0.006100069320574741,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 15,
+                "positives": 15,
+                "log_loss": 0.0502263911201482,
+                "brier": 0.003521910897554553,
+                "auc": null
+              }
+            }
+          }
+        },
+        "upper": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 78,
+                "positives": 63,
+                "log_loss": 0.3094601618477703,
+                "brier": 0.08176518466177464,
+                "auc": 0.8566137566137566
+              },
+              "equal_region_weight": {
+                "log_loss": 0.4378842085102435,
+                "brier": 0.11522111363683153
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 78,
+                "positives": 63,
+                "log_loss": 0.2942876267011125,
+                "brier": 0.07410838236342375,
+                "auc": 0.8539682539682539
+              },
+              "equal_region_weight": {
+                "log_loss": 0.40335418387290983,
+                "brier": 0.09983436154320145
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 78,
+                "positives": 63,
+                "log_loss": 0.29825785406250016,
+                "brier": 0.0692948244780105,
+                "auc": 0.8486772486772487
+              },
+              "equal_region_weight": {
+                "log_loss": 0.4172387504906561,
+                "brier": 0.09408933607113103
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 10,
+              "settlements": {
+                "n": 10,
+                "positives": 10,
+                "log_loss": 0.12506176541393552,
+                "brier": 0.02430466253479995,
+                "auc": null
+              },
+              "roads": {
+                "n": 10,
+                "positives": 10,
+                "log_loss": 0.08013225699396427,
+                "brier": 0.009202992922899538,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 10,
+                "positives": 10,
+                "log_loss": 0.06312699479311959,
+                "brier": 0.00537977711008743,
+                "auc": null
+              }
+            },
+            "Americas": {
+              "cases": 10,
+              "settlements": {
+                "n": 10,
+                "positives": 4,
+                "log_loss": 0.2900100363641883,
+                "brier": 0.0832482004884405,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 10,
+                "positives": 4,
+                "log_loss": 0.22785936689974068,
+                "brier": 0.054685052930596924,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 10,
+                "positives": 4,
+                "log_loss": 0.2555536394859434,
+                "brier": 0.06598932937044599,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 18,
+              "settlements": {
+                "n": 18,
+                "positives": 13,
+                "log_loss": 0.23620570844524424,
+                "brier": 0.07530776503414144,
+                "auc": 0.9923076923076923
+              },
+              "roads": {
+                "n": 18,
+                "positives": 13,
+                "log_loss": 0.34490069262906103,
+                "brier": 0.11174256001993915,
+                "auc": 0.9692307692307692
+              },
+              "roads_and_stores": {
+                "n": 18,
+                "positives": 13,
+                "log_loss": 0.3257640897540249,
+                "brier": 0.10036245304845398,
+                "auc": 0.9692307692307692
+              }
+            },
+            "Europe": {
+              "cases": 18,
+              "settlements": {
+                "n": 18,
+                "positives": 18,
+                "log_loss": 0.07291875723744137,
+                "brier": 0.009343311226548493,
+                "auc": null
+              },
+              "roads": {
+                "n": 18,
+                "positives": 18,
+                "log_loss": 0.05186501062060618,
+                "brier": 0.0038302246156936915,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 18,
+                "positives": 18,
+                "log_loss": 0.05683098244540552,
+                "brier": 0.0054482691235429636,
+                "auc": null
+              }
+            },
+            "South Asia": {
+              "cases": 7,
+              "settlements": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 1.765462566244159,
+                "brier": 0.4635505921702855,
+                "auc": 0.6666666666666666
+              },
+              "roads": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 1.624722582019448,
+                "brier": 0.4039896048975617,
+                "auc": 0.6666666666666666
+              },
+              "roads_and_stores": {
+                "n": 7,
+                "positives": 3,
+                "log_loss": 1.7302196215608772,
+                "brier": 0.3779538214037871,
+                "auc": 0.6666666666666666
+              }
+            },
+            "West and Central Asia": {
+              "cases": 15,
+              "settlements": {
+                "n": 15,
+                "positives": 15,
+                "log_loss": 0.13764641735649244,
+                "brier": 0.035572150366773324,
+                "auc": null
+              },
+              "roads": {
+                "n": 15,
+                "positives": 15,
+                "log_loss": 0.09064519407463885,
+                "brier": 0.015555733872517694,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 15,
+                "positives": 15,
+                "log_loss": 0.07193717490456605,
+                "brier": 0.009402366370468757,
+                "auc": null
+              }
+            }
+          }
+        }
+      },
+      "include_inferred": {
+        "cases": 127,
+        "positives": 95,
+        "explicit_scopes_all": 0,
+        "exclusions": {
+          "no_singleton_for_every_field": 407,
+          "facility_state_outside_cohort": 49,
+          "missing_invalid_or_threshold_spanning_number": 43
+        },
+        "lower": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 127,
+                "positives": 95,
+                "log_loss": 0.2638749922048578,
+                "brier": 0.0691129080183005,
+                "auc": 0.9325657894736842
+              },
+              "equal_region_weight": {
+                "log_loss": 0.40920171982001063,
+                "brier": 0.10844301993316345
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 127,
+                "positives": 95,
+                "log_loss": 0.21610090739010146,
+                "brier": 0.05175008616362284,
+                "auc": 0.9376644736842106
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3381877489931709,
+                "brier": 0.0815241330324512
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 127,
+                "positives": 95,
+                "log_loss": 0.22200432168185014,
+                "brier": 0.05431129378645846,
+                "auc": 0.9360197368421053
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3451486841749469,
+                "brier": 0.08492062455853965
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 26,
+              "settlements": {
+                "n": 26,
+                "positives": 23,
+                "log_loss": 0.06596690303297933,
+                "brier": 0.007539649833095278,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 26,
+                "positives": 23,
+                "log_loss": 0.051848024106280935,
+                "brier": 0.004480008889660705,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 26,
+                "positives": 23,
+                "log_loss": 0.0534476020171558,
+                "brier": 0.0049227349470744855,
+                "auc": 1.0
+              }
+            },
+            "Americas": {
+              "cases": 16,
+              "settlements": {
+                "n": 16,
+                "positives": 5,
+                "log_loss": 0.24012382681996086,
+                "brier": 0.06462359880633986,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 16,
+                "positives": 5,
+                "log_loss": 0.16501658233318534,
+                "brier": 0.032750749765892935,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 16,
+                "positives": 5,
+                "log_loss": 0.1738592591802866,
+                "brier": 0.03504526803707228,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 24,
+              "settlements": {
+                "n": 24,
+                "positives": 18,
+                "log_loss": 0.28816245108239474,
+                "brier": 0.07988190400400556,
+                "auc": 0.9351851851851852
+              },
+              "roads": {
+                "n": 24,
+                "positives": 18,
+                "log_loss": 0.3239461690138435,
+                "brier": 0.09444627862623646,
+                "auc": 0.9305555555555556
+              },
+              "roads_and_stores": {
+                "n": 24,
+                "positives": 18,
+                "log_loss": 0.3235836475483484,
+                "brier": 0.09552413497800089,
+                "auc": 0.9305555555555556
+              }
+            },
+            "Europe": {
+              "cases": 24,
+              "settlements": {
+                "n": 24,
+                "positives": 24,
+                "log_loss": 0.1694353400541968,
+                "brier": 0.054739586138574076,
+                "auc": null
+              },
+              "roads": {
+                "n": 24,
+                "positives": 24,
+                "log_loss": 0.11969024235414512,
+                "brier": 0.034964949338764435,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 24,
+                "positives": 24,
+                "log_loss": 0.1232721208475127,
+                "brier": 0.036563411000119714,
+                "auc": null
+              }
+            },
+            "South Asia": {
+              "cases": 8,
+              "settlements": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 1.5276893250106445,
+                "brier": 0.4074244269215084,
+                "auc": 0.9333333333333333
+              },
+              "roads": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 1.2800433993704126,
+                "brier": 0.3107943948293243,
+                "auc": 0.9333333333333333
+              },
+              "roads_and_stores": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 1.2955490559748228,
+                "brier": 0.32132666395675746,
+                "auc": 0.9333333333333333
+              }
+            },
+            "West and Central Asia": {
+              "cases": 29,
+              "settlements": {
+                "n": 29,
+                "positives": 22,
+                "log_loss": 0.16383247291988765,
+                "brier": 0.036448953895457506,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 29,
+                "positives": 22,
+                "log_loss": 0.08858207678115823,
+                "brier": 0.011708416744828292,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 29,
+                "positives": 22,
+                "log_loss": 0.10118041948155455,
+                "brier": 0.01614153443221302,
+                "auc": 1.0
+              }
+            }
+          }
+        },
+        "upper": {
+          "aggregate": {
+            "settlements": {
+              "pooled": {
+                "n": 127,
+                "positives": 95,
+                "log_loss": 0.24874919381851776,
+                "brier": 0.06580247421155544,
+                "auc": 0.9373355263157894
+              },
+              "equal_region_weight": {
+                "log_loss": 0.39323623896850246,
+                "brier": 0.10313662507051648
+              }
+            },
+            "roads": {
+              "pooled": {
+                "n": 127,
+                "positives": 95,
+                "log_loss": 0.21687986906877604,
+                "brier": 0.05043354531522756,
+                "auc": 0.9338815789473685
+              },
+              "equal_region_weight": {
+                "log_loss": 0.34901166657724497,
+                "brier": 0.07968006097612702
+              }
+            },
+            "roads_and_stores": {
+              "pooled": {
+                "n": 127,
+                "positives": 95,
+                "log_loss": 0.22378652120870632,
+                "brier": 0.05336445059043384,
+                "auc": 0.9319078947368421
+              },
+              "equal_region_weight": {
+                "log_loss": 0.3640387246095487,
+                "brier": 0.08609450805302411
+              }
+            }
+          },
+          "folds": {
+            "Africa": {
+              "cases": 26,
+              "settlements": {
+                "n": 26,
+                "positives": 23,
+                "log_loss": 0.0754069662474613,
+                "brier": 0.012763494031413306,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 26,
+                "positives": 23,
+                "log_loss": 0.054855387585845725,
+                "brier": 0.005348047593447692,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 26,
+                "positives": 23,
+                "log_loss": 0.05694281898255946,
+                "brier": 0.006040116866427922,
+                "auc": 1.0
+              }
+            },
+            "Americas": {
+              "cases": 16,
+              "settlements": {
+                "n": 16,
+                "positives": 5,
+                "log_loss": 0.18969033942524371,
+                "brier": 0.0475928395827513,
+                "auc": 1.0
+              },
+              "roads": {
+                "n": 16,
+                "positives": 5,
+                "log_loss": 0.1550514614320052,
+                "brier": 0.031137819209789787,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 16,
+                "positives": 5,
+                "log_loss": 0.16063430918627541,
+                "brier": 0.031111024910114304,
+                "auc": 1.0
+              }
+            },
+            "East Asia and Pacific": {
+              "cases": 24,
+              "settlements": {
+                "n": 24,
+                "positives": 18,
+                "log_loss": 0.24882338103804594,
+                "brier": 0.07946270456901847,
+                "auc": 0.9768518518518519
+              },
+              "roads": {
+                "n": 24,
+                "positives": 18,
+                "log_loss": 0.28522420827739053,
+                "brier": 0.0856398543295429,
+                "auc": 0.9629629629629629
+              },
+              "roads_and_stores": {
+                "n": 24,
+                "positives": 18,
+                "log_loss": 0.2829719175749453,
+                "brier": 0.08631210264381174,
+                "auc": 0.9629629629629629
+              }
+            },
+            "Europe": {
+              "cases": 24,
+              "settlements": {
+                "n": 24,
+                "positives": 24,
+                "log_loss": 0.13181263932740236,
+                "brier": 0.035417434459450066,
+                "auc": null
+              },
+              "roads": {
+                "n": 24,
+                "positives": 24,
+                "log_loss": 0.11463832365745086,
+                "brier": 0.03183688420578966,
+                "auc": null
+              },
+              "roads_and_stores": {
+                "n": 24,
+                "positives": 24,
+                "log_loss": 0.11362319151368842,
+                "brier": 0.03157101191988105,
+                "auc": null
+              }
+            },
+            "South Asia": {
+              "cases": 8,
+              "settlements": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 1.5350753596414228,
+                "brier": 0.39797430693285585,
+                "auc": 0.7333333333333333
+              },
+              "roads": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 1.3811780376980125,
+                "brier": 0.3071928985537109,
+                "auc": 0.7333333333333333
+              },
+              "roads_and_stores": {
+                "n": 8,
+                "positives": 3,
+                "log_loss": 1.4609428507973024,
+                "brier": 0.342437139475803,
+                "auc": 0.7333333333333333
+              }
+            },
+            "West and Central Asia": {
+              "cases": 29,
+              "settlements": {
+                "n": 29,
+                "positives": 22,
+                "log_loss": 0.17860874813143857,
+                "brier": 0.04560897084760983,
+                "auc": 0.9935064935064936
+              },
+              "roads": {
+                "n": 29,
+                "positives": 22,
+                "log_loss": 0.10312258081276511,
+                "brier": 0.016924861964481244,
+                "auc": 1.0
+              },
+              "roads_and_stores": {
+                "n": 29,
+                "positives": 22,
+                "log_loss": 0.10911725960252157,
+                "brier": 0.019095652502106642,
+                "auc": 1.0
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

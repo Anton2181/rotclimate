@@ -568,6 +568,15 @@ async function checkViewport(browser, base, receipt, width) {
         mapCount: windows.passed.annual.length, csvName: 'ice_spans.csv', expectedRows: record.lakes,
       });
     }
+    if (receipt.year_round_center_support) {
+      const id = 'year_round_center_support';
+      const center = JSON.parse(await fs.readFile(path.join(root, id + '_receipt.json'), 'utf8'));
+      const record = center.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id, directory: id, initial: 'annual_365', legend: /share of cereal rations served in its leanest modeled month/,
+        mapCount: 4, csvName: 'town_support.csv', expectedRows: record.towns,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -597,6 +606,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.lake_ice_timing) console.log(width + 'px: lake ice climate coverage verified');
   if (receipt.satellite_lake_ice) console.log(width + 'px: satellite lake ice analogue coverage and enabled views verified');
   if (receipt.satellite_lake_ice_windows) console.log(width + 'px: satellite lake ice duration views and download verified');
+  if (receipt.year_round_center_support) console.log(width + 'px: food and contact scenarios and download verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
