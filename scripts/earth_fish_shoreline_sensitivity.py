@@ -8,9 +8,6 @@ from zipfile import ZipFile
 
 import numpy as np
 from PIL import Image
-import shapefile
-from shapely import contains_xy, prepare
-from shapely.geometry import shape
 from scipy.spatial import cKDTree
 
 from binford_aquatic_inputs import EARTH_KM, unit
@@ -47,6 +44,10 @@ def monthly_climate(archive, variable):
 
 
 def ocean_distances(water, path, lat, lon):
+    import shapefile
+    from shapely import contains_xy, prepare
+    from shapely.geometry import shape
+
     with shapefile.Reader(str(path)) as file:
         ocean = shape(file.shape(0).__geo_interface__)
     prepare(ocean)

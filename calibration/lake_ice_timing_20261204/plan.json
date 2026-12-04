@@ -1,0 +1,18 @@
+{
+  "objective": "Test climate-normal lake freeze-up and breakup dates against recorded lake ice seasons.",
+  "observations": "NSIDC G01377 lake records, winter starts 1970–1999. Use complete paired freeze and breakup dates in the August-to-July ice year. Keep at least ten unique unambiguous winters per site. Compare each site's median paired dates.",
+  "climate": "WorldClim 2.1 1970–2000 monthly mean air temperature. Use land raster centers within 25 km of the site's listed location. Interpolate the twelve normals to a periodic daily cycle.",
+  "scenarios": [
+    "Monthly-air reference, first and last month with a mean at or below zero Celsius",
+    "Daily interpolated air reference, first freezing day and first warming day after the seasonal minimum",
+    "Degree-day delays, accumulating freezing heat deficit before ice-on and positive warmth after the coldest day before ice-off"
+  ],
+  "calibration": "Estimate each degree-day threshold as the median of cumulative degree days at the observed date in the training sites; use a strictly positive one-degree-day floor. Hold out each of North America, Europe and Asia in turn.",
+  "comparison": "Report date coverage before comparing endpoint and duration mean absolute errors on the common set. Report each continent and the pooled result. The atlas may show degree-day estimates as a diagnostic only if the delay model scores at least 90% of all cohort sites and improves pooled endpoint error over the monthly reference without a greater-than-five-day endpoint-mean loss on any held-out continent.",
+  "limits": "The outcome describes recurring ice timing at observed regularly freezing sites. Ice thickness, ice quality, fishing access, and year-to-year prediction are outside the evaluation.",
+  "sources_sha256": {
+    "liag_freeze_thaw_table.csv": "75bfd0fb1ad2f419e3487455c967d243d845cc4c14ef20836888b0869d4dae61",
+    "liag_physical_character_table.csv": "0682de9103f35cb6f94e71ff495a45e2b1e68a1f884a42019916d1eb186b62ee",
+    "wc2.1_5m_tavg.zip": "dc963ba01132f42bcb8865c0475f7336b78fd14f65ea1bbfa394619a6770bdad"
+  }
+}
