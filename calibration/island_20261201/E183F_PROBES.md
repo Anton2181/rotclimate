@@ -22,3 +22,8 @@ existing +1.8 C warm bias (East Greenland Current, katabatic outflow from the ic
 Irminger heat makes it worse. N Norway and E Greenland never respond. No variant improves >= 3 dev6 regions without a
 worsening, so the Iceland fix stays blocked by dev6 unless the owner allows a localized-fix route (HANDOFF, 4 Dec).
 e183f is default off (r71 reproduces bit for bit; test failures unchanged, 23 pre-existing in the config/param subset).
+
+Stronger e26 cold east-coast current (subpolar_current 9.16 -> 14): SE Greenland 2.09 -> 2.04 only, British Isles
+1.12 -> 1.76 (rain loss 0.35 -> 0.64), N Norway 1.31 -> 1.41; with the Iceland heat (west, path 1500) Iceland 2.77,
+SE Greenland 2.25. Not a way through: SE Greenland's warm bias needs its own mechanism (ice-sheet katabatic outflow /
+sea-ice-laden coastal current), not a stronger generic gyre current.
