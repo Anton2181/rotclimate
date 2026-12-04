@@ -2734,6 +2734,13 @@ class ClimateModel:
                         calm = np.clip(1.0 - np.hypot(u, v) / p.snow_inversion_calm_ms, 0.0, 1.0)
                         wv = np.maximum(wv, p.snow_inversion_calm * calm)
                     dinv = dinv * wv
+                if p.snow_inversion_cold > 0:
+                    # e205: the deep inversion of the tropospheric cold pole: under very cold mixed air the clear,
+                    # dry column returns little longwave and the ground layer decouples further (Yakutia's mixed air
+                    # -24 C, 2 m -36: station - 850 hPa +7..+12 C) than under the milder air of the West Siberian or
+                    # Mackenzie plains (mixed ~ -18 C, +2..+5 C). Gain ramps in over 10 K below snow_inversion_cold_c,
+                    # from the mixed air before this term (model air only, world-legal).
+                    dinv = dinv * (1.0 + p.snow_inversion_cold * np.clip((p.snow_inversion_cold_c - T) / 10.0, 0.0, 1.0))
                 T = T - dinv
             if p.cold_pool_pack_surface > 0 and getattr(self, '_e193_pack', None) is not None:
                 # e193c: the pack's shallow cold layer, at the surface only (not transported)
