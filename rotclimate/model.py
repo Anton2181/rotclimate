@@ -2673,7 +2673,14 @@ class ClimateModel:
                         rim = ndi.gaussian_filter(ndi.maximum_filter(el, size=2 * r + 1, mode="nearest"), r / 2.0, mode="nearest")
                         depth = np.clip(rim - el, 0.0, None)
                         self._valley_w = p.snow_inversion_flat + (1.0 - p.snow_inversion_flat) * np.clip(depth / p.snow_inversion_basin_m, 0.0, 1.0)
-                    dinv = dinv * self._valley_w
+                    wv = self._valley_w
+                    if p.snow_inversion_calm > 0 and u is not None:
+                        # e202: on calm ground the inversion deepens on the plains too: the Central Yakutian lowland
+                        # (NCEP DJF wind 1.4 m/s, 850 hPa - surface +7..+12 C) against the windier West Siberian plain
+                        # (2.1-3.1 m/s, +2 C); the model's own surface wind, so world-legal
+                        calm = np.clip(1.0 - np.hypot(u, v) / p.snow_inversion_calm_ms, 0.0, 1.0)
+                        wv = np.maximum(wv, p.snow_inversion_calm * calm)
+                    dinv = dinv * wv
                 T = T - dinv
             if p.cold_pool_pack_surface > 0 and getattr(self, '_e193_pack', None) is not None:
                 # e193c: the pack's shallow cold layer, at the surface only (not transported)

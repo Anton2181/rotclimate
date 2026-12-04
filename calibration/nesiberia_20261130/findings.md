@@ -98,3 +98,18 @@ mixed air the heat solve carries, not the 2 m layer (e128 / e176 work on that la
 separator to build: the decay of advected ocean heat in the mixed air along the winter flow path (Atlantic air
 reaches West Siberia at 850 hPa; East Siberia is fed by air that has crossed 5,000+ km of snow or the frozen Arctic).
 A test: the model's winter mixed-air temperature against NCEP 850 + a standard lapse at these points.
+
+## Model air mass vs NCEP, and the inversion probes (4 Dec 2026)
+Model DJF station air with / without the surface-only terms (e128 inversion + e193c pack layer), vs obs station and
+NCEP 850 hPa: Yakutia bk_62n_126e -28.4 / -24.6 (obs -36.4, 850 -24); bk_67n_140e -35.4 / -24.2 (obs -38.4); West
+Siberia bk_58n_60e -19.1 / -18.5 (obs -13.5, 850 -11), bk_57n_84e -20.7 / -20.6 (obs -17.1, 850 -14); Mackenzie
+bk_66n_124w -27.7 / -18.4 (obs -24.2). So: Yakutia's mixed air is about right and its 2 m inversion too weak at 60-62 N
+(3.8 C vs ~12 C observed station - 850 hPa); West Siberia's mixed air is 5-7 C TOO COLD (a separate error; this is why
+every Yakutia fix overcooled West Siberia). NCEP DJF wind: Yakutia 1.4-1.5 m/s, West Siberia 2.1-3.1.
+Probes (T monthly MAE): snow_inversion_s 40 -> 80: Yakutia 4.15->3.24, 5.24->4.00, 3.79->3.43, 4.49->3.79; NW Canada
+2.83->2.41; West Siberia 4.11->4.84, 2.47->3.18, 2.20->2.51; Kazakh 1.39->1.48 (finalist penalty would sink it).
++ snow_inversion_cloud 1.0: both sides scale down together (model winter cloud does not separate either).
+e202 snow_inversion_calm (model wind calm share raises the flat-ground inversion weight; default off): no effect at
+3-14 m/s thresholds except bk_66n_111e (3.79 -> 2.81) - the valley weight is already full in most boxes.
+Order of work: first fix West Siberia's too-cold winter air mass (Atlantic heat in the mixed air, NCEP 850 -11..-14
+vs model -18..-21), then raise snow_inversion_s toward 80 in a joint refit.

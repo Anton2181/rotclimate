@@ -11450,3 +11450,7 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   an off-grid upwind-sea field from earth.py, then a joint continentality refit. Not built yet.
 - 4 Dec: e200 westerly_storm (default off) built and probed: NEGATIVE (Yakutia T worse 0.1-0.5 C, West Siberia
   barely better, British Isles rain wrecked at k 3). Details in calibration/nesiberia_20261130/findings.md.
+- 4 Dec, NE Siberia: NCEP air vs model shows two separate errors: Yakutia's 2 m inversion is too weak at 60-62 N
+  (its mixed air is right), West Siberia's mixed winter air is 5-7 C too cold. snow_inversion_s 80 fixes much of
+  Yakutia (-0.4..-1.2 C MAE) but worsens West Siberia until its air mass is fixed. e202 snow_inversion_calm (default
+  off) no effect. Next: West Siberia's winter air mass, then a joint refit with snow_inversion_s.

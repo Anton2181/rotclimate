@@ -496,6 +496,8 @@ class Params:
     snow_inversion_flat: float = 1.0  # e176: inversion weight on open plains (no surrounding ridge); 1 = as e128
     snow_inversion: float = 0.0       # e128: K of 2 m cooling under full snow cover in full darkness (surface inversion)
     snow_inversion_s: float = 200.0   # e128: daily-mean insolation (W m-2) above which no inversion persists
+    snow_inversion_calm: float = 0.0  # e202: e176 valley weight raised to at least this x calm share on flat ground, calm share = 1 - model surface wind / snow_inversion_calm_ms (needs snow_inversion_basin_m > 0); 0 = off
+    snow_inversion_calm_ms: float = 3.0
     snow_inversion_lag_days: float = 0.0  # e192: the e128 darkness uses the insolation this many days earlier: a winter of radiative cooling leaves the snow and ground a cold store that holds the inversion into March (r69 Arctic coasts +7..+12 C in Feb-Apr, coldest month January vs Jan-Mar observed), and autumn ground still warm; 0 = off
     snow_melt_sun: float = 0.0       # e138: mm/day of snowmelt per 480 W m-2 of daily sunshine (radiation melt), ramping in from snow_melt_sun_c; 0 = off
     snow_melt_sun_c: float = -6.0    # e138: air temperature (C) where radiation melt starts (full 3 K above)
