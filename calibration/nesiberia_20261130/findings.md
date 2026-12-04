@@ -51,3 +51,22 @@ carried downstream along the westerlies with exp(-distance / ~2,500 km), applied
 track under a cold high). Regional maps (1,100 km margin) cannot see the Norwegian Sea from 60 E, so earth.py must
 supply it off-grid like chi_far (a global "upwind subpolar-sea" field, world-legal as the world grid computes it
 itself). Then refit continentality / continental_mean jointly (W46-style PPE), since W Siberia would warm.
+
+## e200 westerly_storm built and probed (4 Dec 2026) - NEGATIVE, default off
+Storm floor = k x upwind sea share (2,000 km memory, off-grid via chi_far), 48-72 deg, after e48.
+| box | r71 T / Ploss | k 1.5 | k 3 |
+|---|---|---|---|
+| W Siberia bk_58n_60e | 4.11 / 0.351 | 4.06 / 0.318 | 4.03 / 0.277 |
+| W Siberia bk_57n_84e | 2.47 / 0.438 | 2.33 / 0.437 | 2.25 / 0.430 |
+| Yakutia bk_62n_126e | 4.15 / 0.165 | 4.26 / 0.163 | 4.34 / 0.160 |
+| Yakutia bk_67n_140e | 4.49 / 0.234 | 4.62 / 0.224 | 4.75 / 0.217 |
+| Yakutia bk_66n_111e | 3.79 / 0.250 | 4.05 / 0.231 | 4.26 / 0.211 |
+| Mackenzie bk_66n_124w | 3.19 / 0.323 | 3.18 / 0.258 | 3.17 / 0.199 |
+| bk_62n_122w | 2.83 / 0.376 | 3.22 / 0.303 | 3.43 / 0.252 |
+| British Isles | 1.12 / 0.352 | 1.14 / 0.475 | 1.15 / 0.964 |
+| N Norway bk_69n_20e | 1.31 / 0.205 | 1.30 / 0.218 | 1.98 / 0.490 |
+| BC coast | 1.84 / 0.453 | 2.09 / 0.363 | 2.33 / 0.503 |
+Rain improves inland, but the storms' eddy heat warms Yakutia's already-warm winters (its upwind sea share is small
+but not zero) and West Siberia's year-round cold barely moves: West Siberia's cold is not storm-limited. The
+storm path is not the temperature separator either. Remaining untested: valley enclosure (Lena / Yana / Indigirka
+inversions), which would also deepen the Altai / Tuva basins whose range is already 5-8 C too large.

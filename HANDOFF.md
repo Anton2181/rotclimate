@@ -11448,3 +11448,5 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   has zero winter storms in the model (storm index 0 Nov-Mar, winter rain 2-3 mm vs ~20-25), so continentality fixes
   for Yakutia always overcool it. e200 = Atlantic storm track carried inland from the Norwegian/Barents seas; needs
   an off-grid upwind-sea field from earth.py, then a joint continentality refit. Not built yet.
+- 4 Dec: e200 westerly_storm (default off) built and probed: NEGATIVE (Yakutia T worse 0.1-0.5 C, West Siberia
+  barely better, British Isles rain wrecked at k 3). Details in calibration/nesiberia_20261130/findings.md.

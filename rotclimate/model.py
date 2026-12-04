@@ -2366,6 +2366,17 @@ class ClimateModel:
                 # over Texas or the autumn continent keep their storms
                 cold = np.clip(-T_prev / COLD_HIGH_C, 0.0, 1.0)
                 storm = storm * np.exp(-p.cold_high_storms * cold * np.maximum(self.last_pres, 0.0) / 100.0)
+            if p.westerly_storm > 0:
+                # e200: the ocean's cyclones keep running downwind over land and fade with the land fetch: Atlantic lows
+                # reach the Urals and West Siberia in winter (Yekaterinburg ~20 mm in January; the model 3 mm and no
+                # storms Nov-Mar), but not Yakutia, 6,000 km of land downwind. A floor on the storm field from the
+                # upwind sea share (memory westerly_storm_km), |lat| westerly_storm_lat0..lat1, applied after e48: the
+                # depressions bring their own track under a cold high
+                if getattr(self, '_westerly_storm_w', None) is None:
+                    al_ = np.abs(lat)
+                    band_ = np.clip((al_ - p.westerly_storm_lat0) / 6.0, 0.0, 1.0) * np.clip((p.westerly_storm_lat1 - al_) / 6.0, 0.0, 1.0)
+                    self._westerly_storm_w = (1.0 - self._upwind_land(p.westerly_storm_km)) * band_
+                storm = np.maximum(storm, p.westerly_storm * self._westerly_storm_w * (1 - p.storm_seasonality * s))
             eddy = eddy_exchange_rate(p.eddy_rate, storm, s, p.eddy_seasonality)
             tropical = None
             if p.tropical_storms > 0:
