@@ -410,6 +410,9 @@ class Params:
     continental_mean_sea: float = 0.0  # e203: e31 cold-pool shift x clip(1 - this x upwind sea share within continental_mean_sea_km): ocean air along the westerlies stirs the pools away (West Siberia, not Yakutia); 0 = off
     continental_mean_sea_km: float = 3000.0
     continental_mean_sea_crest_m: float = 0.0  # e203b: the e203 sea share x exp(-highest upwind ground within continental_mean_sea_km / this): ranges block the ocean air; 0 = off
+    continental_mean_sea_ice: bool = False  # e203c: the e203 upwind sea counts the model's winter-frozen sea (running max of its ice) as land: Hudson Bay is a cold source, not ocean air
+    continental_mean_sea_ice_full: float = 1.0  # e203c: model winter ice share counted as fully frozen (the model keeps Hudson Bay at 0.4-0.7 ice)
+    continental_mean_sea_lake_km2: float = 0.0  # e203d: enclosed water bodies (not cut by the map edge) smaller than this count as land in the e203 sea share (the Canadian Shield lakes); 0 = off
     continental_depth_lat: float = 0.0  # e32: e23's deep-continent amplification ramps in from this latitude to +20 deg (0 = everywhere, as before)
     continentality_lat: float = 0.0  # e33: the continental (chi > 0.5) widening of the seasons ramps in from this latitude to +20 deg (0 = everywhere)
     subgrid_orographic: float = 0.0  # e34: ascent from sub-grid hills, x relief (km) x wind speed / 5 m/s (0 = none)

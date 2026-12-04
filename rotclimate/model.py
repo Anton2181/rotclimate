@@ -1174,7 +1174,7 @@ class ClimateModel:
             top = np.maximum(top, ndi.map_coordinates(h, [ci, cj], order=1))
         return np.maximum(top - h, 0.0)
 
-    def _upwind_land(self, fetch_km):
+    def _upwind_land(self, fetch_km, field=None):
         """Land share along the westerlies' upwind direction (true west; east
         with reversed spin) with an exponential memory of fetch_km; beyond the
         grid the off-grid land share (chi_far) or the edge's own land."""
@@ -1192,7 +1192,7 @@ class ClimateModel:
             ci, cj = ii + k * step * di, jj + k * step * dj
             inside = (ci >= 0) & (ci <= g.ny - 1) & (cj >= 0) & (cj <= g.nx - 1)
             cc = [np.clip(ci, 0, g.ny - 1), np.clip(cj, 0, g.nx - 1)]
-            val = np.where(inside, ndi.map_coordinates(g.land_frac.astype(float), cc, order=1),
+            val = np.where(inside, ndi.map_coordinates((g.land_frac if field is None else field).astype(float), cc, order=1),
                            ndi.map_coordinates(np.asarray(beyond, float), cc, order=0))
             w = np.exp(-k * step / L)
             acc += w * val
@@ -1677,8 +1677,34 @@ class ClimateModel:
                         # Atlantic air reaches West Siberia aloft (NCEP DJF 850 hPa -11..-14 C, model mixed air
                         # -18..-21) but not Yakutia (-24, model right). Fade by the upwind sea share within
                         # continental_mean_sea_km (West Siberia 0.09-0.23, Yakutia 0.02-0.07)
+                        if p.continental_mean_sea_ice and ice_state is not None:
+                            # e203c: a sea the model freezes in winter (Hudson Bay, the Baltic's north) sends no ocean
+                            # air: count it as land, from the model's own winter ice (running maximum, forgetting
+                            # over a year); refreshed monthly
+                            im = getattr(self, '_e203_imax', None)
+                            self._e203_imax = np.clip(ice_state, 0.0, 1.0) if im is None else np.maximum(np.clip(ice_state, 0.0, 1.0), im - dt_days / p.year_days)
+                            self._e203_age = getattr(self, '_e203_age', 1e9) + dt_days
+                            if self._e203_age >= 30.0:
+                                self._e203_w = None; self._e203_age = 0.0
                         if getattr(self, '_e203_w', None) is None:
-                            sea_up = 1.0 - self._upwind_land(p.continental_mean_sea_km)
+                            fld = None
+                            if p.continental_mean_sea_lake_km2 > 0:
+                                # e203d: lakes (enclosed water off the map edge, smaller than this) send no ocean air
+                                if getattr(self, '_e203_lake', None) is None:
+                                    lab, nl = ndi.label(~g.land)
+                                    lk = np.zeros(g.land.shape, bool)
+                                    if nl:
+                                        area = np.bincount(lab.ravel(), minlength=nl + 1) * float(g.cell_km) ** 2
+                                        edge = np.zeros(g.land.shape, bool); edge[0, :] = edge[-1, :] = edge[:, 0] = edge[:, -1] = True
+                                        cut = np.zeros(nl + 1, bool); cut[np.unique(lab[edge & ~g.land])] = True
+                                        small = (area < p.continental_mean_sea_lake_km2) & ~cut; small[0] = False
+                                        lk = small[lab]
+                                    self._e203_lake = lk
+                                fld = np.where(self._e203_lake, 1.0, g.land_frac)
+                            if p.continental_mean_sea_ice and getattr(self, '_e203_imax', None) is not None:
+                                base = g.land_frac if fld is None else fld
+                                fld = base + (1.0 - base) * np.clip(self._e203_imax / p.continental_mean_sea_ice_full, 0.0, 1.0)
+                            sea_up = 1.0 - self._upwind_land(p.continental_mean_sea_km, fld)
                             if p.continental_mean_sea_crest_m > 0:
                                 # e203b: a high range upwind stops the ocean air (the Rockies before the Midwest and the
                                 # Mackenzie; the low Urals let the Atlantic air into West Siberia)

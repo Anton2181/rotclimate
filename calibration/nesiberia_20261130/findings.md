@@ -123,3 +123,9 @@ Harm: the Hudson Bay ring warms 1.3-2.2 C (u2_59n_76w 1.45 -> 2.82-3.19, u_53n_9
 bk_60n_95w 2.63 -> 4.14-4.87, bk_65n_68w, nova_scotia 1.68 -> 2.83). Cause: the upwind sea share counts Hudson Bay
 (frozen Nov-Jun, a cold source) as ocean air. Next: count only sea the model keeps ice-free in winter (the model's
 own ice in the upwind ray, cached after spin-up), then re-screen c3.
+
+## e203c/e203d: ice-aware and lake-aware upwind sea share (4 Dec 2026, negative)
+
+- e203c (`continental_mean_sea_ice`, `_ice_full`): counts the model's running-max sea ice as land in the e203 sea share. The model's Hudson Bay ice max is only 0.4–0.7, so even with ice_full 0.3 the Hudson-ring weights barely move (u2_59n_76w 0.28, u_53n_92w 0.15, bk_60n_95w 0.36 with sea 10 / km 1200 / crest 800).
+- e203d (`continental_mean_sea_lake_km2`): enclosed water bodies smaller than the threshold that the map edge doesn't cut count as land. At 300 000 km² with sea 4 / crest 800 / ice 0.3, the weights were u2_59n_76w 0.53, u_53n_92w 0.32, bk_60n_95w 0.53, bk_58n_60e 0.27, bk_57n_84e 0.64, bk_62n_126e 0.91. The Hudson ring is still faded as hard as West Siberia, so the fade can't separate them.
+- Conclusion: an upwind-sea fade can't tell Hudson Bay from the Kara/Barents fetch west of the Urals. Both are high-latitude seas that freeze in winter. Both flags stay in the code, default off. The next idea is a barrier-aware off-grid west fetch, or to drop e203 and attack Yakutia's inversion directly.
