@@ -11435,3 +11435,12 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   (west side, 500 km) passes finalist 0.9920, dev6 (q95 0.9997), fine28, sentinel; Iceland rain loss 1.03 -> 0.38,
   T 4.95 -> 4.35 C, SW Greenland 3.53 -> 3.16 C. Sealed DDD (fourth bank) exactly neutral on all 12 boxes -> sealed5
   FAIL (q05 = 1). Not adopted; r71 stands. Ready to adopt as r72 if the owner allows a footprint-restricted sealed draw.
+- 4 Dec, NE Siberia diagnosis (r71 cells, output/ppe_20261201/W45em/s70/r71_*/cells): east of ~95 E the interior
+  boxes (bk_60n_135e, bk_62n_126e, bk_66n_111e, bk_67n_120e, bk_67n_140e, bk_63n_167e, bk_68n_166e, h2_69n_112e,
+  u2_56n_135e, s3_56n_124e) share one signature: Oct-Feb 5-12 C too warm, Jun-Jul 3-7 C too cold (seasonal range up
+  to 7 C too small; worst in Oct-Nov, i.e. autumn cooling too slow). NW Canada (bk_62n_122w, sn_62n_136w,
+  bk_58n_110w) shows the same at half strength (range -3.5..-4.5 C); West Siberia 55-90 E is instead too cold all
+  year (range right). Arctic-coast boxes (h2_72n_142e, sn_69n_156e) are also +5..+9 C in Oct-Nov. Candidate causes
+  for the next mechanism: late autumn freeze of the East Siberian / Laptev seas feeding heat inland, and missing
+  extra winter cooling with distance from ice-free ocean along the westerly path (East Siberia ~6,000 km, W Siberia
+  ~3,000). Global continentality knobs were exhausted in W42/W43 (optimum = r71).
