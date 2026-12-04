@@ -70,3 +70,10 @@ Rain improves inland, but the storms' eddy heat warms Yakutia's already-warm win
 but not zero) and West Siberia's year-round cold barely moves: West Siberia's cold is not storm-limited. The
 storm path is not the temperature separator either. Remaining untested: valley enclosure (Lena / Yana / Indigirka
 inversions), which would also deepen the Altai / Tuva basins whose range is already 5-8 C too large.
+
+## Valley enclosure lead: already in r71 (4 Dec 2026)
+e176 snow_inversion_basin_m is adopted and fitted in r71 (500 m, 209.5 km, flat share 0.13, cloud 0.6, open 0.5).
+With pressure (e48 / model high), land fetch, distance to open sea, sea warmth (e187-e189), storm path (e200) and
+valley depth (e176) all tested, no remaining physical separator between Yakutia and West Siberia / Mackenzie is
+known. Further NE Siberia work needs new observations (e.g. reanalysis 2 m vs 850 hPa winter inversion strength,
+cloud cover) to locate the missing process.
