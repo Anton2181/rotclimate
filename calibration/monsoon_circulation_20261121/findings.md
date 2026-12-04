@@ -25,3 +25,10 @@
 ## T2 parked (per the declared plans)
 - Two wind mechanisms (e95, e96) and four earlier attempts (e88, e91, e92, e93 alone) leave Mexico's summer peak about 1/3 of observed.
 - Sealed set q stays unopened.
+
+## Old worktree wt_e95 merged (4 Dec 2026)
+The 21 Nov worktree's uncommitted changes are kept as wt_e95_uncommitted_20261121.patch. All were already on the
+branch (Fu runoff in rotclimate/routing.py, pasture rain_memory and the FLUXCOM-fitted phenology in
+data/pasture_model.json, scripts/monsoon_e96_screen.py) except the build_pasture_maps.py hunk, superseded by the
+later rewrite of that script. Its deletion of data/cache/air_sea_audit_20261109/reference.json was not applied (the
+NOAA reference check depends on it). Its run outputs and logs moved to output/wt_e95_20261121/ (not tracked).
