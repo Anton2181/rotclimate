@@ -11426,3 +11426,8 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   cannot fall below 1. Policy v6's "q95 < 1" can only be met by gains spread over many regions; any real single-region
   fix with a small side effect fails it. Decision needed: keep q95 < 1 for all adoptions, or allow localized fixes on
   point S + finalist + a declared sealed draw from the boxes they target (fourth bank available). Not changed here.
+- 4 Dec, later: e183f (subpolar_island_km2, default off) and box probes, calibration/island_20261201/E183F_PROBES.md. No
+  Iceland variant improves >= 3 dev6 regions without worsening SE Greenland (already +1.8 C warm; its warmth comes through
+  the air from any heated Irminger sea) or the British Isles (if the west-side limit is dropped). Next mechanism to try if
+  pursued: a cold East Greenland boundary current / ice-sheet katabatic cooling for the SE Greenland coast, which would
+  make the Iceland heat net-positive on two regions. r71 stands.

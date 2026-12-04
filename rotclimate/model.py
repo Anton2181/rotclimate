@@ -1356,7 +1356,21 @@ class ClimateModel:
                 openp = np.clip((pole - p.gateway_share) / max(1.0 - p.gateway_share, 1e-6), 0.0, 1.0)
                 al = np.abs(lat)
                 bands = np.clip((al - p.subpolar_lat0 * fb) / (6.0 * fb), 0.0, 1.0) * np.clip((p.subpolar_lat1 * fb - al) / (6.0 * fb), 0.0, 1.0)
-                off = np.clip(ndi.distance_transform_edt(~g.land) * g.cell_km / p.subpolar_offshore_km, 0.0, 1.0)
+                big = g.land
+                if p.subpolar_island_km2 > 0:
+                    # e183f: only large land masses (or ones the map edge cuts) hold a cold coastal current
+                    lab, nl = ndi.label(g.land)
+                    if nl:
+                        area = np.bincount(lab.ravel(), minlength=nl + 1) * float(g.cell_km) ** 2
+                        edge = np.zeros_like(g.land)
+                        edge[0, :] = edge[-1, :] = edge[:, 0] = edge[:, -1] = True
+                        inm = getattr(g, 'inmap', None)
+                        if inm is not None:
+                            edge = edge | ndi.binary_dilation(~np.asarray(inm, bool))
+                        cut = np.zeros(nl + 1, bool); cut[np.unique(lab[edge & g.land])] = True
+                        keep = (area >= p.subpolar_island_km2) | cut; keep[0] = False
+                        big = keep[lab]
+                off = np.clip(ndi.distance_transform_edt(~big) * g.cell_km / p.subpolar_offshore_km, 0.0, 1.0)
                 w = np.where(g.land, 0.0, openp * bands * off)
                 if p.subpolar_west:
                     # e183b: western side of the basin only (land to the west: Greenland for the Irminger Sea)
