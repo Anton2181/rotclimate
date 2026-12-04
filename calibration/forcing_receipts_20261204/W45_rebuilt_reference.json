@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "policy": "v9",
+  "status": "NEW wave, declared after the e183b-e183e screens and before any W45 run",
+  "why": "Iceland (-4.95 C) via west-side, coastal, Atlantic-entrance subpolar heat. Screens vs r71: c97 (35 K, entry 0.97) finalist 1.0014 (Kolyma coast 1.048); p50 (50 K, entry 0.95, path 600 km) S142 0.9980, finalist 1.0035 (Iceland 0.853; Kolyma 1.049, E Greenland 1.043). Joint refit of the five e183 knobs.",
+  "method": "scripts/ppe.py: Sobol wave 1 (40 + base), GP emulators, finalist_emulate; finalist M3 vs r71; dev6, fine28, sentinel; ONE sealed draw from the fourth bank (calibration/sealed_bank_hl3_20261201, H2/H3), declared before the draw.",
+  "base": "calibration/local_accuracy_20261023/r71_params.json",
+  "base_set": {
+    "subpolar_heat": 0.0,
+    "subpolar_west": true,
+    "subpolar_offshore_km": 1.0,
+    "subpolar_lat0": 58.0,
+    "subpolar_lat1": 72.0,
+    "subpolar_entry_share": 0.95,
+    "subpolar_path_km": 600.0
+  },
+  "reference": "output/forcing_receipts_20261204/ref71_rebuilt",
+  "reference_name": "r71",
+  "require_forcing_receipts": true,
+  "extra_parts": {
+    "tropical_t": "calibration/tropical_check_20261122t/regions.json",
+    "sealed_r": "calibration/sealed_20261122r/regions.json",
+    "sealed_S18": "calibration/sealed_20261123S18/regions.json",
+    "sealed_U18": "calibration/sealed_20261124U18/regions.json",
+    "retired_d": "calibration/retired_d_20261129/regions.json"
+  },
+  "out": "output/ppe_20261204/W45_rebuilt",
+  "seed": 20261245,
+  "wave1": 40,
+  "knobs": {
+    "subpolar_heat": [
+      15.0,
+      70.0,
+      "lin"
+    ],
+    "subpolar_path_km": [
+      300.0,
+      1000.0,
+      "lin"
+    ],
+    "subpolar_entry_share": [
+      0.9,
+      0.99,
+      "lin"
+    ],
+    "subpolar_lat0": [
+      54.0,
+      62.0,
+      "lin"
+    ],
+    "subpolar_lat1": [
+      66.0,
+      74.0,
+      "lin"
+    ]
+  },
+  "gates": "policy v9 vs r71; pass -> r72; sealed draw from the fourth bank (H1/H2/H3), declared before the draw",
+  "base_note": "r71 as adopted (subpolar_heat 0 at the base point)"
+}

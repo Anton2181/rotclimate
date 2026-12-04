@@ -18,6 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from local_benchmark_protocol import ForcingMismatch, verify_forcing
 
 
 # policy v9 (29 Nov 2026, owner): land boxes south of 60 S are not scored (WorldClim's Antarctic field is off by up to
@@ -25,7 +26,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 EXCLUDED = set(json.loads((Path(__file__).resolve().parents[1] / "calibration/local_accuracy_20261023/excluded_regions_v9.json").read_text())["regions"])
 
 
-def load(folder):
+def load(folder, *, require_forcing=False):
     s = json.loads((folder / "summary.json").read_text())
     if s.get("complete") is not True:
         raise ValueError(f"incomplete run: {folder}")
@@ -35,19 +36,26 @@ def load(folder):
             continue
         if r.get("status") != "passed" or r.get("numerics", {}).get("all_checks_passed") is not True:
             raise ValueError(f"unverified result: {folder} {name}")
+        receipt = r.get("forcing_inputs")
+        if require_forcing and not receipt:
+            raise ForcingMismatch(f"Missing forcing receipt: {folder} {name}")
+        if receipt is not None and not isinstance(receipt, dict):
+            raise ForcingMismatch(f"Invalid forcing receipt: {folder} {name}")
         rows[name] = r
     return rows
 
 
-def paired(out, ref, _unused, parts):
+def paired(out, ref, _unused, parts, *, require_forcing=False):
     R, C = {}, {}
     for part in parts:
-        r, c = load(out / f"{ref}_{part}"), load(out / f"candidate_{part}")
+        r = load(out / f"{ref}_{part}", require_forcing=require_forcing)
+        c = load(out / f"candidate_{part}", require_forcing=require_forcing)
         if set(r) != set(c):
             raise ValueError(f"different regions in {part}")
         for n in r:
             if r[n]["case_identity"] != c[n]["case_identity"] or r[n]["cells"] != c[n]["cells"]:
                 raise ValueError(f"paired geography differs: {n}")
+            verify_forcing(r[n].get("forcing_inputs"), c[n].get("forcing_inputs"), n, required=require_forcing)
         R.update(r); C.update(c)
     return R, C
 

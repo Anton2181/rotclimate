@@ -68,7 +68,7 @@ def test_emulator_reads_log_coordinates_and_reports_every_matched_region(tmp_pat
         (folder / "candidate_params.json").write_text(json.dumps({"a": value}))
     ref = {f"site{i}": {"case_identity": str(i), "cells": 10,
                         "temperature": {"monthly_mae_C": 1.}, "rain": {"loss": 1.}} for i in range(8)}
-    monkeypatch.setattr(finalist_emulate, "paired", lambda *_: (ref, ref))
+    monkeypatch.setattr(finalist_emulate, "paired", lambda *_, **kw: (ref, ref))
     x, pool, regional, names = finalist_emulate.load_measurements({
         "reference_name": "ref", "out": str(tmp_path), "knobs": {"a": [1., 100., "log"]},
     })

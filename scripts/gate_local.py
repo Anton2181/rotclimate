@@ -15,7 +15,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-from local_benchmark_protocol import identity, file_hash, write_json
+from local_benchmark_protocol import identity, file_hash, verify_forcing, write_json
 
 
 def score(s, ref):
@@ -64,6 +64,7 @@ def evaluate(ref, candidate, ref_protocol, candidate_protocol, policy):
         b, c = ref['regions'][name], candidate['regions'][name]
         if b['case_identity'] != c['case_identity'] or b['cells'] != c['cells']:
             raise ValueError('Paired geography or observations differ: '+name)
+        verify_forcing(b.get('forcing_inputs'), c.get('forcing_inputs'), name)
     baseline = measures(ref, names); current = measures(candidate, names)
     if any(v <= 0 for v in baseline.values()): raise ValueError('Reference error must be positive')
     ratios = {key:current[key]/baseline[key]-1 for key in baseline}

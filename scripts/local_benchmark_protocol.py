@@ -65,11 +65,53 @@ def case_hash(case, *, observed_sea=False):
     return digest.hexdigest()
 
 
-def reusable(path, run_identity, grid_identity, cells):
+def forcing_inputs(case):
+    """Fingerprint prepared atmospheric, ocean and circulation inputs."""
+    grid = case.grid
+    fields = (
+        "obs_sst", "obs_pw", "obs_omega", "obs_om700", "obs_rh500", "obs_slp_fall",
+        "obs_albedo", "obs_wind", "model_omega", "zonal_pw", "sea_depth",
+        "chi_pole_ice", "column_lon",
+    )
+    arrays = {name: getattr(grid, name, None) for name in fields}
+    profile = getattr(grid, "plateau_profile", None) or {}
+    arrays.update((f"plateau_profile.{k}", v) for k, v in profile.items())
+    receipt = {}
+    for name, array in sorted(arrays.items()):
+        if array is None:
+            receipt[name] = None
+        else:
+            contiguous = np.ascontiguousarray(array)
+            digest = hashlib.sha256()
+            digest.update(json.dumps([contiguous.shape, contiguous.dtype.str]).encode())
+            digest.update(contiguous.tobytes())
+            receipt[name] = digest.hexdigest()
+    return receipt
+
+
+class ForcingMismatch(ValueError):
+    """The two sides use different or undocumented forcing."""
+
+
+def verify_forcing(reference, candidate, label, *, required=False):
+    """Check prepared inputs, with an explicit compatibility path for older records."""
+    if reference is None or candidate is None:
+        if required:
+            raise ForcingMismatch(f"Missing forcing receipt: {label}")
+        return
+    if reference != candidate:
+        changed = sorted(name for name in reference.keys() | candidate.keys()
+                         if name not in reference or name not in candidate or reference[name] != candidate[name])
+        raise ForcingMismatch(f"Prepared forcing differs: {label} ({', '.join(changed)})")
+
+
+def reusable(path, run_identity, grid_identity, cells, *, forcing=None):
     if not path.exists() or not cells.exists(): return None
     row = json.loads(path.read_text())
     if row.get('identity') != run_identity or row.get('case_identity') != grid_identity:
         raise ValueError('Saved regional inputs differ: '+str(path))
+    if forcing is not None:
+        verify_forcing(row.get('forcing_inputs'), forcing, str(path), required=True)
     if (row.get('status') == 'passed' and row.get('numerics', {}).get('all_checks_passed') is True
             and row.get('cells_sha256') == file_hash(cells)):
         return row

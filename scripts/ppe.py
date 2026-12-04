@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import refit_e75 as R  # noqa: E402
 from gate_v3 import load, paired  # noqa: E402
 from finalist import error_scores, finalist_score  # noqa: E402
+from local_benchmark_protocol import ForcingMismatch  # noqa: E402
 
 
 def load_plan(path):
@@ -83,9 +84,9 @@ def design(plan, out):
     print(len(pts), "points")
 
 
-def region_values(name):
+def region_values(name, *, require_forcing=False):
     d = R.OUT / name
-    Rr, Cc = paired(d, R.REF_NAME, None, list(R.PARTS))
+    Rr, Cc = paired(d, R.REF_NAME, None, list(R.PARTS), require_forcing=require_forcing)
     return {n: [Cc[n]["temperature"]["monthly_mae_C"], Cc[n]["rain"]["loss"],
                 Rr[n]["temperature"]["monthly_mae_C"], Rr[n]["rain"]["loss"]] for n in Rr}
 
@@ -100,15 +101,19 @@ def run(plan, out):
     if missing:
         detail = "\n".join(str(path) for path in missing)
         raise SystemExit(f"Reference summaries are missing. No candidate attempted.\n{detail}")
+    require_forcing = plan.get("require_forcing_receipts", False)
     for part in R.PARTS:
-        load(R.REF / f"{R.REF_NAME}_{part}")
+        load(R.REF / f"{R.REF_NAME}_{part}", require_forcing=require_forcing)
     base = base_params(plan)
     for pt in pending:
         p = dict(base)
         p.update(pt["x"])
         try:
             R.evaluate(pt["name"], p)
-            rec = dict(name=pt["name"], wave=pt["wave"], x=pt["x"], regions=region_values(pt["name"]), ok=True)
+            regions = region_values(pt["name"], require_forcing=require_forcing)
+            rec = dict(name=pt["name"], wave=pt["wave"], x=pt["x"], regions=regions, ok=True)
+        except ForcingMismatch:
+            raise
         except Exception as e:  # a failed numerical check is data too: infeasible
             rec = dict(name=pt["name"], wave=pt["wave"], x=pt["x"], ok=False, error=repr(e)[:300])
         with (out / "results.jsonl").open("a") as f:

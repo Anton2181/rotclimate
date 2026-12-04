@@ -31,7 +31,8 @@ def load_measurements(plan):
         if folder.name == "w1_base" or not params.is_file():
             continue
         try:
-            reference, candidate = paired(folder, plan["reference_name"], None, PARTS)
+            reference, candidate = paired(folder, plan["reference_name"], None, PARTS,
+                                          require_forcing=plan.get("require_forcing_receipts", False))
         except FileNotFoundError:
             continue
         except ValueError as exc:
@@ -39,7 +40,8 @@ def load_measurements(plan):
                 continue
             raise
         present = sorted(reference)
-        current = [(name, reference[name]["case_identity"], reference[name]["cells"]) for name in present]
+        current = [(name, reference[name]["case_identity"], reference[name]["cells"], reference[name].get("forcing_inputs"))
+                   for name in present]
         baseline = policy_errors(reference, present)
         if names is None:
             names, signature, baseline_errors = present, current, baseline

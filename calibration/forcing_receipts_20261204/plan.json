@@ -1,0 +1,7 @@
+{
+  "objective": "Verify that Earth benchmark pairing and cache reuse detect changes in prepared climate forcing, and check whether current public inputs reconstruct two affected r71 development-box results.",
+  "controls": "Use adopted r71 parameters, the existing retired_d definitions for bk_64n_19w and bk_68n_166e, 56 km cells, 1100 km padding and normal strict benchmark numerics. Include both boxes in the same run. Use the existing WorldClim 2.1, WOA18 and NCEP build paths. Pin downloaded inputs by SHA-256 before the benchmark.",
+  "archive": "Read the rounded r71 baseline columns of calibration/ppe_20261123/W44_records/screen_s20.txt. Compare the temperature MAE at two displayed decimal places and rainfall loss at three. Report each mismatch against the displayed precision. Two boxes can qualify the recovery procedure at those boxes and cannot establish equality of all 142 development cases.",
+  "check": "Construct a second real Iceland case with only obs_omega withheld. The legacy case hash should reproduce its blind spot. The new forcing receipt must identify the changed field and reject pairing and reuse when receipts disagree. Validate ordinary identical case reuse and explicit strict behavior on an older record missing a forcing receipt.",
+  "scope": "Keep the original r71 reference location and historical scores intact. Store the pilot in a separate location. No campaign candidate, sentinel, sealed draw or atlas rebuild is part of this check."
+}
