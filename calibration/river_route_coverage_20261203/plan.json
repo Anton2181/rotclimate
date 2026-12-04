@@ -1,0 +1,43 @@
+{
+  "question": "How often does the inherited 200 m3/s large-channel threshold cover river routes present in Stanford ORBIS, on an independent Earth river inventory?",
+  "status": "predeclared descriptive Earth comparison without fitting",
+  "window_lonlat": [-12, 22, 46, 57],
+  "hydrography_search_pad_degrees": 0.25,
+  "source_pixel_km": 1.8401239296,
+  "route_sample_max_km": 0.75,
+  "channel_sample_max_km": 0.75,
+  "discharge_thresholds_m3s": [15, 50, 100, 200, 400, 800],
+  "inherited_threshold_m3s": 200,
+  "distance_tolerance_source_pixels": [1, 2],
+  "primary_distance_tolerance_source_pixels": 2,
+  "routes": "All positive-duration upstream ORBIS edges. Include only sampled line portions inside the window. Keep source edges as listed; shared route corridors may contribute to more than one edge.",
+  "river_inventory": "HydroRIVERS v1.0 Europe, Africa and Asia river lines filtered by DIS_AV_CMS, long-term average discharge estimated by the product. Measure distance to any sampled qualifying reach; sum qualifying sampled HydroRIVERS length inside the same window and compare with the 15 m3/s inventory.",
+  "aggregation": "Use length-weighted route coverage across all included edges; also report edge-equal mean coverage, full edge coverage within sampled resolution, and route-level results. Assign regional cohorts by the length-weighted in-window centroid: Nile (24 to 31.6 N, 29 to 33.5 E, from the archived ORBIS boat speed split), then north of 40 N, then other Mediterranean and Near Eastern routes.",
+  "limits": "ORBIS supplies modeled historical river corridors and no independent negative labels. Modern discharge and historical route geography differ. Proximity does not test continuous, directionally usable links, boat depth, obstructions or seasonal passage. The sweep measures coverage and inventory retained; it cannot select a navigability threshold or transfer it to the atlas.",
+  "sources": {
+    "orbis/new_routes.topojson": {
+      "url": "https://orbis.stanford.edu/new_routes.topojson",
+      "sha256": "d8ea818898c187ac3b6f5bb200ad8c97b70ce960bfb128b35d41ff3ba91186e8"
+    },
+    "orbis/o_sites.csv": {
+      "url": "https://orbis.stanford.edu/o_sites.csv",
+      "sha256": "4a986548808f5732fa0c118ede2a74f62840e9df902a3bfcd82316baa00c3ebc"
+    },
+    "europe.source": {
+      "url": "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_eu_shp.zip",
+      "sha256": "500da7d36ceee0aa4c82dd625f5c53d80ba2f7ac14ad022cd3a6601bf55068e5"
+    },
+    "africa.source": {
+      "url": "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_af_shp.zip",
+      "sha256": "63cc615134d8812b73f27ee9dfd9d790c520af96bc609dfc97bcd47811fec125"
+    },
+    "asia.source": {
+      "url": "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_as_shp.zip",
+      "sha256": "29780b0a75f90024f22e7e2029e5e3045f7325cda0528db65c5cc4c864b98525"
+    },
+    "ne_10m_land.zip": {
+      "url": "https://naturalearth.s3.amazonaws.com/10m_physical/ne_10m_land.zip",
+      "sha256": "e547d749445eaa0964aba76738090ec88f5e63c4585122170f98c67a7ea922dc"
+    }
+  }
+}
