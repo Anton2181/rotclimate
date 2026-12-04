@@ -1677,6 +1677,16 @@ class ClimateModel:
                         # Atlantic air reaches West Siberia aloft (NCEP DJF 850 hPa -11..-14 C, model mixed air
                         # -18..-21) but not Yakutia (-24, model right). Fade by the upwind sea share within
                         # continental_mean_sea_km (West Siberia 0.09-0.23, Yakutia 0.02-0.07)
+                        if p.continental_mean_sea_sst_full > 0 and getattr(self, '_sst_last', None) is not None:
+                            # e203e: only sea the model keeps warm through the winter sends mild air (the Norwegian
+                            # Sea, not Hudson Bay at freezing): running minimum of the model's own SST, forgetting
+                            # over a year (1 K per month), refreshed monthly
+                            sm = getattr(self, '_e203_smin', None)
+                            self._e203_smin = (np.array(self._sst_last, copy=True) if sm is None
+                                               else np.minimum(self._sst_last, sm + dt_days / 30.0))
+                            self._e203_sage = getattr(self, '_e203_sage', 1e9) + dt_days
+                            if self._e203_sage >= 30.0:
+                                self._e203_w = None; self._e203_sage = 0.0
                         if p.continental_mean_sea_ice and ice_state is not None:
                             # e203c: a sea the model freezes in winter (Hudson Bay, the Baltic's north) sends no ocean
                             # air: count it as land, from the model's own winter ice (running maximum, forgetting
@@ -1704,6 +1714,10 @@ class ClimateModel:
                             if p.continental_mean_sea_ice and getattr(self, '_e203_imax', None) is not None:
                                 base = g.land_frac if fld is None else fld
                                 fld = base + (1.0 - base) * np.clip(self._e203_imax / p.continental_mean_sea_ice_full, 0.0, 1.0)
+                            if p.continental_mean_sea_sst_full > 0 and getattr(self, '_e203_smin', None) is not None:
+                                base = g.land_frac if fld is None else fld
+                                warm = np.clip((self._e203_smin + 1.8) / p.continental_mean_sea_sst_full, 0.0, 1.0)
+                                fld = base + (1.0 - base) * (1.0 - warm)
                             sea_up = 1.0 - self._upwind_land(p.continental_mean_sea_km, fld)
                             if p.continental_mean_sea_crest_m > 0:
                                 # e203b: a high range upwind stops the ocean air (the Rockies before the Midwest and the

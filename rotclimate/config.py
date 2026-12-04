@@ -413,6 +413,7 @@ class Params:
     continental_mean_sea_ice: bool = False  # e203c: the e203 upwind sea counts the model's winter-frozen sea (running max of its ice) as land: Hudson Bay is a cold source, not ocean air
     continental_mean_sea_ice_full: float = 1.0  # e203c: model winter ice share counted as fully frozen (the model keeps Hudson Bay at 0.4-0.7 ice)
     continental_mean_sea_lake_km2: float = 0.0  # e203d: enclosed water bodies (not cut by the map edge) smaller than this count as land in the e203 sea share (the Canadian Shield lakes); 0 = off
+    continental_mean_sea_sst_full: float = 0.0  # e203e: on-map sea counts in the e203 sea share by its yearly-minimum model SST above -1.8 C over this many K (Hudson Bay at freezing drops out); 0 = off
     continental_depth_lat: float = 0.0  # e32: e23's deep-continent amplification ramps in from this latitude to +20 deg (0 = everywhere, as before)
     continentality_lat: float = 0.0  # e33: the continental (chi > 0.5) widening of the seasons ramps in from this latitude to +20 deg (0 = everywhere)
     subgrid_orographic: float = 0.0  # e34: ascent from sub-grid hills, x relief (km) x wind speed / 5 m/s (0 = none)
