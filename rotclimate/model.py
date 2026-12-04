@@ -1672,6 +1672,19 @@ class ClimateModel:
                                                      else np.full(lat.shape, 1.0e4))
                             a_c = a_c * np.clip((self._e159_inland - p.continental_mean_season_inland_km) / 400.0, 0.0, 1.0)
                         dark = dark * np.maximum(1.0 - a_c * s_c, 0.0)
+                    if p.continental_mean_sea > 0:
+                        # e203: the cold pools are stirred away where ocean air still arrives along the westerlies:
+                        # Atlantic air reaches West Siberia aloft (NCEP DJF 850 hPa -11..-14 C, model mixed air
+                        # -18..-21) but not Yakutia (-24, model right). Fade by the upwind sea share within
+                        # continental_mean_sea_km (West Siberia 0.09-0.23, Yakutia 0.02-0.07)
+                        if getattr(self, '_e203_w', None) is None:
+                            sea_up = 1.0 - self._upwind_land(p.continental_mean_sea_km)
+                            if p.continental_mean_sea_crest_m > 0:
+                                # e203b: a high range upwind stops the ocean air (the Rockies before the Midwest and the
+                                # Mackenzie; the low Urals let the Atlantic air into West Siberia)
+                                sea_up = sea_up * np.exp(-self._upwind_crest(p.continental_mean_sea_km) / p.continental_mean_sea_crest_m)
+                            self._e203_w = np.clip(1.0 - p.continental_mean_sea * sea_up, 0.0, 1.0)
+                        dark = dark * self._e203_w
                     centre = centre - p.continental_mean * dark * self.pole_land * np.clip(chi, 0.0, 1.0)
                     if p.cold_pool_ice > 0 and ice_state is not None:
                         # e162: a sea the model itself has frozen over, far south of its latitude's ice edge (Hudson
