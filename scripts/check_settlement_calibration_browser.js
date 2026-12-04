@@ -6,11 +6,12 @@ const { chromium } = require('playwright');
     const p = await b.newPage({ viewport: { width: w, height: 900 }, colorScheme: scheme }); const bad = [];
     p.on('response', r => { if (r.status() >= 400) bad.push(r.url()); }); p.on('pageerror', e => bad.push(String(e)));
     await p.goto(base, { waitUntil: 'networkidle' });
-    const s = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, rows: document.querySelectorAll('tbody tr').length,
+    const s = await p.evaluate(() => ({ over: document.documentElement.scrollWidth - innerWidth, rows: document.querySelector('tbody').rows.length,
+      footprintRows: document.querySelector('#footprint-evidence tbody')?.rows.length ?? 0,
       imgs: [...document.images].every(i => i.complete && i.naturalWidth > 0), bg: getComputedStyle(document.body).backgroundColor }));
     const links = await p.$$eval('a[href]', a => a.map(x => x.href).filter(h => !h.endsWith('.md')));
     for (const h of links) { const r = await p.request.get(h); if (r.status() >= 400) bad.push(h); }
-    if (s.over > 0 || s.rows !== 11 || !s.imgs || bad.length) { console.error('FAIL', w, scheme, s, bad); process.exit(1); }
+    if (s.over > 0 || s.rows !== 11 || s.footprintRows !== 5 || !s.imgs || bad.length) { console.error('FAIL', w, scheme, s, bad); process.exit(1); }
     if (w === 390) await p.screenshot({ path: `/tmp/claude-0/-home-user-rotclimate/102a023a-f7ac-5ee0-b069-1ee48d6f8e91/scratchpad/sc_${scheme}.png`, fullPage: false });
     console.log('ok', w, scheme, s.bg, links.length, 'links'); await p.close();
   }

@@ -1,0 +1,35 @@
+{
+  "question": "Can training-only dispersion calibration improve predictive ranges for city footprints at supplied Earth sites?",
+  "fixed_inputs": {
+    "output/geographic_extent_transfer_20261117/qualification.json": "c6b4f137d2e1f28bcc2422ad26f41431b49fd57b7bf3ce5bd91e30464f8062c5",
+    "output/geographic_extent_transfer_20261117/design.npz": "797ffac76d74737120db4dce1fccbdce2332d52db8a61c17c11bf4e5db5d0269",
+    "output/geographic_extent_transfer_20261117/results.json": "226fb16da9ae048875d2a116a3d738d5eedfb4e5cb5cd93cd9c9779b45ba4cd8",
+    "output/geographic_extent_transfer_20261117/ensembles.npz": "aa5642b4cdee236314dc4b19c56e3db6a7f02a03a6bbff04b8b71a4cce7b28f5",
+    "output/roman_benchmark_20261117/qualification.json": "888e48e7d0cfc4aa8faec605b463e92a1c0d0a37e6a7c4099c5b8bf7de5ff2ca",
+    "output/roman_benchmark_20261117/preparation.json": "53a0e720d600fc9891039f3b6b2e5b4a290ab25e6b48866586a8f7c89cb21ce3",
+    "output/roman_benchmark_20261117/predictions.csv": "36a1dea8d38a53448544d49d1ee9c3920eb97d7da94689a13ee73beb460ec705",
+    "output/urban_measurement_pilot_20261116/design.npz": "5a035b67de3a248ab74ba9c89c59ec60ac675b42064369d7941e446a63282ae2",
+    "output/settlement_locations_20261110/rome_inputs.npz": "dd98cc76af9aa5e7a68f771647546df1ec2116b5315ec830f6e4b2c9e888ac9e"
+  },
+  "targets": "Use the original float64 city areas from the hash-verified measurement-pilot parent design. Read only row identifiers and eligibility flags from the sealed Roman prediction table. Cross-check original strict basis, province codes, archived baseline means, draws and scores.",
+  "design": "Keep all 664 original rows, the supplied centres, archived hinterland population feature, quadrants, 120 km projected buffers, inner and outer least-squares means, area bounds, clipped normal draws and seeds 1000..1255. Independently reconstruct the geographic masks before scoring.",
+  "models": [
+    "M0",
+    "H_reference"
+  ],
+  "scale_multipliers": [
+    0.5,
+    0.625,
+    0.75,
+    0.875,
+    1.0,
+    1.125,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "selection": "For each mean model and outer fold, multiply the pooled inner-held-out log residual RMS by each candidate. Evaluate the resulting bounded distributions against the three inner-held-out regions using mean log-area CRPS per region. Choose the smallest equal-region mean, breaking ties by proximity to 1 then smaller scale. Use all eligible inner rows, including the same mixed-basis training records as the reference. Reuse the same draws across candidates.",
+  "assessment": "Compare the selected multiplier against 1 for both mean models. Report log-area CRPS, empirical coverage and median width of the central 80% interval, and mean ensemble total area divided by observed total. Show all existing cohorts and geographic quadrants. Keep empty cells explicit. Check training isolation by perturbing outer outcomes. Check sorted CRPS against pairwise CRPS and rerun in a separate output directory.",
+  "development_gate": "For H_reference, paired log-area CRPS improves at least 1% in both pooled AD200-compatible and strict cohorts, no strict quadrant incurs over 2% CRPS loss, absolute 80% coverage error does not increase in either pooled cohort, and absolute area-total bias does not increase in either pooled cohort. This gate screens development candidates. Display H versus M0 separately, including the previously observed northeast shortfall.",
+  "scope": "Conditional predictive footprints at known sites in an exposed, mixed-basis, phase-undated catalogue. Regional total ratios are diagnostics and never drive tuning. No all-data fit, reserve data access, population conversion, or live atlas update."
+}
