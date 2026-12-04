@@ -546,6 +546,19 @@ async function checkViewport(browser, base, receipt, width) {
         legend: /fifth closest Earth lake site/, expectedRows: timing.climates[mode].lakes,
       });
     }
+    if (receipt.satellite_lake_ice) {
+      const satellite = JSON.parse(await fs.readFile(path.join(root, 'satellite_lake_ice_receipt.json'), 'utf8'));
+      const record = satellite.climates[mode];
+      const id = 'satellite_lake_ice_analogues';
+      const legend = /22 winters of satellite lake ice status/;
+      if (satellite.map_frequency) {
+        await checkCatchmentScenarios(page, base, mode, record, {
+          id, directory: id, initial: 'coverage', legend, mapCount: 3, csvName: 'coverage.csv', expectedRows: record.lakes,
+        });
+      } else {
+        await checkCoverageMap(page, base, mode, { id, directory: id, legend, expectedRows: record.lakes });
+      }
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -573,6 +586,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.lake_harvest) console.log(width + 'px: all three lake harvest maps verified');
   if (receipt.seasonal_lake_catch) console.log(width + 'px: all three seasonal lake catch maps verified');
   if (receipt.lake_ice_timing) console.log(width + 'px: lake ice climate coverage verified');
+  if (receipt.satellite_lake_ice) console.log(width + 'px: satellite lake ice analogue coverage and enabled views verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 

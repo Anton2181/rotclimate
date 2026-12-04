@@ -41,25 +41,30 @@ def analogue_support(path):
     return cKDTree(feature), float(np.quantile(distances, .9))
 
 
-def map_layer(target, meta, fine_land, lake, labels, north, distance_ratio):
+def render_lake_colors(path, meta, fine_land, lake, labels, north, colors):
     size = meta["width"], meta["height"]
     physical = np.asarray(Image.fromarray(fine_land).resize(size, Image.Resampling.NEAREST))
     lake_up = np.asarray(Image.fromarray(lake).resize(size, Image.Resampling.NEAREST))
     label_up = np.asarray(Image.fromarray(labels.astype(np.int32)).resize(size, Image.Resampling.NEAREST))
     y, x = np.nonzero(ndi.binary_dilation(outline(north, physical, size)) & physical)
     dash = (x + y) % 12 < 7
-    paints = np.array([ImageColor.getrgb(color) for color in COLORS], np.uint8)
-    colors = np.searchsorted(BANDS, distance_ratio, side="right")
-    colors[distance_ratio <= 1.] = 0
+    paints = np.array([ImageColor.getrgb(color) for color in colors], np.uint8)
     raster = np.full((*physical.shape, 3), (207, 225, 238), dtype=np.uint8)
     raster[physical] = (231, 220, 193)
-    raster[lake_up] = paints[colors[label_up[lake_up] - 1]]
+    raster[lake_up] = paints[label_up[lake_up] - 1]
     image = Image.fromarray(raster)
     draw = ImageDraw.Draw(image)
     for x0, y0, x1, y1, *_ in meta["rivers_sim"]:
         draw.line((x0, y0, x1, y1), fill="#a3bdcc", width=1)
     draw.point(list(zip(x[dash], y[dash])), fill="#544753")
-    image.save(target / "coverage.webp", lossless=True)
+    image.save(path, lossless=True)
+
+
+def map_layer(target, meta, fine_land, lake, labels, north, distance_ratio):
+    colors = np.searchsorted(BANDS, distance_ratio, side="right")
+    colors[distance_ratio <= 1.] = 0
+    paint = [COLORS[i] for i in colors]
+    render_lake_colors(target / "coverage.webp", meta, fine_land, lake, labels, north, paint)
     items = [dict(color=c, label=l) for c, l in zip(COLORS, LABELS)] + [
         dict(color="#544753", label="Dashed outline · former steppe target"),
         dict(color="#a3bdcc", label="Generated rivers"),
