@@ -4,8 +4,8 @@ waves of emulator-chosen candidates (history-matching style). Replaces one-knob-
     python3 -I scripts/ppe.py design   PLAN.json      # space-filling (scrambled Sobol) design -> OUT/design.json
     python3 -I scripts/ppe.py run      PLAN.json      # evaluate every pending point (resumable) -> OUT/results.jsonl
     python3 -I scripts/ppe.py fit      PLAN.json      # fit emulators, leave-one-out check, sensitivities -> OUT/emulator.json
-    python3 -I scripts/ppe.py propose  PLAN.json K    # K new points from the emulator (best feasible + spread) -> design
-    python3 -I scripts/ppe.py report   PLAN.json      # evaluated points ranked by the v4 objective
+    python3 -I scripts/ppe.py propose  PLAN.json K    # K new points from the emulator (best ranked + spread) -> design
+    python3 -I scripts/ppe.py report   PLAN.json      # evaluated points ranked by the plan objective
     python3 -I scripts/ppe.py import   PLAN.json      # copy an earlier ensemble's results, re-referenced (plan import_from)
 
 Each evaluation runs the candidate on the development parts (refit_e75.evaluate, paired with the plan's reference).
@@ -23,7 +23,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import refit_e75 as R  # noqa: E402
-from gate_v3 import paired  # noqa: E402
+from gate_v3 import load, paired  # noqa: E402
+from finalist import error_scores, finalist_score  # noqa: E402
 
 
 def load_plan(path):
@@ -91,10 +92,18 @@ def region_values(name):
 
 def run(plan, out):
     done = {r["name"] for r in read_results(out)}
+    pending = [pt for pt in read_design(out) if pt["name"] not in done]
+    if not pending:
+        return
+    missing = [R.REF / f"{R.REF_NAME}_{part}" / "summary.json" for part in R.PARTS
+               if not (R.REF / f"{R.REF_NAME}_{part}" / "summary.json").is_file()]
+    if missing:
+        detail = "\n".join(str(path) for path in missing)
+        raise SystemExit(f"Reference summaries are missing. No candidate attempted.\n{detail}")
+    for part in R.PARTS:
+        load(R.REF / f"{R.REF_NAME}_{part}")
     base = base_params(plan)
-    for pt in read_design(out):
-        if pt["name"] in done:
-            continue
+    for pt in pending:
         p = dict(base)
         p.update(pt["x"])
         try:
@@ -131,13 +140,31 @@ def objective(plan, s55, t, p, s49):
     return s55 + pen
 
 
+def selection_scores(plan, candidate, reference, names, guard_regions):
+    if plan.get("policy") == "v9":
+        return finalist_score(*error_scores(candidate, reference))
+    return objective(plan, *gate_terms(candidate, reference, names, guard_regions))
+
+
+def measurement_arrays(plan, records):
+    if not records:
+        raise ValueError("No successful climate ensemble measurements")
+    cohort = records[0]["regions"].keys()
+    names = sorted(cohort)
+    for record in records:
+        if record["regions"].keys() != cohort:
+            raise ValueError(f"{record['name']} has a different region pool")
+    x = np.array([to_unit(plan, record["x"]) for record in records])
+    all_errors = np.array([[record["regions"][n] for n in names] for record in records])
+    reference = all_errors[0, :, 2:]
+    if not np.all(all_errors[:, :, 2:] == reference):
+        raise ValueError("Ensemble measurements use different paired reference errors")
+    return names, x, all_errors[:, :, :2], reference
+
+
 def training(plan, out):
-    res = [r for r in read_results(out) if r.get("ok")]
-    names = sorted(res[0]["regions"])
-    X = np.array([to_unit(plan, r["x"]) for r in res])
-    Y = np.array([[[r["regions"][n][0], r["regions"][n][1]] for n in names] for r in res])     # [m, n, 2]
-    Rf = np.array([[res[0]["regions"][n][2], res[0]["regions"][n][3]] for n in names])
-    return res, names, X, Y, Rf
+    records = [r for r in read_results(out) if r.get("ok")]
+    return records, *measurement_arrays(plan, records)
 
 
 def fit_gps(X, Y):
@@ -165,7 +192,7 @@ def predict(gps, U):
 
 
 def t_names_of(plan):
-    if plan.get("policy") == "v6":
+    if plan.get("policy") in ("v6", "v9"):
         return json.loads((ROOT / "calibration/regimes_20261124/regimes_v2.json").read_text())["regimes"]
     t = []
     for part, spec in plan.get("extra_parts", {}).items():
@@ -181,28 +208,33 @@ def fit(plan, out):
     from sklearn.base import clone
     m = len(X)
     idx = np.linspace(0, m - 1, min(m, 20)).astype(int)
-    truth, pred = [], []
+    predictions = []
     for i in idx:
         keep = np.arange(m) != i
         g2 = []
         for j, row in enumerate(gps):
             g2.append([clone(gp).set_params(kernel=gp.kernel_, optimizer=None).fit(X[keep], np.log(Y[keep, j, q]))
                        for q, gp in enumerate(row)])
-        pc = predict(g2, X[i:i + 1])
-        truth.append(float(gate_terms(Y[i:i + 1], Rf, names, tn)[0][0]))
-        pred.append(float(gate_terms(pc, Rf, names, tn)[0][0]))
-    truth, pred = np.array(truth), np.array(pred)
+        predictions.append(predict(g2, X[i:i + 1])[0])
+    if plan.get("policy") == "v9":
+        truth = selection_scores(plan, Y[idx], Rf, names, tn)
+        pred = selection_scores(plan, np.asarray(predictions), Rf, names, tn)
+    else:
+        truth = gate_terms(Y[idx], Rf, names, tn)[0]
+        pred = gate_terms(np.asarray(predictions), Rf, names, tn)[0]
     # sensitivity: mean inverse length scale of the S55-weighted terms across regions
     inv = np.zeros(X.shape[1])
     for row in gps:
         for gp in row:
             inv += 1.0 / np.asarray(gp.kernel_.k1.k2.length_scale)
     sens = dict(sorted(zip(plan["knobs"], (inv / inv.sum()).round(3).tolist()), key=lambda kv: -kv[1]))
-    rep = dict(points=m, loo_rmse_S55=float(np.sqrt(np.mean((truth - pred) ** 2))),
-               loo_corr=float(np.corrcoef(truth, pred)[0, 1]), loo=list(zip(truth.round(4).tolist(), pred.round(4).tolist())),
-               sensitivity=sens)
+    score_key = "finalist" if plan.get("policy") == "v9" else "S55"
+    rmse_key = f"loo_rmse_{score_key}"
+    rep = dict(points=m, loo_corr=float(np.corrcoef(truth, pred)[0, 1]),
+               loo=list(zip(truth.round(4).tolist(), pred.round(4).tolist())), sensitivity=sens)
+    rep[rmse_key] = float(np.sqrt(np.mean((truth - pred) ** 2)))
     (out / "emulator.json").write_text(json.dumps(rep, indent=1) + "\n")
-    print(json.dumps({k: rep[k] for k in ("points", "loo_rmse_S55", "loo_corr", "sensitivity")}, indent=1))
+    print(json.dumps({k: rep[k] for k in ("points", rmse_key, "loo_corr", "sensitivity")}, indent=1))
     return gps, names, Rf, tn
 
 
@@ -214,12 +246,11 @@ def propose(plan, out, k):
     U = qmc.Sobol(d, scramble=True, seed=int(rng.integers(1 << 30))).random(2 ** 15)
     # also local samples around the best evaluated points
     res, _, X, Y, _ = training(plan, out)
-    s55, t, p, s49 = gate_terms(Y, Rf, names, tn)
-    best = X[np.argsort(objective(plan, s55, t, p, s49))[:5]]
-    loc = np.clip(np.repeat(best, 2000, 0) + rng.normal(0, 0.06, (5 * 2000, d)), 0, 1)
+    best = X[np.argsort(selection_scores(plan, Y, Rf, names, tn), kind="stable")[:5]]
+    loc = np.clip(np.repeat(best, 2000, 0) + rng.normal(0, 0.06, (len(best) * 2000, d)), 0, 1)
     U = np.vstack([U, loc])
     pred = np.vstack([predict(gps, U[i:i + 4096]) for i in range(0, len(U), 4096)])
-    obj = objective(plan, *gate_terms(pred, Rf, names, tn))
+    obj = selection_scores(plan, pred, Rf, names, tn)
     order = np.argsort(obj)
     pick = []
     for i in order:                                     # best first, at least 0.12 apart in the unit cube
@@ -264,9 +295,14 @@ def report(plan, out):
     res, names, X, Y, Rf = training(plan, out)
     tn = t_names_of(plan)
     s55, t, p, s49 = gate_terms(Y, Rf, names, tn)
-    obj = objective(plan, s55, t, p, s49)
-    for i in np.argsort(obj)[:15]:
-        print(f"{res[i]['name']:10s} obj {obj[i]:.4f}  S55 {s55[i]:.4f} T {t[i]:+.3f} P {p[i]:+.3f} S49 {s49[i]:.4f}")
+    obj = selection_scores(plan, Y, Rf, names, tn)
+    for i in np.argsort(obj, kind="stable")[:15]:
+        if plan.get("policy") == "v9":
+            print(f"{res[i]['name']:10s} M3 {obj[i]:.4f}  S{len(names)} {s55[i]:.4f} "
+                  f"T {t[i]:+.3f} P {p[i]:+.3f} worst regime {s49[i]:.4f}")
+        else:
+            print(f"{res[i]['name']:10s} obj {obj[i]:.4f}  S55 {s55[i]:.4f} "
+                  f"T {t[i]:+.3f} P {p[i]:+.3f} S49 {s49[i]:.4f}")
     print(len(res), "evaluated;", sum(1 for r in read_results(out) if not r.get("ok")), "failed")
 
 

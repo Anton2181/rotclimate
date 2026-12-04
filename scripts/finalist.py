@@ -10,6 +10,8 @@ had over-wetted). Writes CAND_DIR/finalist.json.
 """
 import json, sys
 from pathlib import Path
+
+import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "scripts"))
 from gate_v3 import paired, score
 
@@ -17,13 +19,41 @@ PARTS = ["dev31", "retired_a", "retired_b", "retired_c", "tropical_t", "sealed_r
 K, W = 5, 0.25
 
 
+def error_scores(candidate, reference):
+    """Return policy pool scores and per-region ratios from paired T and P errors."""
+    candidate, reference = np.asarray(candidate, float), np.asarray(reference, float)
+    if (reference.ndim != 2 or not len(reference) or reference.shape[-1] != 2
+            or candidate.shape[-2:] != reference.shape):
+        raise ValueError("Finalist errors must pair the same regions and two metrics")
+    if (not np.isfinite(candidate).all() or not np.isfinite(reference).all()
+            or np.any(candidate < 0.) or np.any(reference <= 0.)):
+        raise ValueError("Finalist scores require finite errors and positive reference errors")
+    pool = np.mean(candidate.mean(axis=-2) / reference.mean(axis=0), axis=-1)
+    per_region = np.mean(candidate / reference, axis=-1)
+    return pool, per_region
+
+
+def harm_penalty(regional_scores):
+    """Charge the largest five positive excesses, with unused slots worth zero."""
+    values = np.asarray(regional_scores, float)
+    worst = np.sort(values, axis=-1)[..., -K:]
+    return W * np.maximum(worst - 1., 0.).sum(axis=-1) / K
+
+
+def finalist_score(pool_score, regional_scores):
+    return pool_score + harm_penalty(regional_scores)
+
+
+def policy_errors(rows, names):
+    return np.array([[rows[n]["temperature"]["monthly_mae_C"], rows[n]["rain"]["loss"]] for n in names])
+
+
 def objective(d, ref):
     R, C = paired(d, ref, None, PARTS)
     s = score(R, C, list(R))["S"]
-    si = {n: 0.5 * C[n]["temperature"]["monthly_mae_C"] / R[n]["temperature"]["monthly_mae_C"]
-             + 0.5 * C[n]["rain"]["loss"] / R[n]["rain"]["loss"] for n in R}
-    worst = sorted(si.items(), key=lambda x: -x[1])[:K]
-    pen = W * sum(max(0.0, v - 1.0) for _, v in worst) / K
+    _, regional = error_scores(policy_errors(C, R), policy_errors(R, R))
+    worst = sorted(zip(R, regional.tolist()), key=lambda x: -x[1])[:K]
+    pen = float(harm_penalty(regional))
     return dict(S=s, penalty=pen, obj=s + pen, worst=worst, n=len(R))
 
 

@@ -1,52 +1,120 @@
-import json,sys,numpy as np
+"""Propose parameter candidates under the exact finalist scoring formula.
+
+    python -I scripts/finalist_emulate.py PLAN.json CANDIDATES.json
+
+Fit a pool emulator and a regional emulator for each scored development region.
+The ranked candidates are predictions for subsequent measured evaluation.
+"""
+from __future__ import annotations
+
+import argparse
+import json
 from pathlib import Path
-sys.path.insert(0,'scripts')
-from finalist import objective, PARTS
-from gate_v3 import paired, score
-plan=json.load(open(sys.argv[1])); runs=Path(plan['out'])/'runs'
-knobs=list(plan['knobs']); lo=np.array([plan['knobs'][k][0] for k in knobs]); hi=np.array([plan['knobs'][k][1] for k in knobs])
-X=[];Y=[];Sv=[];names=None
-for d in sorted(runs.iterdir()):
-    if d.name=='w1_base' or not (d/'candidate_params.json').exists(): continue
-    try: R,C=paired(d,plan.get('reference_name','r65'),None,PARTS)
-    except Exception as e: continue
-    p=json.load(open(d/'candidate_params.json'))
-    names=names or sorted(R)
-    if sorted(R)!=names: continue
-    si=[0.5*C[n]['temperature']['monthly_mae_C']/R[n]['temperature']['monthly_mae_C']+0.5*C[n]['rain']['loss']/R[n]['rain']['loss'] for n in names]
-    X.append((np.array([p[k] for k in knobs])-lo)/(hi-lo)); Y.append(si); Sv.append(score(R,C,list(R))['S'])
-X=np.array(X);Y=np.array(Y);Sv=np.array(Sv)
-print('runs',len(X),'corr S vs mean si',np.corrcoef(Sv,Y.mean(1))[0,1], 'S/mean', (Sv/Y.mean(1)).mean())
-from sklearn.gaussian_process import GaussianProcessRegressor as G
-from sklearn.gaussian_process.kernels import RBF,WhiteKernel,ConstantKernel as Ck
-import warnings; warnings.filterwarnings('ignore')
-def fit(y):
-    g=G(Ck(1.0)*RBF(np.ones(len(knobs))*0.5,(0.05,10))+WhiteKernel(1e-4,(1e-7,1e-1)),normalize_y=True,n_restarts_optimizer=1); g.fit(X,y); return g
-gS=fit(Sv)
-# emulate only regions that ever exceed 1.05
-idx=[i for i in range(len(names)) if Y[:,i].max()>1.03]
-print('tail regions',len(idx))
-gs={i:fit(Y[:,i]) for i in idx}
-def obj(Z):
-    S=gS.predict(Z); T=np.stack([gs[i].predict(Z) for i in idx],1)
-    ex=np.sort(np.maximum(T-1,0),1)[:,::-1][:,:5]
-    return S+0.25*ex.mean(1),S,T
-# LOO-ish check on training points
-o,_,_=obj(X); print('train emulated obj min',o.min())
-rng=np.random.default_rng(1); Z=rng.random((40000,len(knobs)))
-o,S,T=obj(Z); best=np.argsort(o)[:400]
-# local refine
-for it in range(3):
-    seeds=Z[best[:50]]; Z2=np.clip(np.repeat(seeds,200,0)+rng.normal(0,0.05/(it+1),(50*200,len(knobs))),0,1)
-    Z=np.vstack([Z[best],Z2]); o,S,T=obj(Z); best=np.argsort(o)[:400]
-# pick 8 diverse
-pick=[]
-for b in best:
-    if all(np.linalg.norm(Z[b]-Z[c])>0.06 for c in pick): pick.append(b)
-    if len(pick)==8: break
-out=[]
-for b in pick:
-    v={k:float(lo[j]+Z[b][j]*(hi[j]-lo[j])) for j,k in enumerate(knobs)}
-    tops=sorted([(names[idx[j]],T[b][j]) for j in range(len(idx))],key=lambda x:-x[1])[:3]
-    print(round(o[b],4),round(S[b],4),{k:round(x,2) for k,x in v.items()},[(n,round(t,3)) for n,t in tops]); out.append(v)
-json.dump(out,open(sys.argv[2],'w'),indent=1)
+import sys
+import warnings
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from finalist import PARTS, error_scores, finalist_score, policy_errors
+from gate_v3 import paired
+from ppe import from_unit, to_unit
+
+
+def load_measurements(plan):
+    runs = ROOT / plan["out"] / "runs"
+    names, signature = None, None
+    samples, pool, regional = [], [], []
+    for folder in sorted(runs.iterdir()):
+        params = folder / "candidate_params.json"
+        if folder.name == "w1_base" or not params.is_file():
+            continue
+        try:
+            reference, candidate = paired(folder, plan["reference_name"], None, PARTS)
+        except FileNotFoundError:
+            continue
+        except ValueError as exc:
+            if str(exc).startswith("incomplete run:"):
+                continue
+            raise
+        present = sorted(reference)
+        current = [(name, reference[name]["case_identity"], reference[name]["cells"]) for name in present]
+        baseline = policy_errors(reference, present)
+        if names is None:
+            names, signature, baseline_errors = present, current, baseline
+        if signature != current or not np.array_equal(baseline_errors, baseline):
+            raise ValueError(f"{folder} has a different finalist reference")
+        samples.append(to_unit(plan, json.loads(params.read_text())))
+        score, regions = error_scores(policy_errors(candidate, present), baseline)
+        pool.append(score)
+        regional.append(regions)
+    if len(samples) < 2:
+        raise ValueError("At least two measured, paired candidates are required")
+    x = np.asarray(samples)
+    if not np.isfinite(x).all():
+        raise ValueError("Finalist coordinates must be finite")
+    return x, np.asarray(pool), np.asarray(regional), names
+
+
+def fit_emulators(x, pool, regional):
+    from sklearn.exceptions import ConvergenceWarning
+    from sklearn.gaussian_process import GaussianProcessRegressor
+    from sklearn.gaussian_process.kernels import ConstantKernel, RBF, WhiteKernel
+
+    def fit(y):
+        kernel = ConstantKernel(1.) * RBF(np.full(x.shape[1], .5), (.05, 10.)) + WhiteKernel(1e-4, (1e-7, 1e-1))
+        emulator = GaussianProcessRegressor(kernel, normalize_y=True, n_restarts_optimizer=1, random_state=1)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", ConvergenceWarning)
+            return emulator.fit(x, y)
+
+    return fit(pool), [fit(column) for column in regional.T]
+
+
+def predict(emulators, coordinates):
+    pool, regional = emulators
+    return pool.predict(coordinates), np.column_stack([model.predict(coordinates) for model in regional])
+
+
+def propose(plan):
+    x, observed_pool, observed_regional, names = load_measurements(plan)
+    emulators = fit_emulators(x, observed_pool, observed_regional)
+    rng = np.random.default_rng(1)
+    coordinates = rng.random((40000, x.shape[1]))
+    for step in range(4):
+        pool, regional = predict(emulators, coordinates)
+        objective = finalist_score(pool, regional)
+        best = np.argsort(objective, kind="stable")[:400]
+        if step < 3:
+            seeds = coordinates[best[:50]]
+            nearby = np.clip(np.repeat(seeds, 200, axis=0)
+                             + rng.normal(0, .05 / (step + 1), (50 * 200, x.shape[1])), 0., 1.)
+            coordinates = np.vstack((coordinates[best], nearby))
+    chosen = []
+    for idx in best:
+        if all(np.linalg.norm(coordinates[idx] - coordinates[old]) > .06 for old in chosen):
+            chosen.append(idx)
+        if len(chosen) == 8:
+            break
+    print(f"{len(x)} measured candidates, {len(names)} scored regions")
+    output = []
+    for idx in chosen:
+        point = from_unit(plan, coordinates[idx])
+        worst = sorted(zip(names, regional[idx]), key=lambda item: -item[1])[:3]
+        print(round(objective[idx], 4), round(pool[idx], 4), {k: round(v, 2) for k, v in point.items()},
+              [(name, round(score, 3)) for name, score in worst])
+        output.append(point)
+    return output
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("plan", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    args.output.write_text(json.dumps(propose(json.loads(args.plan.read_text())), indent=1) + "\n")
+
+
+if __name__ == "__main__":
+    main()
