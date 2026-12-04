@@ -77,3 +77,24 @@ With pressure (e48 / model high), land fetch, distance to open sea, sea warmth (
 valley depth (e176) all tested, no remaining physical separator between Yakutia and West Siberia / Mackenzie is
 known. Further NE Siberia work needs new observations (e.g. reanalysis 2 m vs 850 hPa winter inversion strength,
 cloud cover) to locate the missing process.
+
+## NCEP reanalysis check (4 Dec 2026): Yakutia's cold is in the free air, not the inversion or the cloud
+NCEP/NCAR LTM (psl.noaa.gov thredds ncep.reanalysis.derived: surface/air.sig995.mon.ltm, pressure/air.mon.ltm level
+850, other_gauss/tcdc.eatm.mon.ltm), DJF:
+| point | sfc (sigma .995) | 850 hPa | 850 - sfc | total cloud |
+|---|---|---|---|---|
+| Yakutsk 62N 130E | -31.5 | -24.3 | +7.2 | 42 % |
+| Verkhoyansk 67N 133E | -32.5 | -23.7 | +8.8 | 48 % |
+| Kolyma 66N 150E | -27.7 | -24.1 | +3.5 | 71 % |
+| W Siberia 58N 60E | -13.1 | -11.0 | +2.1 | 48 % |
+| W Siberia 57N 84E | -16.2 | -14.0 | +2.2 | 45 % |
+| Mackenzie 66N 124W | -20.2 | -15.2 | +5.0 | 46 % |
+| NW Canada 62N 122W | -17.1 | -13.3 | +3.8 | 53 % |
+| Yukon 63N 136W | -15.1 | -12.6 | +2.5 | 55 % |
+Yakutia's 850 hPa air is 10-13 C colder than West Siberia's and 9 C colder than the Mackenzie's; the extra
+surface inversion adds only ~5 C, and cloud does not separate (42-48 % in both). So the model's missing piece is
+the cold winter AIR MASS over East Siberia (the tropospheric cold pole), i.e. too much maritime heat reaching the
+mixed air the heat solve carries, not the 2 m layer (e128 / e176 work on that layer and are already fitted). The
+separator to build: the decay of advected ocean heat in the mixed air along the winter flow path (Atlantic air
+reaches West Siberia at 850 hPa; East Siberia is fed by air that has crossed 5,000+ km of snow or the frozen Arctic).
+A test: the model's winter mixed-air temperature against NCEP 850 + a standard lapse at these points.
