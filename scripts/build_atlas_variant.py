@@ -215,6 +215,7 @@ def main():
     shutil.copy(ROOT / "atlas" / "coverage.js", out / "coverage.js")
     shutil.copy(ROOT / "atlas" / "presence-mobility.js", out / "presence-mobility.js")
     shutil.copy(ROOT / "atlas" / "settled-reach.js", out / "settled-reach.js")
+    shutil.copy(ROOT / "atlas" / "evidence.js", out / "evidence.js")
     if (ROOT / "atlas" / "foraging.js").exists():
         shutil.copy(ROOT / "atlas" / "foraging.js", out / "foraging.js")
     p.to_json(out / "params.json")

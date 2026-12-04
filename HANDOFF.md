@@ -11482,3 +11482,10 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
 - 4 Dec, owner decision: future world calibrations score worlds by the GEOMETRIC mean of per-zone values (uneven
   zone results otherwise). New objectives zonefit_geo / zonefit_geo_rivers (rotclimate/score.py; floor 0.01 on
   F1 and strict recall, same realism penalties) and calibrate mode guarded_geo_rivers. Use these at the r80 world fit.
+
+## Secondary atlas: Mediterranean + steppe side venture (4 Dec 2026)
+- atlases/med_steppe_fit: run 2 best world (calibration/med_steppe_v2_20261204/world/best_params.json), r72 physics, ds8,
+  layouts 1-3 (build 1199 s). Linked from the hub under "Side ventures" (scripts/build_fit_hub.py), NOT in ACTIVE.
+- Claude copy: https://claude.ai/artifact/HyyjhQofSC8HFDFGtm8rK3 (v1-4: 96 files in 2 batches + downloads capability +
+  evidence.js). Packed copy smoke-tested (scripts/check_atlas_smoke.js passed, no errors/404s).
+- Fix: build_atlas_variant.py did not copy atlas/evidence.js (page 404); now copied.
