@@ -42,7 +42,7 @@ from rotclimate import earth  # noqa: E402
 from rotclimate.config import Params  # noqa: E402
 from rotclimate.koppen import monthly_stats  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
-from local_benchmark_protocol import case_hash, file_hash, freeze, reusable, write_json  # noqa: E402
+from local_benchmark_protocol import case_hash, file_hash, forcing_inputs, freeze, reusable, write_json  # noqa: E402
 
 DEV19 = ["california", "iberia", "southeast_us", "levant", "central_asia", "east_china", "east_australia", "mexico",
          "chile", "cape", "sw_australia", "south_brazil", "japan",
@@ -89,7 +89,8 @@ def one(job):
     grid_identity = case_hash(case, observed_sea=p.sst_source == 'observed')
     record_path = Path(out)/'cases'/f'{region}.json'
     cells_path = Path(out)/'cells'/f'{region}.npz'
-    previous = reusable(record_path, run_identity, grid_identity, cells_path)
+    forcing = forcing_inputs(case)
+    previous = reusable(record_path, run_identity, grid_identity, cells_path, forcing=forcing)
     if previous is not None:
         print(f'{region}: reusing verified result', flush=True)
         return previous
@@ -102,7 +103,8 @@ def one(job):
             raise ValueError('Invalid climate fields')
     except Exception as error:
         record = dict(region=region, status='failed', identity=run_identity, case_identity=grid_identity,
-                      error=repr(error), numerics=getattr(res, 'numerics', None), seconds=time.monotonic()-started)
+                      forcing_inputs=forcing, error=repr(error), numerics=getattr(res, 'numerics', None),
+                      seconds=time.monotonic()-started)
         write_json(record_path, record)
         return record
     pr = res.params
@@ -115,7 +117,7 @@ def one(job):
     rain = local_metrics(np.maximum(st["Pm"], 0.0), np.nan_to_num(case.obs_P), m)
     rain["annual_spearman"] = spearman(Ps.sum(0), Po.sum(0))
     rec = dict(region=region, status='passed', identity=run_identity, case_identity=grid_identity,
-               cells=int(m.sum()), temperature=temperature_metrics(Ts, To), rain=rain,
+               forcing_inputs=forcing, cells=int(m.sum()), temperature=temperature_metrics(Ts, To), rain=rain,
                numerics=getattr(res, "numerics", None))
     ii, jj = np.nonzero(m)
     temporary = cells_path.with_suffix('.tmp')
