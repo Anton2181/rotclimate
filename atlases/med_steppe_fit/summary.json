@@ -1,0 +1,214 @@
+{
+ "params": "calibration/med_steppe_v2_20261204/world/best_params.json",
+ "downsample": 8,
+ "image_scale": 3,
+ "seeds": [
+  1,
+  2,
+  3
+ ],
+ "seconds": 1199,
+ "strict_accuracy": 0.2423911215739028,
+ "zonefit": 0.1472577617225856,
+ "recall": {
+  "cold_wet": 0.17053364269141533,
+  "cold_dry": 0.4539939332659252,
+  "warm_wet": 0.0,
+  "med": 0.3620574482297929,
+  "swamp": 0.0,
+  "tree": 0.0,
+  "hot_dry": 0.7392156862745098
+ },
+ "mediterranean": {
+  "dry_share": 0.542752171008684,
+  "cs_share": 0.3787575150300601
+ },
+ "numerics": {
+  "downsample": 8,
+  "steps_per_year": 25,
+  "seasonal_spinup_years": 0,
+  "seasonal_require_convergence": false,
+  "picard_iters": 256,
+  "t_iters": 192,
+  "t_relaxation": 0.25,
+  "transport_scheme": "upwind",
+  "t_adaptive_retries": 2,
+  "t_anderson": true,
+  "t_require_convergence": true,
+  "moisture_relaxation": 0.25,
+  "moisture_residual_tol": 0.01,
+  "moisture_require_convergence": true,
+  "solver_rtol": 1e-06,
+  "solver_max_iter": 2000,
+  "solver_require_convergence": true,
+  "solver_recover": true
+ },
+ "observed_numerics": {
+  "members": [
+   {
+    "linear_solves": 2570,
+    "linear_unconverged": 0,
+    "linear_methods": {
+     "sor": 2570
+    },
+    "temperature_steps": 33,
+    "temperature_unconverged": 0,
+    "temperature_max_update_c": 0.04993921828897108,
+    "accelerated_stages": 0,
+    "moisture_checked": true,
+    "moisture_unconverged": 0,
+    "all_checks_passed": true
+   },
+   {
+    "linear_solves": 2482,
+    "linear_unconverged": 0,
+    "linear_methods": {
+     "sor": 2482
+    },
+    "temperature_steps": 33,
+    "temperature_unconverged": 0,
+    "temperature_max_update_c": 0.0494349432726402,
+    "accelerated_stages": 0,
+    "moisture_checked": true,
+    "moisture_unconverged": 0,
+    "all_checks_passed": true
+   },
+   {
+    "linear_solves": 2539,
+    "linear_unconverged": 0,
+    "linear_methods": {
+     "sor": 2539
+    },
+    "temperature_steps": 33,
+    "temperature_unconverged": 0,
+    "temperature_max_update_c": 0.04958874346169484,
+    "accelerated_stages": 0,
+    "moisture_checked": true,
+    "moisture_unconverged": 0,
+    "all_checks_passed": true
+   }
+  ],
+  "all_checks_passed": true
+ },
+ "fit_objective": "zonefit",
+ "fit_score": 0.1472577617225856,
+ "whittaker": {
+  "strict": {
+   "profile": "strict",
+   "score": 0.3897515082286258,
+   "macro_hard": 0.2281402396038079,
+   "macro_soft": 0.5513627768534437,
+   "outside_share": 0.0,
+   "per_zone": {
+    "cold_wet": {
+     "cells": 862,
+     "hard": 0.0,
+     "soft": 0.11720816621911988
+    },
+    "cold_dry": {
+     "cells": 1978,
+     "hard": 0.6289180990899899,
+     "soft": 0.9922131796342204
+    },
+    "warm_wet": {
+     "cells": 2841,
+     "hard": 0.0,
+     "soft": 0.01618598767684923
+    },
+    "med": {
+     "cells": 2994,
+     "hard": 0.11022044088176353,
+     "soft": 0.9428348741737927
+    },
+    "swamp": {
+     "cells": 1257,
+     "hard": 0.0,
+     "soft": 0.0002120915630808951
+    },
+    "tree": {
+     "cells": 942,
+     "hard": 0.0,
+     "soft": 0.8131223828998997
+    },
+    "hot_dry": {
+     "cells": 1020,
+     "hard": 0.8578431372549019,
+     "soft": 0.9777627558071427
+    }
+   }
+  },
+  "broad": {
+   "profile": "broad",
+   "score": 0.5212057133805204,
+   "macro_hard": 0.2318853554246691,
+   "macro_soft": 0.8105260713363717,
+   "outside_share": 0.0,
+   "per_zone": {
+    "cold_wet": {
+     "cells": 862,
+     "hard": 0.00580046403712297,
+     "soft": 0.675308922280774
+    },
+    "cold_dry": {
+     "cells": 1978,
+     "hard": 0.6289180990899899,
+     "soft": 0.9922131796342204
+    },
+    "warm_wet": {
+     "cells": 2841,
+     "hard": 0.020415346708905314,
+     "soft": 0.41119395146870885
+    },
+    "med": {
+     "cells": 2994,
+     "hard": 0.11022044088176353,
+     "soft": 0.9428348741737927
+    },
+    "swamp": {
+     "cells": 1257,
+     "hard": 0.0,
+     "soft": 0.8403904024572715
+    },
+    "tree": {
+     "cells": 942,
+     "hard": 0.0,
+     "soft": 0.8339784135326921
+    },
+    "hot_dry": {
+     "cells": 1020,
+     "hard": 0.8578431372549019,
+     "soft": 0.9777627558071427
+    }
+   }
+  }
+ },
+ "harvest": {
+  "crop_capacity": 96963563.05179939,
+  "pastoral_capacity": 6887989.571462694,
+  "food_capacity": 103851552.6624033,
+  "settlement_base": 84306724.4892717,
+  "settlement_no_malaria": 86872997.10298377,
+  "land_km2": 3290735.211683006,
+  "population": {
+   "endemic": {
+    "frontier": 11751632.831487484,
+    "central": 27364046.47400647,
+    "core": 69032329.69945072
+   },
+   "absent": {
+    "frontier": 12109349.178368969,
+    "central": 28197000.232938517,
+    "core": 71133654.09844318
+   }
+  },
+  "crops": [
+   0.6568643894267523,
+   0.012916615647080975,
+   0.04727277591477687,
+   0.0,
+   0.2829462190113895
+  ],
+  "double_crop_share": 0.0019642969226700852,
+  "mean_malaria": 0.1788566649422029
+ }
+}
