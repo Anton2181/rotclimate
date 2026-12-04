@@ -11466,3 +11466,8 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   calibration/local_accuracy_20261023/r72_params.json, r72w_params.json, r72_adoption.json. M1 transfer r72w vs r71w
   S97 1.0003 [1.0000, 1.0008] (pool has no Iceland/Greenland box; +0.0003 is the southern Chile side effect).
   Atlas / release not yet rebuilt on r72.
+- 4 Dec: e203c (ice-aware) and e203d (lake-aware) sea share for the continental_mean fade, both default off:
+  NEGATIVE. The model's Hudson Bay ice max is only 0.4-0.7, and the Hudson ring stays as faded as West Siberia
+  (weights 0.3-0.5 vs 0.27-0.64). An upwind-sea fade can't tell Hudson Bay from the Kara/Barents fetch. Next options:
+  a barrier-aware off-grid west fetch (earth.py), or drop e203 and target the Yakutia inversion and West Siberia air
+  mass directly. The hot-dry cold bias has no lead yet.
