@@ -15,7 +15,10 @@ from world_campaign_r71 import SPACE, FIXED, assert_world_only
 from local_benchmark_protocol import write_json
 from rotclimate import calibrate as C
 
-FOLDER = ROOT / 'calibration/med_steppe_20261204'
+FOLDER = ROOT / next((a.split('=', 1)[1] for a in sys.argv if a.startswith('--plan=')), 'calibration/med_steppe_20261204')
+
+
+MODE = json.loads((FOLDER / 'plan.json').read_text()).get('mode', 'medsteppe')
 
 
 def search(plan, resume):
@@ -24,10 +27,10 @@ def search(plan, resume):
     fixed = {n: float(enc[C.NAMES.index(n)]) for n in FIXED}
     ctrl = FOLDER / 'start_score.json'
     if not ctrl.exists():
-        r = C.evaluate_params(base, 'medsteppe', seeds=plan['layouts'], ensemble_objective='climate')
+        r = C.evaluate_params(base, MODE, seeds=plan['layouts'], ensemble_objective='climate')
         write_json(ctrl, r); print('start', r['two_target'], flush=True)
     best = C.calibrate(FOLDER / 'world', plan['evaluations'], base, sigma0=plan['sigma'], popsize=plan['popsize'],
-                       workers=plan['workers'], seed=plan['seed'], fixed=fixed, mode='medsteppe', seeds=plan['layouts'],
+                       workers=plan['workers'], seed=plan['seed'], fixed=fixed, mode=MODE, seeds=plan['layouts'],
                        race=0., stds={'north_bearing': 0.05}, resume=resume, ensemble_objective='climate')
     assert_world_only(load_params(FOLDER / 'world/best_params.json'), base)
     write_json(FOLDER / 'best_result.json', best); print('done', best.get('two_target'), flush=True)
@@ -37,7 +40,7 @@ def check(plan):
     out = {}
     for tag, path in [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
         p = load_params(path).replace(downsample=8)
-        r = C.evaluate_params(p, 'medsteppe', seeds=[1, 2, 3], ensemble_objective='climate')
+        r = C.evaluate_params(p, MODE, seeds=[1, 2, 3], ensemble_objective='climate')
         out[tag] = dict(two_target=r['two_target'], accuracy=r['accuracy'], recall=r['recall'],
                         zonefit=r['zonefit_score'], mediterranean=r['mediterranean'])
         print(tag, json.dumps(out[tag]['two_target']), flush=True)
@@ -50,7 +53,7 @@ def maps(plan):
     from rotclimate.model import ClimateModel, ensemble_mean
     from rotclimate.score import evaluate
     from rotclimate.koppen import CODES, classify, rgb_image
-    out = ROOT / 'output/med_steppe'; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / 'output/' + FOLDER.name; out.mkdir(parents=True, exist_ok=True)
     rows = {}
     for tag, path in [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
         p = load_params(path).replace(downsample=8)

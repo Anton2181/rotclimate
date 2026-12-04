@@ -1,0 +1,32 @@
+{
+ "task": "Side venture v2 (owner 4 Dec 2026: 'score it differently rather than just an average'): Mediterranean + steppe world calibration with a balanced score",
+ "declared": "2026-12-04, before any v2 search result; run 1 (plain average) stopped at 151/241 because its best world traded the Mediterranean away (Cs 0.00, BS 0.84 mostly hot steppe)",
+ "targets": {
+  "med_cs": "share of the painted Mediterranean zone classed Koppen Cs",
+  "steppe_bsk": "share of the painted steppe zone (cold_dry, mean T < 18 C by its own definition) classed COLD steppe Koppen BSk; hot steppe BSh and desert BW do not count"
+ },
+ "objective": "sqrt((med_cs + 0.01) (steppe_bsk + 0.01)) - 0.01 (geometric mean, floor 0.01): a world scores high only when both zones are right",
+ "physics": "calibration/local_accuracy_20261023/r72w_params.json (unchanged; Earth accuracy first)",
+ "start": "calibration/med_steppe_v2_20261204/start.json",
+ "start_note": "run 1's best world under the v2 score (eval 91: Cs 0.53, BSk 0.17; v2 score 0.300); r72w physics",
+ "free": "the W7 space: latitude, north bearing, the six surrounding-land shares and their relief, tilt (8-45), eccentricity (0-0.06), perihelion, starlight (0.96-1.04), greenhouse (-2..8 W m-2), land by latitude (0.4-1.8)",
+ "fixed": "retrograde, off-map continuity 300 km, terrain tiers, year/day/radius, all physics",
+ "downsample": 32,
+ "layouts": [
+  1,
+  2,
+  3,
+  17,
+  23
+ ],
+ "evaluations": 241,
+ "popsize": 12,
+ "sigma": 0.1,
+ "seed": 205,
+ "workers": 4,
+ "stds": {
+  "north_bearing": 0.05
+ },
+ "report": "best world's two targets and what it costs every painted zone vs the start world; ds8 check (layouts 1-3) of start vs best; Koppen maps; not adopted into the atlas unless the owner decides",
+ "mode": "medsteppe2"
+}
