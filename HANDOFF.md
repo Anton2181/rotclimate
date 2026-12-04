@@ -11454,3 +11454,9 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   (its mixed air is right), West Siberia's mixed winter air is 5-7 C too cold. snow_inversion_s 80 fixes much of
   Yakutia (-0.4..-1.2 C MAE) but worsens West Siberia until its air mass is fixed. e202 snow_inversion_calm (default
   off) no effect. Next: West Siberia's winter air mass, then a joint refit with snow_inversion_s.
+- 4 Dec, e203 continental_mean_sea (default off): full screen NEGATIVE (best c3 S142 0.9943 but dev6 q95 1.010,
+  finalist 1.091): it helps West Siberia / Yakutia / SW Greenland but warms the Hudson Bay ring 1.3-2.2 C because
+  frozen Hudson Bay counts as upwind ocean. Next: ice-aware upwind sea share.
+- 4 Dec, owner decision: a mechanism that acts on one region may be judged on a sealed draw limited to that region
+  (scripts/bank_draw.py window option; must be in the committed declaration). Sealed EEE (7 boxes, 55-75 N 60-10 W)
+  declared and drawn for e198 st18; run queued after the e203 screen.

@@ -113,3 +113,13 @@ e202 snow_inversion_calm (model wind calm share raises the flat-ground inversion
 3-14 m/s thresholds except bk_66n_111e (3.79 -> 2.81) - the valley weight is already full in most boxes.
 Order of work: first fix West Siberia's too-cold winter air mass (Atlantic heat in the mixed air, NCEP 850 -11..-14
 vs model -18..-21), then raise snow_inversion_s toward 80 in a joint refit.
+
+## e203 continental_mean_sea screen (4 Dec 2026) - NEGATIVE, default off
+Full screens vs r71 (continental_mean_sea 4, crest 800 m): c1 alone S142 1.0119 dev6 q95 1.030 finalist 1.138;
+c2 + snow_inversion_s 80: 1.0002 / 1.018 / 1.115; c3 + continental_mean 8.0: 0.9943 / 1.010 / 1.091. All fail.
+Gains where intended: bk_58n_60e 4.11 -> 2.89, bk_60n_70e 2.20 -> 1.61, bk_57n_84e 2.47 -> 1.93, bk_62n_126e
+4.15 -> 3.13 (c3), u2_56n_135e 2.81 -> 2.08, SW Greenland 3.53 -> 1.92-2.16, bk_43n_105w 3.83 -> 2.77.
+Harm: the Hudson Bay ring warms 1.3-2.2 C (u2_59n_76w 1.45 -> 2.82-3.19, u_53n_92w 1.73 -> 3.19-3.60, u2_49n_93w,
+bk_60n_95w 2.63 -> 4.14-4.87, bk_65n_68w, nova_scotia 1.68 -> 2.83). Cause: the upwind sea share counts Hudson Bay
+(frozen Nov-Jun, a cold source) as ocean air. Next: count only sea the model keeps ice-free in winter (the model's
+own ice in the upwind ray, cached after spin-up), then re-screen c3.
