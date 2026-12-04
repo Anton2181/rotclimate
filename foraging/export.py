@@ -18,6 +18,7 @@ from scipy.sparse import csr_matrix
 from harvest.export import (climate_arrays, color_image, geometry, physical_metadata,
                             surface_months, tiers)
 from .forcing import ROOT, aquatic_annual, daily_resources, miami_npp, specification
+from .variability import MODE as VARIABILITY_MODE, variability_layer
 
 MODES = [
     ('density_people_km2','forage_density','Foraging density','people/km² · finite-horizon foraging scenario',.001,10.,True),
@@ -147,21 +148,16 @@ def map_aquatic_inputs(atlas, meta, native_shape, shape, aquatic):
     from rotclimate.config import Params
     from rotclimate.ebm import ZonalClimate
     from rotclimate.geography import source_layers
-    from scripts.vector_rivers import river_classes
+    from rotclimate.river_network import from_metadata
     layers = source_layers(); land = layers['land']; H, W = land.shape
     km_px = meta['mi_per_px']*1.609344*meta['width']/W
     water = ~land                                         # sea and lakes, as WorldClim leaves both empty
     coast = np.exp(-ndi.distance_transform_edt(~water)*km_px/aquatic['coast_scale_km'])
     radius = aquatic['radius_km']/km_px
     r = int(np.ceil(radius)); yy, xx = np.mgrid[-r:r+1, -r:r+1]; disc = (np.hypot(yy, xx) <= radius).astype(float)
-    original = np.asarray(Image.open(ROOT/'data/source/original/rivers.png'))[..., 3]/255.
-    streams, navigable = river_classes(original)
-    lines = streams | navigable
-    sampling = meta['mi_per_px']*1.609344*meta['width']/original.shape[1]
-    ys, xs = np.nonzero(lines)
-    river_km = np.zeros((H, W))
-    np.add.at(river_km, (np.minimum((ys+.5)*H/original.shape[0], H-1).astype(int),
-                         np.minimum((xs+.5)*W/original.shape[1], W-1).astype(int)), 1.12*sampling*aquatic['map_river_scale'])
+    # Exact D8 edge lengths, rather than skeleton pixels from the drawing.
+    # The inherited map/reference scale stays explicit pending a new Earth test.
+    river_km = from_metadata(meta, (H, W)).length_km * land * aquatic['map_river_scale']
     from scipy.signal import fftconvolve
     disc_km2 = disc.sum()*km_px**2
     rivers = np.maximum(fftconvolve(river_km, disc, mode='same'), 0)*100./disc_km2
@@ -246,7 +242,7 @@ def lifeway_layers(data, fields, land, elevation, meta, coast):
     return layers
 
 
-def images_and_layers(data, fields, land, elevation, meta):
+def images_and_layers(data, fields, land, elevation, meta, averaging_years):
     layers=[]
     from rotclimate.geography import source_layers
     coast=source_layers()['land']
@@ -263,6 +259,7 @@ def images_and_layers(data, fields, land, elevation, meta):
             unit=unit,vmin=lo,vmax=hi,stops=palette,log=log,tiers=tier,controls=[],
             note='Adapted FORGE human model with Miami productivity and explicit vegetation/prey proxies. Finite-horizon scenario; check local convergence. It is separate from c.200 AD farming and census allocation.'))
     layers+=lifeway_layers(data,fields,land,elevation,meta,coast)
+    layers.append(variability_layer(data, fields, land, coast, meta, averaging_years))
     return layers
 
 
@@ -270,6 +267,8 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
     """Build a reproducible resource scenario, preserving all existing climate data."""
     from .models import ForagingParams, simulate_foraging
     atlas=Path(atlas);data=atlas/'data';meta=json.loads((data/'atlas.json').read_text());spec=specification()
+    from rotclimate.river_network import require_harvest_network
+    require_harvest_network(data, meta)
     if not isinstance(coarsen,int) or coarsen<1 or not isinstance(chunk_cells,int) or chunk_cells<1:
         raise ValueError('Need positive integer analysis coarsening and chunk size')
     run=dict(spec['run']);run['years']=int(years if years is not None else run['years'])
@@ -278,8 +277,7 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
     shape=(math.ceil(native_shape[0]/coarsen),math.ceil(native_shape[1]/coarsen))
     sources=[*sorted((ROOT/'foraging').glob('*.py')),ROOT/'data/foraging_model.json',
              ROOT/'harvest/export.py',ROOT/'rotclimate/geography.py',ROOT/'scripts/land_people.py',
-             ROOT/'scripts/vector_rivers.py',ROOT/'data/source/elevation.png',ROOT/'data/source/rivers.png',
-             ROOT/'data/source/original/rivers.png']
+             ROOT/'rotclimate/river_network.py',ROOT/'data/source/elevation.png']
     if (ROOT/'data/forager_lifeways.json').exists():
         sources.append(ROOT/'data/forager_lifeways.json')
     aquatic=spec.get('aquatic')
@@ -297,6 +295,8 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
         if (previous.get('fingerprint')==fingerprint and meta.get('foraging',{}).get('fingerprint')==fingerprint
                 and all((data/(id+s+'.webp')).exists() for _,id,*_ in MODES for s in ['', '_tiers'])
                 and (not (ROOT/'data/forager_lifeways.json').exists() or (data/'forage_lifeway.webp').exists())
+                and (data/f'{VARIABILITY_MODE}.webp').exists()
+                and any(layer['id'] == VARIABILITY_MODE for layer in meta['layers'])
                 and (data/'foraging.bin').exists() and sha(data/'foraging.bin')==previous.get('binary_sha256')):
             print('Foraging scenario already matches '+str(atlas),flush=True);return previous
     print('Building adapted foraging scenario on '+str(shape)+' grid: '+str(atlas),flush=True)
@@ -352,7 +352,8 @@ def export(atlas, *, coarsen=4, chunk_cells=512, years=None, force=False):
     fields={k:np.asarray(v,dtype=np.uint8 if k in ['converged','floor_limited','unsupported'] else np.float32) for k,v in fields.items()}
     names,province_fraction=province_fractions(data,fine_fraction,shape)
     summary,provinces=aggregates(fields,land_fraction,cell_area,names,province_fraction)
-    arrays=pack_fields(fields,land,data/'foraging.bin');layers=images_and_layers(data,fields,land,elev,meta)
+    arrays=pack_fields(fields,land,data/'foraging.bin')
+    layers=images_and_layers(data,fields,land,elev,meta,run['averaging_years'])
     info=dict(version=1,fingerprint=fingerprint,inputs=inputs,binary_sha256=sha(data/'foraging.bin'),
         shape=list(shape),width=meta['width'],height=meta['height'],
         cell_width_px=meta['width']/shape[1],cell_height_px=meta['height']/shape[0],

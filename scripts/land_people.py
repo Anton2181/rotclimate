@@ -17,8 +17,8 @@ climate cache):
 * staple crops of a Han / Parthian world around 200 AD (wheat, barley,
   foxtail millet, paddy rice, date palm): a GAEZ-style check of each crop's
   temperature window, heat sum and season water balance (FAO-33 yield
-  response, Doorenbos & Kassam 1979), with irrigation near the drawn rivers
-  (navigable rivers fully, streams in part); low-input yields of the period;
+  response, Doorenbos & Kassam 1979), with irrigation near the generated rivers
+  (large channels fully, streams in part); low-input yields of the period;
   a second crop in the months the first leaves free, at half weight;
 * calories per hectare (the best crop or pair, after seed), in the spirit of
   the Caloric Suitability Index (Galor & Ozak 2016);
@@ -278,20 +278,18 @@ def map_fields(params_path, cache_path, div):
     drawing's grid divided by `div`."""
     from render_satellite import elevation, load, original_terrain
     from rotclimate.model import ClimateModel
-    from vector_rivers import river_classes
+    from rotclimate.river_network import metadata_from_cache, irrigation
 
     p = load(params_path)
     z = np.load(cache_path)
+    river_meta = metadata_from_cache(z)
     Tm, Pm, gl, pad, f = z["Tm"], z["Pm"], z["land"], int(z["pad"]), int(z["f"])
-    land, tier, lake, rivers = original_terrain()
+    land, tier, _ = original_terrain()
     H, W = land.shape
     px_scale = W / 2000.0
     elev = elevation(tier, land, p.tier_tops, px_scale, a_rise=22.0)
-    stream, navigable = river_classes(rivers)
     km_px = MAP_KM / W
-    d_nav = ndi.distance_transform_edt(~navigable) * km_px
-    d_stream = ndi.distance_transform_edt(~stream) * km_px
-    irr = np.maximum(np.exp(-d_nav / 6.0), 0.6 * np.exp(-d_stream / 2.5))
+    irr = irrigation(river_meta, land)
     arable = np.zeros(land.shape, np.float32)
     for k, v in ARABLE_BY_TIER.items():
         arable[tier == k] = v
@@ -315,7 +313,7 @@ def map_fields(params_path, cache_path, div):
     D = np.full(T.shape, 10.0)
     D[:, landb] = dtr(T[:, landb], P[:, landb], elev_b[landb], dist[landb], lat[landb])
     return dict(T=T, P=P, D=D, lat=lat, land=landb, irr=irr_b, arable=arable_b, elev=elev_b,
-                tilt=p.tilt, ws=p.winter_solstice_day, div=div, shape=(h, w), full=(H, W))
+                tilt=p.tilt, ws=p.winter_solstice_day, div=div, shape=(h, w), full=(H, W), river_meta=river_meta)
 
 
 def main():
@@ -332,6 +330,7 @@ def main():
     print(f"analysis done ({time.time() - t0:.0f}s)", flush=True)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    (out / 'river_network.json').write_text(json.dumps(F['river_meta']))
     land = F["land"]
     arrays = {k: np.where(land, v, np.nan).astype(np.float32) if v.dtype != bool else (v & land)
               for k, v in res.items()}

@@ -1,0 +1,613 @@
+{
+  "source": {
+    "ethnographic_atlas_commit": "5aa46eea62815daa283ac67cc757065a1b3be16e",
+    "ethnographic_atlas_url": "https://github.com/D-PLACE/dplace-dataset-ea/tree/5aa46eea62815daa283ac67cc757065a1b3be16e/cldf",
+    "ethnographic_atlas_sha256": {
+      "codes.csv": "48e26b99a563fd6086685805162f0c972b097ddb463ca6d2e5af564de74bee6f",
+      "data.csv": "13485652f24cb6a0e835feaeccad49f6272b3e353fb1d909810041b5404ccd44",
+      "societies.csv": "74912ee53ec45319534f04b9b61948d6ee31b3171c74fed9115464cf09c952af"
+    },
+    "worldclim_url": "https://www.worldclim.org/data/worldclim21.html",
+    "worldclim_sha256": {
+      "wc2.1_10m_tavg.zip": "5e567dcfe94379b94229492849ce91078b1c6e5210aaf435fba449fae6b95405",
+      "wc2.1_10m_prec.zip": "1090f578f6402672a2b6438e252156f6cf867a25002a8ad6ffcbfa19e516ddc6"
+    }
+  },
+  "plan_sha256": "b79906e3455bf00ec36c19b942eeedd88d5250a5a43543f122495345e3dc3b18",
+  "producer_sha256": "5e5073f46bb127555997f753837d9733e6bec2b3aae414da0a3e63414aa24b0e",
+  "reference_sha256": "26af425fd83192097e086450d3fcb68d143fc450f64da0d29fe40ffa7ec919bb",
+  "audit": {
+    "societies": 1291,
+    "excluded": {
+      "missing_or_ambiguous_value": 104,
+      "missing_or_inexact_year": 4,
+      "dates_outside_window": 3,
+      "no_climate_land_within_30km": 0
+    },
+    "retained": 1180
+  },
+  "folds": {
+    "Africa": {
+      "prevalence": {
+        "n": 494,
+        "multiclass_logloss": 1.3918682163861982,
+        "classes": {
+          "mobile_livestock": {
+            "n": 494,
+            "positives": 34,
+            "log_loss": 0.2929321045110818,
+            "brier": 0.06665506759521506,
+            "auc": 0.5
+          },
+          "mobile_other": {
+            "n": 494,
+            "positives": 36,
+            "log_loss": 0.5590778490678144,
+            "brier": 0.18360142003870678,
+            "auc": 0.5
+          },
+          "settled_crops": {
+            "n": 494,
+            "positives": 311,
+            "log_loss": 0.8808793654908715,
+            "brier": 0.337929543978116,
+            "auc": 0.5
+          },
+          "other_residence": {
+            "n": 494,
+            "positives": 113,
+            "log_loss": 0.5407608526148907,
+            "brier": 0.17755030476247688,
+            "auc": 0.5
+          }
+        }
+      },
+      "analogue": {
+        "n": 494,
+        "multiclass_logloss": 1.5721172245568407,
+        "classes": {
+          "mobile_livestock": {
+            "n": 494,
+            "positives": 34,
+            "log_loss": 0.2125010361860792,
+            "brier": 0.06006176665409155,
+            "auc": 0.894725063938619
+          },
+          "mobile_other": {
+            "n": 494,
+            "positives": 36,
+            "log_loss": 0.47883056997509454,
+            "brier": 0.15273771719412355,
+            "auc": 0.7783842794759825
+          },
+          "settled_crops": {
+            "n": 494,
+            "positives": 311,
+            "log_loss": 1.1991861264995431,
+            "brier": 0.4166953518068531,
+            "auc": 0.5398327271449406
+          },
+          "other_residence": {
+            "n": 494,
+            "positives": 113,
+            "log_loss": 0.6210373423468987,
+            "brier": 0.21526234621843626,
+            "auc": 0.5397649408868139
+          }
+        }
+      }
+    },
+    "Western Eurasia": {
+      "prevalence": {
+        "n": 67,
+        "multiclass_logloss": 1.2865565170855262,
+        "classes": {
+          "mobile_livestock": {
+            "n": 67,
+            "positives": 8,
+            "log_loss": 0.43284827162838996,
+            "brier": 0.11234948045271038,
+            "auc": 0.5
+          },
+          "mobile_other": {
+            "n": 67,
+            "positives": 2,
+            "log_loss": 0.36374388750942604,
+            "brier": 0.09439305213360895,
+            "auc": 0.5
+          },
+          "settled_crops": {
+            "n": 67,
+            "positives": 41,
+            "log_loss": 0.7338979550757155,
+            "brier": 0.27022986077075056,
+            "auc": 0.5
+          },
+          "other_residence": {
+            "n": 67,
+            "positives": 16,
+            "log_loss": 0.5499735737502769,
+            "brier": 0.18187914316490908,
+            "auc": 0.5
+          }
+        }
+      },
+      "analogue": {
+        "n": 67,
+        "multiclass_logloss": 2.3816742170347682,
+        "classes": {
+          "mobile_livestock": {
+            "n": 67,
+            "positives": 8,
+            "log_loss": 0.3801439308963274,
+            "brier": 0.10620245287459348,
+            "auc": 0.7542372881355932
+          },
+          "mobile_other": {
+            "n": 67,
+            "positives": 2,
+            "log_loss": 1.3746632160131176,
+            "brier": 0.5241658605146132,
+            "auc": 0.38461538461538464
+          },
+          "settled_crops": {
+            "n": 67,
+            "positives": 41,
+            "log_loss": 1.5366658031070906,
+            "brier": 0.47757082937251505,
+            "auc": 0.524859287054409
+          },
+          "other_residence": {
+            "n": 67,
+            "positives": 16,
+            "log_loss": 0.6166959548108925,
+            "brier": 0.1788316156142859,
+            "auc": 0.6053921568627451
+          }
+        }
+      }
+    },
+    "Eastern Eurasia": {
+      "prevalence": {
+        "n": 138,
+        "multiclass_logloss": 1.095116974825401,
+        "classes": {
+          "mobile_livestock": {
+            "n": 138,
+            "positives": 3,
+            "log_loss": 0.11072253215638615,
+            "brier": 0.021663647342995175,
+            "auc": 0.5
+          },
+          "mobile_other": {
+            "n": 138,
+            "positives": 30,
+            "log_loss": 0.5332869333705087,
+            "brier": 0.1738369221359946,
+            "auc": 0.5
+          },
+          "settled_crops": {
+            "n": 138,
+            "positives": 79,
+            "log_loss": 0.7271266359725836,
+            "brier": 0.2668348835639651,
+            "auc": 0.5
+          },
+          "other_residence": {
+            "n": 138,
+            "positives": 26,
+            "log_loss": 0.4967978648579704,
+            "brier": 0.15750863991695085,
+            "auc": 0.5
+          }
+        }
+      },
+      "analogue": {
+        "n": 138,
+        "multiclass_logloss": 1.0160833129591615,
+        "classes": {
+          "mobile_livestock": {
+            "n": 138,
+            "positives": 3,
+            "log_loss": 0.10491145721905998,
+            "brier": 0.02184721516336148,
+            "auc": 0.5901234567901235
+          },
+          "mobile_other": {
+            "n": 138,
+            "positives": 30,
+            "log_loss": 0.3958070176747804,
+            "brier": 0.12257371463332481,
+            "auc": 0.8342592592592593
+          },
+          "settled_crops": {
+            "n": 138,
+            "positives": 79,
+            "log_loss": 0.7101507386837961,
+            "brier": 0.25250563978380547,
+            "auc": 0.678609740399056
+          },
+          "other_residence": {
+            "n": 138,
+            "positives": 26,
+            "log_loss": 0.5369953394826474,
+            "brier": 0.1777795557957664,
+            "auc": 0.5820741758241759
+          }
+        }
+      }
+    },
+    "North America": {
+      "prevalence": {
+        "n": 282,
+        "multiclass_logloss": 1.7534927898396697,
+        "classes": {
+          "mobile_livestock": {
+            "n": 282,
+            "positives": 0,
+            "log_loss": 0.053049221089815454,
+            "brier": 0.002669444444444444,
+            "auc": null
+          },
+          "mobile_other": {
+            "n": 282,
+            "positives": 205,
+            "log_loss": 1.5300222643898902,
+            "brier": 0.5568358747044917,
+            "auc": 0.5
+          },
+          "settled_crops": {
+            "n": 282,
+            "positives": 37,
+            "log_loss": 0.7527543893468689,
+            "brier": 0.27974367612293144,
+            "auc": 0.5
+          },
+          "other_residence": {
+            "n": 282,
+            "positives": 40,
+            "log_loss": 0.463617221166395,
+            "brier": 0.14127464539007092,
+            "auc": 0.5
+          }
+        }
+      },
+      "analogue": {
+        "n": 282,
+        "multiclass_logloss": 1.8282450872924079,
+        "classes": {
+          "mobile_livestock": {
+            "n": 282,
+            "positives": 0,
+            "log_loss": 0.10792712309023153,
+            "brier": 0.020790244313908603,
+            "auc": null
+          },
+          "mobile_other": {
+            "n": 282,
+            "positives": 205,
+            "log_loss": 1.6236792548200247,
+            "brier": 0.5123368008371316,
+            "auc": 0.4967690845739626
+          },
+          "settled_crops": {
+            "n": 282,
+            "positives": 37,
+            "log_loss": 0.6846984267260973,
+            "brier": 0.24978513514172174,
+            "auc": 0.666519580805295
+          },
+          "other_residence": {
+            "n": 282,
+            "positives": 40,
+            "log_loss": 0.40006787532625404,
+            "brier": 0.11958570068151374,
+            "auc": 0.7098140495867769
+          }
+        }
+      }
+    },
+    "South America": {
+      "prevalence": {
+        "n": 85,
+        "multiclass_logloss": 1.332537653058761,
+        "classes": {
+          "mobile_livestock": {
+            "n": 85,
+            "positives": 1,
+            "log_loss": 0.07930570829936816,
+            "brier": 0.012509103427894276,
+            "auc": 0.5
+          },
+          "mobile_other": {
+            "n": 85,
+            "positives": 30,
+            "log_loss": 0.6680189113946601,
+            "brier": 0.2361402555768899,
+            "auc": 0.5
+          },
+          "settled_crops": {
+            "n": 85,
+            "positives": 13,
+            "log_loss": 0.6451040305837497,
+            "brier": 0.22601988820680147,
+            "auc": 0.5
+          },
+          "other_residence": {
+            "n": 85,
+            "positives": 41,
+            "log_loss": 0.8439505827194936,
+            "brier": 0.3132832033586156,
+            "auc": 0.5
+          }
+        }
+      },
+      "analogue": {
+        "n": 85,
+        "multiclass_logloss": 1.5940110128361753,
+        "classes": {
+          "mobile_livestock": {
+            "n": 85,
+            "positives": 1,
+            "log_loss": 0.046766330334617946,
+            "brier": 0.00954589370873097,
+            "auc": 0.9880952380952381
+          },
+          "mobile_other": {
+            "n": 85,
+            "positives": 30,
+            "log_loss": 0.972821976553241,
+            "brier": 0.28280886647907877,
+            "auc": 0.5951515151515151
+          },
+          "settled_crops": {
+            "n": 85,
+            "positives": 13,
+            "log_loss": 0.9099595108745558,
+            "brier": 0.3424869349058578,
+            "auc": 0.6282051282051282
+          },
+          "other_residence": {
+            "n": 85,
+            "positives": 41,
+            "log_loss": 0.7327705660092899,
+            "brier": 0.26730627554571895,
+            "auc": 0.7078713968957872
+          }
+        }
+      }
+    },
+    "Oceania": {
+      "prevalence": {
+        "n": 114,
+        "multiclass_logloss": 1.2209396468873077,
+        "classes": {
+          "mobile_livestock": {
+            "n": 114,
+            "positives": 0,
+            "log_loss": 0.04451560526246342,
+            "brier": 0.001895672894836511,
+            "auc": null
+          },
+          "mobile_other": {
+            "n": 114,
+            "positives": 17,
+            "log_loss": 0.47208667005262467,
+            "brier": 0.1451245684725849,
+            "auc": 0.5
+          },
+          "settled_crops": {
+            "n": 114,
+            "positives": 40,
+            "log_loss": 0.6685866450600662,
+            "brier": 0.23775549034655824,
+            "auc": 0.5
+          },
+          "other_residence": {
+            "n": 114,
+            "positives": 57,
+            "log_loss": 0.878953266237655,
+            "brier": 0.3275945885760775,
+            "auc": 0.5
+          }
+        }
+      },
+      "analogue": {
+        "n": 114,
+        "multiclass_logloss": 1.0230600286578038,
+        "classes": {
+          "mobile_livestock": {
+            "n": 114,
+            "positives": 0,
+            "log_loss": 0.023653195084478155,
+            "brier": 0.001131948795033184,
+            "auc": null
+          },
+          "mobile_other": {
+            "n": 114,
+            "positives": 17,
+            "log_loss": 0.3697073859743013,
+            "brier": 0.106070835860342,
+            "auc": 0.6391752577319587
+          },
+          "settled_crops": {
+            "n": 114,
+            "positives": 40,
+            "log_loss": 0.6823288639117052,
+            "brier": 0.24591555714962096,
+            "auc": 0.6557432432432433
+          },
+          "other_residence": {
+            "n": 114,
+            "positives": 57,
+            "log_loss": 0.731809420710629,
+            "brier": 0.2647723231180494,
+            "auc": 0.6549707602339181
+          }
+        }
+      }
+    }
+  },
+  "pooled": {
+    "prevalence": {
+      "n": 1180,
+      "multiclass_logloss": 1.4168187415723323,
+      "classes": {
+        "mobile_livestock": {
+          "n": 1180,
+          "positives": 46,
+          "log_loss": 0.18285139645580756,
+          "brier": 0.03853963199187871,
+          "auc": 0.27429836668967106
+        },
+        "mobile_other": {
+          "n": 1180,
+          "positives": 320,
+          "log_loss": 0.7764531026442851,
+          "brier": 0.26665828003679426,
+          "auc": 0.16339752906976746
+        },
+        "settled_crops": {
+          "n": 1180,
+          "positives": 521,
+          "log_loss": 0.78643940952463,
+          "brier": 0.29412656134949927,
+          "auc": 0.2698892348378716
+        },
+        "other_residence": {
+          "n": 1180,
+          "positives": 293,
+          "log_loss": 0.5722192578259301,
+          "brier": 0.191056144776616,
+          "auc": 0.36282133663728255
+        }
+      }
+    },
+    "analogue": {
+      "n": 1180,
+      "multiclass_logloss": 1.5627987056231327,
+      "classes": {
+        "mobile_livestock": {
+          "n": 1180,
+          "positives": 46,
+          "log_loss": 0.15426270116247937,
+          "brier": 0.03949515659886527,
+          "auc": 0.7932482171612606
+        },
+        "mobile_other": {
+          "n": 1180,
+          "positives": 320,
+          "log_loss": 0.8186272587686764,
+          "brier": 0.26109874944292094,
+          "auc": 0.4275763081395349
+        },
+        "settled_crops": {
+          "n": 1180,
+          "positives": 521,
+          "log_loss": 0.9674342054952072,
+          "brier": 0.3392166938497706,
+          "auc": 0.41745476045540997
+        },
+        "other_residence": {
+          "n": 1180,
+          "positives": 293,
+          "log_loss": 0.5769045303848374,
+          "brier": 0.19447723883636528,
+          "auc": 0.6048401060444571
+        }
+      }
+    }
+  },
+  "equal_region_weight": {
+    "prevalence": {
+      "multiclass_logloss": 1.346751966347144,
+      "classes": {
+        "mobile_livestock": 0.16889557382458417,
+        "mobile_other": 0.6877060859641541,
+        "settled_crops": 0.7347248369216426,
+        "other_residence": 0.6290088935577803
+      }
+    },
+    "analogue": {
+      "multiclass_logloss": 1.569198480556193,
+      "classes": {
+        "mobile_livestock": 0.14598384546846574,
+        "mobile_other": 0.8692515701684266,
+        "settled_crops": 0.9538315783004646,
+        "other_residence": 0.606562749781102
+      }
+    }
+  },
+  "northern_holdout": {
+    "prevalence": {
+      "n": 48,
+      "multiclass_logloss": 1.3042437804717293,
+      "classes": {
+        "mobile_livestock": {
+          "n": 48,
+          "positives": 4,
+          "log_loss": 0.3086819833026678,
+          "brier": 0.0784916046894295,
+          "auc": 0.5
+        },
+        "mobile_other": {
+          "n": 48,
+          "positives": 17,
+          "log_loss": 0.6679991263888173,
+          "brier": 0.23622007673668458,
+          "auc": 0.5
+        },
+        "settled_crops": {
+          "n": 48,
+          "positives": 18,
+          "log_loss": 0.6713418701001072,
+          "brier": 0.23913648678492885,
+          "auc": 0.5
+        },
+        "other_residence": {
+          "n": 48,
+          "positives": 9,
+          "log_loss": 0.4939675470905109,
+          "brier": 0.15636100690847898,
+          "auc": 0.5
+        }
+      }
+    },
+    "analogue": {
+      "n": 48,
+      "multiclass_logloss": 1.547714704649862,
+      "classes": {
+        "mobile_livestock": {
+          "n": 48,
+          "positives": 4,
+          "log_loss": 0.3301846087011942,
+          "brier": 0.07928143206262174,
+          "auc": 0.5255681818181818
+        },
+        "mobile_other": {
+          "n": 48,
+          "positives": 17,
+          "log_loss": 0.8737958902628254,
+          "brier": 0.32574812218950827,
+          "auc": 0.9184060721062619
+        },
+        "settled_crops": {
+          "n": 48,
+          "positives": 18,
+          "log_loss": 0.8931522473159633,
+          "brier": 0.28378144740645866,
+          "auc": 0.7027777777777777
+        },
+        "other_residence": {
+          "n": 48,
+          "positives": 9,
+          "log_loss": 0.43680294243737244,
+          "brier": 0.1348089550500704,
+          "auc": 0.7706552706552706
+        }
+      }
+    }
+  },
+  "qualified_classes": [],
+  "support_distance_p90": 2.3001106677841707
+}

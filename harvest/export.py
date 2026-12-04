@@ -40,25 +40,27 @@ def climate_arrays(data, meta):
 
 
 def physical_metadata(meta):
-    return {key:meta[key] for key in ['width','height','mi_per_px','km_per_deg','cell_px','lapse','lapse12',
-                                     'lat_center','north_bearing','world','arrays']}
+    from rotclimate.river_network import identity
+    return {**{key:meta[key] for key in ['width','height','mi_per_px','km_per_deg','cell_px','lapse','lapse12',
+                                      'lat_center','north_bearing','world','arrays']},
+            'river_network':identity(meta)}
 
 
 IRRIGATION_HAND_H0 = 5.0           # plan_D1 D2 (10 m), D2b (5 m; HID 1900 amount, Americas blind; calibration/geography_control_20261107/plan_D1.json)
 
 
 def geometry(meta, shape):
-    """Static coast, arable land and river access, shared by all three fits."""
+    """Coast, arable land and access to this atlas's generated river network."""
     from rotclimate.geography import source_layers
     from scripts.land_people import ARABLE_BY_TIER
-    from scripts.vector_rivers import river_classes
-    sources = [ROOT/'data/source'/name for name in ['elevation.png','rivers.png','original/rivers.png']]
+    from rotclimate.river_network import identity, irrigation, water_distance
+    sources = [ROOT/'data/source/elevation.png', ROOT/'rotclimate/river_network.py']
     terrain = meta.get('world',{}).get('terrain_file','')
     if terrain:                                   # plan_D1: arable share from the slope of the eroded terrain
         sources += [ROOT/terrain, ROOT/'data/arable_slope_model.json']
     key = dict(shape=list(shape), width_km=meta['width']*meta['mi_per_px']*1.609344,
                arable=ARABLE_BY_TIER if not terrain else 'slope', irrigation='distance' if not terrain else f'hand{IRRIGATION_HAND_H0:g}',
-               sources={str(p.relative_to(ROOT)):digest(p) for p in sources})
+               river_network=identity(meta), sources={str(p.relative_to(ROOT)):digest(p) for p in sources})
     stamp = hashlib.sha256(json.dumps(key,sort_keys=True).encode()).hexdigest()
     cache = ROOT/'data/cache'/('harvest_geography_'+stamp[:20]+'.npz')
     if cache.exists():
@@ -87,33 +89,12 @@ def geometry(meta, shape):
         for tier,share in ARABLE_BY_TIER.items():
             arable[layers['tier']==tier] = share
     arable = block(arable)/np.maximum(fraction,1e-12)
-    km_px = meta['mi_per_px']*1.609344
-    water = layers['rivers'] | layers['lake']
-    distance = (ndi.distance_transform_edt(~water)*km_px if water.any()
-                else np.full(land.shape,np.inf))
+    distance = water_distance(meta, land, layers['lake'])
     water_distance = block(np.where(land,distance,0))/np.maximum(fraction,1e-12)
-    original = np.asarray(Image.open(ROOT/'data/source/original/rivers.png'))[...,3]/255.
-    streams,navigable = river_classes(original)
-    sampling = km_px*W/original.shape[1]
-    dn = ndi.distance_transform_edt(~navigable)*sampling if navigable.any() else np.full(original.shape,np.inf)
-    ds = ndi.distance_transform_edt(~streams)*sampling if streams.any() else np.full(original.shape,np.inf)
-    irrigated = np.maximum(np.exp(-dn/6), .6*np.exp(-ds/2.5))
-    if terrain:
-        # plan_D1 D2: x exp(-H / 10 m), H the height above the nearest drawn river cell (HID 1900 blind AUC
-        # 0.539 -> 0.671), at the source resolution the Earth test used (~1.85 km), then block-averaged
-        Y,X = np.mgrid[:H,:W]
-        full_irr = ndi.map_coordinates(irrigated,[(Y+.5)*original.shape[0]/H-.5,(X+.5)*original.shape[1]/W-.5],order=1,mode='nearest')
-        river = layers['rivers'] & land
-        _,(iy,ix) = ndi.distance_transform_edt(~river,return_indices=True)
-        hand = np.where(land, z-z[iy,ix], 0.0)
-        gated = full_irr*np.exp(-np.maximum(hand,0.0)/IRRIGATION_HAND_H0)
-        irrigation = block(np.where(land,gated,0.0))/np.maximum(fraction,1e-12)
-    else:
-        yy,xx = np.mgrid[:h,:w]
-        coordinates = [(yy+.5)*original.shape[0]/h-.5,(xx+.5)*original.shape[1]/w-.5]
-        irrigation = ndi.map_coordinates(irrigated,coordinates,order=1,mode='nearest')
+    irrigated = irrigation(meta, land, z if terrain else None, IRRIGATION_HAND_H0)
+    irrigation_share = block(irrigated)/np.maximum(fraction,1e-12)
     result = dict(land_fraction=fraction.astype(np.float32), arable=arable.astype(np.float32),
-                  water_distance=water_distance.astype(np.float32), irr=irrigation.astype(np.float32))
+                  water_distance=water_distance.astype(np.float32), irr=irrigation_share.astype(np.float32))
     cache.parent.mkdir(parents=True,exist_ok=True)
     np.savez_compressed(cache,**result)
     return result,key
@@ -394,7 +375,7 @@ def images_and_layers(fields,geo,meta,arrays,data):
     ramp('kcal_ha','Food per hectare','million edible kcal/ha/year, after seed',0,8,'green')
     fields['kcal_ha']=original
     ramp('lgp_days','Growing season','days/year warm and wet enough by the FAO growing-period rule',0,365,'green')
-    ramp('irr','Irrigation reach','fraction potentially irrigable near the drawn rivers',0,1,'water')
+    ramp('irr','Irrigation reach','fraction potentially irrigable near generated rivers',0,1,'water')
     ramp('npp','Wild productivity','g dry matter/m²/year · Miami productivity model',0,3000,'green')
     ramp('aridity','Rain / evaporation','annual precipitation / Hargreaves evaporation demand',0,3,'water')
     ramp('malaria','Malaria potential','relative warm/wet physiological potential, 0–1; not infection prevalence',0,1,'disease',
@@ -447,7 +428,7 @@ def export(atlas):
              'scripts/land_people_hexes.py','scripts/vector_rivers.py','data/harvest_model.json',
              'data/harvest_sources.json','data/settlement_reference_regions.json','data/hexgrid.json','ravages/data.json',
              'data/source/elevation.png','data/source/rivers.png','data/source/original/rivers.png',
-             'land/earth.webp','data/arable_slope_model.json','harvest/deltas.py','rotclimate/routing.py','harvest/malaria_v2.py','data/malaria_model.json']]+[ROOT/'data/delta_fan_model.json']*(ROOT/'data/delta_fan_model.json').exists()
+             'land/earth.webp','data/arable_slope_model.json','harvest/deltas.py','rotclimate/routing.py','rotclimate/river_network.py','harvest/malaria_v2.py','data/malaria_model.json']]+[ROOT/'data/delta_fan_model.json']*(ROOT/'data/delta_fan_model.json').exists()
     identity=dict(climate_sha256=digest(data/'atlas.bin'),metadata=physical_metadata(meta),
                   sources={str(p.relative_to(ROOT)):digest(p) for p in sources})
     fingerprint=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()

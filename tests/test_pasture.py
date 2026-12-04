@@ -50,3 +50,15 @@ def test_invalid_shared_land_and_seasonal_inputs_are_rejected():
     with pytest.raises(ValueError):feed_diagnostics(np.ones((12,1)),demand_fraction=1.1)
     bad=np.ones((12,1));bad[0]=np.nan
     with pytest.raises(ValueError):feed_diagnostics(bad)
+
+
+def test_peak_season_preserves_ties_and_unavailable_growth():
+    from harvest.pasture_growth import peak_season
+
+    supply = np.zeros((12, 8))
+    for cell, month in enumerate((2, 3, 6, 9)):
+        supply[month, cell] = 100
+    supply[[1, 2], 4] = 100
+    supply[[2, 3], 5] = 100
+    supply[:, 7] = np.nan
+    np.testing.assert_array_equal(peak_season(supply), [1, 2, 3, 4, 1, 5, 0, 6])

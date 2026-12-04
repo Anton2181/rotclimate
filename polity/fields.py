@@ -135,11 +135,15 @@ def map_climate(data, meta, arrays, shape):
                 wind=np.sqrt(U ** 2 + V ** 2 + sigma ** 2), lat=latitude)
 
 
-def navigable_rivers(shape):
-    from scripts.vector_rivers import river_classes
-    original = np.asarray(Image.open(ROOT / "data/source/original/rivers.png"))[..., 3] / 255.
-    _, navigable = river_classes(original)
-    return block_any(navigable, shape, 0.05)
+def navigable_rivers(shape, meta):
+    """Generated large-channel proxy; discharge alone does not prove navigability."""
+    from rotclimate.river_network import from_metadata
+    return from_metadata(meta, shape).large
+
+
+def generated_river_fields(shape, meta):
+    """Water coverage for catchments and directed reaches for boat travel."""
+    return dict(river=navigable_rivers(shape, meta), generated_rivers=meta)
 
 
 def compute(atlas, density=None):
@@ -161,7 +165,7 @@ def compute(atlas, density=None):
     route = block_any(rgba("roads.png")[..., 3] > 0, shape)
     road = route & land
     ferry = ndi.binary_closing(route, iterations=2) & ~land        # dotted ferry routes, gaps closed
-    hm, hf = decode_harvest(data)
+    hm, hf = decode_harvest(data, meta)
     if density is None:
         density = hf["settlement_base"] * hm["occupation"]["scenarios"]["central"]
     density = np.where(land, density, 0.0)
@@ -174,21 +178,20 @@ def compute(atlas, density=None):
     frontier = block_any(rgba("commanderies_frontier.png")[..., 3] > 128, shape, 0.5) & land
 
     ids, info = polity_fills(shape)
-    claimed = land & (ids > 0)
     # the unmarked towns and minor roads a populated countryside implies (polity/settle.py)
     open_eta = terrain_coefficient(biome, swamp, None)
     bare = travel_graph(elev, land, road, open_eta, cell_km, paths, ferry)
     marked = [(t["row"], t["col"]) for t in towns]
     suggested, coast_km, smooth_density = place_towns(density, land, geo["water_distance"], road, elev, cell_km, marked,
-                                                      allowed=claimed, aridity=hf["aridity"], dry_water_km=map_dry_water_km())
+                                                      aridity=hf["aridity"], dry_water_km=map_dry_water_km())
     tracks, routes, links = minor_roads(bare, shape, road, suggested, marked)
     towns = towns + [dict(kind="unmarked town", row=int(y), col=int(x)) for y, x in suggested]
 
     # the month-by-month world (polity/network.py)
     clim = map_climate(data, meta, arrays, shape)
     world = dict(elev=elev, land=land, biome=biome, swamp=swamp, density=density, cell_km=cell_km,
-                 tilt=float(meta["world"]["tilt"]), river=navigable_rivers(shape), road=road, ferry=ferry,
-                 tracks=tracks, **clim)
+                 tilt=float(meta["world"]["tilt"]), road=road, ferry=ferry,
+                 tracks=tracks, **generated_river_fields(shape, meta), **clim)
     st = N.statics(world); cl = N.climate(world, st)
     places = [(t["row"], t["col"]) for t in towns]
     from .transport import ports_of

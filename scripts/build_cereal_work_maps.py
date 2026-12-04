@@ -9,7 +9,7 @@ sys.path[:0]=[str(ROOT),str(ROOT/'scripts')]
 from atlas_set import active as active_atlases  # noqa: E402  (free and Whittaker fits retired, 8 Nov 2026)
 
 
-def main():
+def main(atlases_root=ROOT/'atlases', out=ROOT/'output/cereal_work_maps_20261103'):
     import numpy as np
     from PIL import Image
     from matplotlib.colors import to_rgb
@@ -26,9 +26,9 @@ def main():
     producer_files=['harvest/work_maps.py','harvest/crop_sequences.py','harvest/export.py',
         'scripts/land_people.py','population/export.py','scripts/build_cereal_work_maps.py',str(sourcepath.relative_to(ROOT))]
     sources={p:file_hash(ROOT/p) for p in producer_files}
-    overall=[];all_inputs={};out=ROOT/'output/cereal_work_maps_20261103';out.mkdir(exist_ok=True)
+    overall=[];all_inputs={};out.mkdir(parents=True,exist_ok=True)
     for name in active_atlases(['free_fit','earth_fit','whittaker_fit']):
-        data=ROOT/'atlases'/name/'data';original=json.loads((data/'atlas.json').read_text())
+        data=atlases_root/name/'data';original=json.loads((data/'atlas.json').read_text())
         packets={}
         modes=['raw']+(['corrected'] if original.get('corrected_climate') else [])
         for mode in modes:
@@ -38,9 +38,9 @@ def main():
                 cc=original['corrected_climate']
                 for k in ['arrays','lapse12','cell_px','harvest']:meta[k]=cc[k]
             input_paths=[data/'atlas.json',folder/'atlas.bin',folder/'harvest.json',folder/'harvest.bin',data/'crop_model.json']
-            inputs={str(p.relative_to(ROOT)):file_hash(p) for p in input_paths}
-            all_inputs.update(inputs)
-            hm,hf=decode_harvest(folder);land=hf['crop']>0;shape=land.shape
+            hashes={p:file_hash(p) for p in input_paths};all_inputs.update(hashes)
+            inputs={str(Path('atlases')/p.relative_to(atlases_root)):digest for p,digest in hashes.items()}
+            hm,hf=decode_harvest(folder, meta);land=hf['crop']>0;shape=land.shape
             energy=np.nan_to_num(np.stack([hf['kcal_'+c] for c in crops]),nan=0.)
             work=cereal_work(energy,hours,reap,food_target=1e6)
             work.crop[~land]=0
@@ -139,8 +139,14 @@ def main():
         write_json(data/'farm_work.json',manifest)
         overall.append(dict(atlas=name,manifest_sha256=file_hash(data/'farm_work.json'),packets={mode:p['summary'] for mode,p in packets.items()}))
     if any(file_hash(ROOT/p)!=h for p,h in sources.items()):raise ValueError('Map sources changed during build')
-    if any(file_hash(ROOT/p)!=h for p,h in all_inputs.items()):raise ValueError('Existing climate/Harvest inputs changed during map build')
+    if any(file_hash(p)!=h for p,h in all_inputs.items()):raise ValueError('Existing climate/Harvest inputs changed during map build')
     write_json(out/'review.json',dict(status='built',atlases=overall,sources_sha256=sources,existing_climate_and_harvest_inputs_unchanged=True))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--atlases-root',type=Path,default=ROOT/'atlases')
+    parser.add_argument('--out',type=Path,default=ROOT/'output/cereal_work_maps_20261103')
+    args=parser.parse_args()
+    main(args.atlases_root,args.out)

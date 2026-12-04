@@ -49,19 +49,25 @@ def travel_note():
             f'{X.SAIL_FAIR_KNOTS:g} knots before a fair wind (Casson 1951), less along coasts and much less against '
             'the wind, by the month\'s winds from the climate model, halved when the sea is uncertain and nearly shut '
             'in the storm months (thresholds fitted to Vegetius); boarding at ports, landing on any shore. By river '
-            f'boat: {X.RIVER_DOWN_KM_DAY:.0f} km a day downstream, {X.RIVER_UP_KM_DAY:.0f} up (ORBIS), the upper '
+            f'boat: {X.RIVER_DOWN_KM_DAY:.0f} km a day downstream, {X.RIVER_UP_KM_DAY:.0f} up (ORBIS). '
+            'Channels come from the generated river map; mean discharge at least 200 m³/s is a large-channel '
+            'scenario, not measured navigability. The upper '
             'rivers shut at low water. Unmarked towns (spaced as Chinese county seats were) and their minor roads are added as on '
             'the "Unmarked towns and tracks" layer. Herding polities ride (50 km a day over open country). Year-round '
-            'values average the control of the twelve months. Fitted and tested on Han China and the Roman empire '
-            '(calibration/polity_20261025).')
+            'values average the control of the twelve months. Base transport rules were fitted and tested on Han '
+            'China and the Roman empire (calibration/polity_20261025); the generated-channel substitution still '
+            'needs its own Earth transfer check.')
 
 
-def export(atlas, trade_scheme='directed'):
+def export(atlas, trade_scheme='directed', *, output=None, all_land_trade=False):
     if trade_scheme not in ('legacy','directed'):
         raise ValueError('Unknown trade scheme')
+    if all_land_trade and trade_scheme != 'directed':
+        raise ValueError('Across-land trade requires the directed model')
     from harvest.export import color_image, tiers
     from rotclimate.geography import source_layers
     atlas = Path(atlas); data = atlas / 'data'
+    output = Path(output) if output is not None else ROOT / 'output'
     meta = json.loads((data / 'atlas.json').read_text())
     r = compute(atlas)
     land, elev, f = r['land'], r['elev'], r['fields']
@@ -188,13 +194,13 @@ def export(atlas, trade_scheme='directed'):
     if trade_scheme=='directed':
         from .directed_trade import map_fields
         tr=map_fields(r,progress=lambda message:print(message,flush=True),
-                      checkpoint_dir=ROOT/'output/trade_checkpoints'/atlas.name)
+                      checkpoint_dir=output/'trade_checkpoints'/atlas.name, all_land=all_land_trade)
     else:
         tr = TR.map_fields(r)
     layers.append(trade_layer(r, tr, meta, data, elev, coast))
     from . import mapdata
     mapdata.write(r, dfs, tr, data / 'vectors', DF.FILL_DAYS)
-    cache(atlas, r, dfs, tr)
+    cache(atlas, r, dfs, tr, output=output)
     # the suggested unmarked towns and minor roads
     from PIL import ImageDraw
     base = color_image(np.zeros(land.shape), land, elev, ['#efe9d8', '#efe9d8'], 0, 1)
@@ -224,19 +230,20 @@ def export(atlas, trade_scheme='directed'):
                        items=[dict(color='#aaaaaa', label=f"{len(r['suggested']):,} suggested unmarked towns"),
                               dict(color='#8b5a2b', label=f"minor roads · {r['tracks'].sum() * r['cell_km']:,.0f} km"),
                               dict(color='#e86a14', label='the marked roads'),
-                              dict(color='#5c8cc4', label='navigable rivers (river boats)'),
+                              dict(color='#5c8cc4', label='generated large channels (boat scenario)'),
                               dict(color='#143c78', label=f"{len(r['ports']):,} ports (boxed)")],
                        note='Where a populated countryside would have market towns and county seats that the map does not '
                             'mark, spaced as Chinese county seats were (seats go with people^0.7 × area^0.3: one per 40,000 people '
                             'at Han densities, fewer and larger towns where people are dense, more where thin; fitted on '
                             'Han AD 2 and the best rule on Tang, Song and Qing), on the best sites (farming '
                             'people, rivers and lakes, sheltered coasts, flat ground, the marked roads), spaced by the '
-                            'density, none in unclaimed land. Minor roads join neighbouring places by their cheapest '
+                            'density across all land. Minor roads join neighbouring places by their cheapest '
                             'walking routes (a relative neighbourhood graph). Ports: any place within two cells of the '
                             'water. Suggestions, not canon.'))
     meta['layers'] = [l for l in meta['layers'] if not l['id'].startswith('reach_')] + layers
     manifest = json.loads((LAYERS / 'manifest.json').read_text())
-    meta['reach'] = dict(defacto=meta.get('reach', {}).get('defacto'),
+    from rotclimate.river_network import identity as river_identity
+    meta['reach'] = dict(defacto=meta.get('reach', {}).get('defacto'), river_network=river_identity(meta),
                          source_sha256=manifest['source_sha256'], held_days=HELD_DAYS, contested_days=CONTESTED_DAYS,
                          model='polity v2 (calibration/polity_20261025)', rank_offset_days=C.RANK_OFFSET_DAYS,
                          refuge_per_km=C.REFUGE_PER_KM,
@@ -244,6 +251,8 @@ def export(atlas, trade_scheme='directed'):
                          mounted=sorted(MOUNTED))
     meta['reach']['trade']=dict(model=tr.get('model','legacy-outward'),cost_scale=tr['scale'],
                                market_access_direction='outbound')
+    if all_land_trade:
+        meta['reach']['trade']['population_scope'] = 'all_land'
     (data / 'atlas.json').write_text(json.dumps(meta, ensure_ascii=False))
     print('Political reach layers written to', data, flush=True)
 
@@ -265,9 +274,10 @@ def fill_label(c):
     return 'none' if c == 0 else ('½ day' if c == 0.5 else f'{c:g} day' + ('s' if c > 1 else ''))
 
 
-def cache(atlas, r, dfs, tr):
+def cache(atlas, r, dfs, tr, *, output=None):
     """The arrays the political plate is drawn from (scripts/render_political_plate.py)."""
-    out = ROOT / 'output/polity_map'; out.mkdir(parents=True, exist_ok=True)
+    out = (Path(output) if output is not None else ROOT / 'output') / 'polity_map'
+    out.mkdir(parents=True, exist_ok=True)
     arrays = dict(land=r['land'], elev=r['elev'], claim=r['claim'], second=r['second'], density=r['density'],
                   towns=np.array([[t['row'], t['col']] for t in r['towns']]),
                   kinds=np.array([t['kind'] for t in r['towns']]), ports=np.array(r['ports']),

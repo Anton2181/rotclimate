@@ -10,7 +10,7 @@ import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
 
-from . import control as C,seasons as S,transport as X,trade as T
+from . import control as C,network as N,seasons as S,transport as X,trade as T
 
 MODES=('land','sea','sea transfer','river','river transfer')
 
@@ -111,8 +111,8 @@ def month_freight_network(world,st,cl,month,ports=(),river_places=()):
         add(harbour,harbour[2]*sea_day,2)
     cells=np.zeros(0,np.int64)
     if len(st['river_cells']):
-        real=X.river_edges(st['basin'],st['steps'],cl['flow'][month],cell_km,land.size)
-        priced=X.river_edges(st['basin'],st['steps'],cl['flow'][month],cell_km,land.size,
+        real=N.river_legs(st,cl['flow'][month],cell_km)
+        priced=N.river_legs(st,cl['flow'][month],cell_km,
             down_km_day=T.ROAD_PER_KM/T.RIVER_DOWN_PER_KM,up_km_day=T.ROAD_PER_KM/T.RIVER_UP_PER_KM)
         if any(not np.array_equal(real[i],priced[i]) for i in [0,1,3]):
             raise ValueError('Cost/time river topology or auxiliary identities differ')

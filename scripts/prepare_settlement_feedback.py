@@ -44,7 +44,7 @@ def prepare(mode, out=OUT):
         ROOT / 'data/source/ravages_v8/roads.png']
     paths += [ROOT / p for p in ['scripts/prepare_settlement_feedback.py', 'harvest/export.py', 'population/export.py',
         'scripts/land_people.py', 'polity/fields.py', 'polity/control.py', 'polity/network.py',
-        'polity/seasons.py', 'polity/sustained_presence.py', 'rotclimate/geography.py', 'scripts/vector_rivers.py']]
+        'polity/seasons.py', 'polity/sustained_presence.py', 'rotclimate/geography.py', 'rotclimate/river_network.py']]
     sources = {str(p.relative_to(ROOT)): sha(p) for p in paths}
     model = json.loads(gzip.decompress((folder / 'settled_reach.json.gz').read_bytes()))
     packet = json.loads((DATA / 'settled_reach.json').read_text())['packets'][mode]
@@ -54,7 +54,7 @@ def prepare(mode, out=OUT):
     old_owner = np.frombuffer(prefix, '<u2', count=size, offset=packet['offsets']['catchments']).copy()
     old_land = np.frombuffer(prefix, '<u4', count=size).reshape(shape) > 0
     print(mode, 'reading current published population/crop geometry', flush=True)
-    arrays = climate_arrays(folder, meta); hm, hf = decode_harvest(folder); geo, _ = geometry(meta, shape)
+    arrays = climate_arrays(folder, meta); hm, hf = decode_harvest(folder, meta); geo, _ = geometry(meta, shape)
     land = geo['land_fraction'] > .5
     if not np.array_equal(land, old_land):
         raise ValueError('Published collection land differs from current geography')
@@ -83,7 +83,7 @@ def prepare(mode, out=OUT):
     swamp = np.asarray(Image.fromarray((target_fullres() == 5).astype(np.uint8) * 255).resize((shape[1], shape[0]), Image.Resampling.BOX)) > 127
     climate = F.map_climate(DATA, meta, arrays, shape)
     world = dict(elev=elev, land=land, road=road, density=density, cell_km=cell,
-        biome=np.asarray(arrays['biome']), swamp=swamp, tilt=meta['world']['tilt'], river=F.navigable_rivers(shape), **climate)
+        biome=np.asarray(arrays['biome']), swamp=swamp, tilt=meta['world']['tilt'], river=F.navigable_rivers(shape, meta), **climate)
     from polity.forest_travel import enabled, map_forest          # forest in travel (C2), as polity/administrative_world.py
     if enabled(): world['forest'] = map_forest(DATA, original, mode, shape)
     st = N.statics(world); cl = N.climate(world, st)

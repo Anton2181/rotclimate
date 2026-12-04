@@ -114,10 +114,11 @@ def compute(atlas: Path, seed: int = 0, draws: int = 20):
     data = atlas / "data"
     A = json.loads((data / "atlas.json").read_text())
     sub = "corrected" if (data / "corrected" / "atlas.bin").exists() else ""
+    selected = A["corrected_climate"] if sub else A
     blob = (data / sub / "atlas.bin").read_bytes()
 
     def arr(k):
-        s = A["arrays"][k]; n = int(np.prod(s["shape"]))
+        s = selected["arrays"][k]; n = int(np.prod(s["shape"]))
         return np.frombuffer(blob, dtype=s["dtype"], count=n, offset=s["offset"]).reshape(s["shape"])
     cls = arr("cls"); land = cls != 255
     elev = arr("elev").astype(float)
@@ -139,10 +140,12 @@ def compute(atlas: Path, seed: int = 0, draws: int = 20):
     y = C1["coef_all"]["intercept"] + sum(C1["coef_all"][k] * (X[k] - C1["mu"][k]) / C1["sd"][k] for k in C1["mu"])
     block_km2 = BLOCK_KM ** 2 * coslat
     farm = land & (s >= 0.05) & (Sm >= 0.05)
-    dens_farm = np.expm1(y) / block_km2                 # languages per km2
     F = load_foraging(data, sub)
     fd = np.kron(np.nan_to_num(F["density_people_km2"]), np.ones((4, 4)))[:h, :w]
-    dens = np.where(farm, dens_farm, np.where(land, fd / 3000.0, 0.0))
+    dens = np.where(land, fd / 3000.0, 0.0)
+    dens[farm] = np.expm1(np.maximum(y[farm], 0)) / np.broadcast_to(block_km2, farm.shape)[farm]
+    if not np.isfinite(dens[land]).all():
+        raise ValueError("Nonfinite modeled language density on land")
     area = cell_km ** 2
     expected = float((dens * area)[land].sum()); exp_farm = float((dens * area)[farm].sum())
     G = travel_graph(elev, land, cell_km)

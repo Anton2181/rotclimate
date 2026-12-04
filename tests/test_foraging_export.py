@@ -61,3 +61,18 @@ def test_fractional_provinces_conserve_population_without_discarding_unconverged
     assert summary['converged_scenario_people']==26.
     np.testing.assert_allclose(sum(p['scenario_people'] for p in rows),46.)
     np.testing.assert_allclose(sum(p['area_km2'] for p in rows),17.)
+
+
+def test_variability_map_distinguishes_low_variation_from_unsupported_land(tmp_path):
+    from PIL import Image, ImageColor
+    from foraging.variability import BANDS, SEA, UNSUPPORTED, variability_layer
+
+    land = np.array([[True, True, True, False]])
+    fields = dict(density_cv=np.array([[0., .05, np.nan, np.nan]]),
+                  unsupported=np.array([[0, 0, 1, 255]]))
+    layer = variability_layer(tmp_path, fields, land, land, dict(width=4, height=1), 50)
+    with Image.open(tmp_path / layer['file']) as image:
+        assert [image.getpixel((x, 0)) for x in range(4)] == [
+            ImageColor.getrgb(BANDS[0][1]), ImageColor.getrgb(BANDS[1][1]),
+            ImageColor.getrgb(UNSUPPORTED), SEA,
+        ]

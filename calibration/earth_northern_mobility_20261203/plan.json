@@ -1,0 +1,32 @@
+{
+  "sources": {
+    "ethnographic_atlas_commit": "5aa46eea62815daa283ac67cc757065a1b3be16e",
+    "ethnographic_atlas_url": "https://github.com/D-PLACE/dplace-dataset-ea/tree/5aa46eea62815daa283ac67cc757065a1b3be16e/cldf",
+    "ethnographic_atlas_sha256": {
+      "codes.csv": "48e26b99a563fd6086685805162f0c972b097ddb463ca6d2e5af564de74bee6f",
+      "data.csv": "13485652f24cb6a0e835feaeccad49f6272b3e353fb1d909810041b5404ccd44",
+      "societies.csv": "74912ee53ec45319534f04b9b61948d6ee31b3171c74fed9115464cf09c952af"
+    },
+    "worldclim_url": "https://www.worldclim.org/data/worldclim21.html",
+    "worldclim_sha256": {
+      "wc2.1_10m_tavg.zip": "5e567dcfe94379b94229492849ce91078b1c6e5210aaf435fba449fae6b95405",
+      "wc2.1_10m_prec.zip": "1090f578f6402672a2b6438e252156f6cf867a25002a8ad6ffcbfa19e516ddc6"
+    }
+  },
+  "cohort": "EA030, EA004 and EA005: exactly one unambiguous dated rating per variable. EA030 year 1500–1970, other ratings within 25 years, any explicit subcases agree. A WorldClim land pixel must lie within 30 km. Broad geographic folds reuse the project’s earlier D-PLACE study.",
+  "classes": {
+    "mobile_livestock": "EA030 1–3 and EA004 6–9, seasonal or longer mobility with livestock coded at 56% or more.",
+    "mobile_other": "EA030 1–3 and EA004 0–5, seasonal or longer mobility without an established livestock majority.",
+    "settled_crops": "EA030 5–8 and EA005 6–9, farm-majority with longer-lived settlements.",
+    "other_residence": "Remaining patterns, including villages relocated every few years and longer-lived settlement without a clear crop majority."
+  },
+  "physical_features": ["coldest_month_c", "warmest_month_c", "log1p_annual_precip_mm", "log1p_distance_to_water_edge_in_25km"],
+  "scales": [5.0, 5.0, 0.6931471805599453, 0.6931471805599453],
+  "neighbor_count": 24,
+  "weights": "Weights proportional to (scaled Euclidean distance + 0.3)^-2 with total rescaled to 24 and a half-case added to each class.",
+  "northern_eurasia": ["Northern Europe", "Eastern Europe", "Middle Asia", "Siberia", "Russian Far East", "Mongolia"],
+  "climate_comparison": "Warmest and coldest months and twelve-bin annual rain on both Earth and atlas. Water edge uses the distance to the nearest no-land cell, capped at 500 km. WorldClim land mask is the joint coverage of all monthly rasters and may contain gaps. The atlas samples are smoothed over a 5-cell land-only box, approximately 18 km, close to the latitude spacing of WorldClim's 10-arc-minute raster.",
+  "tests": "Score a fixed training prevalence reference and the analogue model. Report pooled and equal-macroregion multiclass log loss and pooled/equal-region binary log loss per class. Hold out the combined northern Eurasian areas separately, with the same model.",
+  "qualification": "For a class to receive a staged analogue-frequency map, it must beat prevalence in both pooled and equal-region binary log loss and on the northern holdout. Unsupported atlas cells are outside the 90th percentile of the 24th-neighbor distances in geographic holdouts. If no class qualifies, publish the benchmark and a physical support map only.",
+  "publication": "Diagnostic maps, no policy or training labels redistributed. Report full comparison and cohort restrictions. Frequencies concern observations in this sample and assign neither culture nor political organization."
+}

@@ -493,6 +493,25 @@ details.card > * { margin-bottom:12px; min-width:0; max-width:100%; }
       <p class="note" id="foraging-context"></p>
       <p class="note">Climate-based productivity and seasonal resource proxies replace the original FORGE model's ORCHIDEE vegetation inputs. These estimates are not its published global simulation or a historical census.</p>
     </div></div>
+    <!-- BEGIN FORAGER LIFEWAY EVIDENCE -->
+    <details class="card" id="forager-lifeway-evidence" hidden>
+      <summary>Earth evidence for lifeway predictions</summary>
+      <p>The model correctly classified 183 of 280 recorded forager groups (65%).
+        Each test predicts groups in a culture area left out of fitting.</p>
+      <div class="harvest-table"><table>
+        <caption>Dominant food source in the Earth benchmark</caption>
+        <thead><tr><th scope="col">Lifeway</th><th scope="col">Predictions correct</th><th scope="col">Recorded groups identified</th></tr></thead>
+        <tbody>
+        <tr><th scope="row">Hunting</th><td>54% (58/107)</td><td>78% (58/74)</td></tr>
+        <tr><th scope="row">Gathering</th><td>66% (57/86)</td><td>59% (57/97)</td></tr>
+        <tr><th scope="row">Fishing</th><td>78% (68/87)</td><td>62% (68/109)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">Paler colors show places where the model gives similar scores to different lifeways.
+        The table summarizes accuracy across the Earth records. Estimating accuracy from the shading at a particular map location
+        would require a separate validation study.</p>
+    </details>
+    <!-- END FORAGER LIFEWAY EVIDENCE -->
     <details class="card"><summary>Foraging methods and limits</summary>
       <p>Food procurement hours cover hunting, gathering and fishing. Water, fuel, shelter and other work are excluded. Coastal and freshwater fish are one aquatic food supply (coast, sea temperature, rivers and lakes); terrestrial food and fish were scaled against Binford's ethnographic hunter-gatherers (fitted on North America, tested on the rest of the world). Agriculture, food trade, storage and seasonal fish runs are not included.</p>
       <p>Foraging support is not added to agricultural support: both draw on the same land. Neither density nor food effort predicts technological or political development.</p>
@@ -1122,6 +1141,7 @@ window.atlasSave = async (filename, blob) => {
     $("population-message").hidden = !population;
     $("harvest-section").hidden = population || foraging || !meta.harvest;
     $("foraging-section").hidden = !foraging;
+    $("forager-lifeway-evidence").hidden = !foraging || id !== "forage_lifeway";
     showVariants(L);
     if(requestedVariant&&L.variants?.options.some(o=>o.value===requestedVariant)){ $("variant").value=requestedVariant;showVariants(L); }
     badge(L);
@@ -1526,7 +1546,7 @@ window.atlasSave = async (filename, blob) => {
   // ---------------------------------------------------------------- simulated rivers (vector)
   const rivSvg = $("simrivers");
   if (meta.rivers_sim && meta.rivers_sim.length) {
-    const classes = [[15, 50, 0.9], [50, 200, 1.5], [200, 800, 2.3], [800, 1e9, 3.2]];
+    const classes = [[0, 50, 0.9], [50, 200, 1.5], [200, 800, 2.3], [800, Infinity, 3.2]];
     rivSvg.innerHTML = classes.map(([lo, hi, w]) => {
       const d = meta.rivers_sim.filter((r) => r[4] >= lo && r[4] < hi)
         .map((r) => `M${r[0]} ${r[1]}L${r[2]} ${r[3]}`).join("");
@@ -1536,7 +1556,10 @@ window.atlasSave = async (filename, blob) => {
   } else {
     $("rivtoggle").closest("label").hidden = true;
   }
-  $("rivtoggle").addEventListener("change", (e) => { rivSvg.style.display = e.target.checked ? "" : "none"; });
+  const riverToggle = $("rivtoggle");
+  const updateRiverOverlay = () => { rivSvg.style.display = riverToggle.checked ? "" : "none"; };
+  riverToggle.addEventListener("change", updateRiverOverlay);
+  updateRiverOverlay();
 
   // ---------------------------------------------------------------- zoom & pan
   const stage = $("stage"), vp = $("viewport");

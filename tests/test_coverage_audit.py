@@ -57,3 +57,29 @@ def test_directional_subset_and_more_sources_are_monotone():
         merge_site(month,unknown,dict(memberships={(1,0),(2,0)} if n else {(0,0),(1,0),(2,0)},unknown=False),site_codes(g,g.T.tocsr(),n,np.arange(7)))
     assert np.all(month[:,:,1]<=month[:,:,0])
     assert np.all(month[1]>=month[0]) and np.all(month[2]>=month[1])
+
+
+def test_potential_year_round_access_merges_compatible_monthly_provider_classes():
+    from scripts.stage_generated_river_service_access import coverage_summary
+
+    def pack(code, months):
+        return sum(code << (2 * m) for m in months)
+
+    own = [pack(2, range(12)), pack(2, range(6)), pack(2, [0]), pack(1, range(12))]
+    local = [0, pack(2, range(6, 12)), 0, pack(1, [0])]
+    regions = coverage_summary(np.array([own, local]), np.array([10., 20., 30., 40.]),
+                               np.array([True, False, False, False]))["2"]
+    assert regions["All land"] == dict(people=100., affiliated_year_round=10., additional_year_round=20.,
+                                       seasonal=30., no_month=40.)
+    assert regions["Outside named claims"]["affiliated_year_round"] == 0.
+    assert regions["Outside named claims"]["additional_year_round"] == 20.
+
+
+def test_town_catchments_keep_only_common_origins_at_the_worst_monthly_class():
+    from scripts.stage_town_catchments import retain_round_trips
+
+    land = np.array([4, 8, 15, 20, 21])
+    first = retain_round_trips(None, land, np.array([0, 1, 2, 3]), np.array([3, 2, 1, 0]))
+    second = retain_round_trips(first, land, np.array([0, 2, 3, 4]), np.array([2, 3, 2, 1]))
+    np.testing.assert_array_equal(second[0], [4, 15])
+    np.testing.assert_array_equal(second[1], [2, 1])

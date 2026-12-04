@@ -1,0 +1,829 @@
+{
+  "plan_sha256": "2afefee30e73bb548cb336cc7b95a0402dfb448af5b1a4fe662b28e600692399",
+  "source": {
+    "repository": "https://github.com/D-PLACE/dplace-dataset-ea",
+    "revision": "5aa46eea62815daa283ac67cc757065a1b3be16e",
+    "sha256": {
+      "codes.csv": "48e26b99a563fd6086685805162f0c972b097ddb463ca6d2e5af564de74bee6f",
+      "data.csv": "13485652f24cb6a0e835feaeccad49f6272b3e353fb1d909810041b5404ccd44",
+      "societies.csv": "74912ee53ec45319534f04b9b61948d6ee31b3171c74fed9115464cf09c952af"
+    }
+  },
+  "quality": {
+    "societies": 1291,
+    "retained": 286,
+    "excluded": {
+      "missing_or_ambiguous_value": 820,
+      "dates_outside_window": 112,
+      "missing_or_inexact_year": 73
+    }
+  },
+  "primary": {
+    "n": 286,
+    "first_year": 1520,
+    "last_year": 1964,
+    "size_distribution": {
+      "1": 69,
+      "2": 56,
+      "3": 54,
+      "4": 30,
+      "5": 30,
+      "6": 6,
+      "7": 11,
+      "8": 30
+    },
+    "area_count": 41,
+    "targets": {
+      "beyond_local": {
+        "folds": {
+          "Africa": {
+            "prevalence": {
+              "n": 68,
+              "positives": 50,
+              "log_loss": 0.8292815489207584,
+              "brier": 0.3167515395474508,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 68,
+              "positives": 50,
+              "log_loss": 0.5155859539426287,
+              "brier": 0.16519864089159397,
+              "auc": 0.7377777777777778
+            },
+            "settlement": {
+              "n": 68,
+              "positives": 50,
+              "log_loss": 0.5139940548523836,
+              "brier": 0.16547992022152208,
+              "auc": 0.7188888888888889
+            }
+          },
+          "Western Eurasia": {
+            "prevalence": {
+              "n": 23,
+              "positives": 22,
+              "log_loss": 0.840055342227713,
+              "brier": 0.32289654823931,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 23,
+              "positives": 22,
+              "log_loss": 0.2801770593387113,
+              "brier": 0.0862231187309619,
+              "auc": 0.9545454545454546
+            },
+            "settlement": {
+              "n": 23,
+              "positives": 22,
+              "log_loss": 0.2460765765550888,
+              "brier": 0.08539015267929272,
+              "auc": 0.9545454545454546
+            }
+          },
+          "Eastern Eurasia": {
+            "prevalence": {
+              "n": 55,
+              "positives": 32,
+              "log_loss": 0.7190961021986472,
+              "brier": 0.2629079795427522,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 55,
+              "positives": 32,
+              "log_loss": 0.3472928590731151,
+              "brier": 0.10914205270943048,
+              "auc": 0.9320652173913043
+            },
+            "settlement": {
+              "n": 55,
+              "positives": 32,
+              "log_loss": 0.28583360348373515,
+              "brier": 0.0861132186656033,
+              "auc": 0.9646739130434783
+            }
+          },
+          "North America": {
+            "prevalence": {
+              "n": 68,
+              "positives": 14,
+              "log_loss": 0.7575106983070264,
+              "brier": 0.28206894817725675,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 68,
+              "positives": 14,
+              "log_loss": 0.5345509894820907,
+              "brier": 0.16442875370406443,
+              "auc": 0.7936507936507936
+            },
+            "settlement": {
+              "n": 68,
+              "positives": 14,
+              "log_loss": 0.5001640472267623,
+              "brier": 0.15660456698550698,
+              "auc": 0.798941798941799
+            }
+          },
+          "South America": {
+            "prevalence": {
+              "n": 35,
+              "positives": 3,
+              "log_loss": 0.7302915832646758,
+              "brier": 0.26856024817334345,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 35,
+              "positives": 3,
+              "log_loss": 0.26938987573717077,
+              "brier": 0.06921602361935379,
+              "auc": 1.0
+            },
+            "settlement": {
+              "n": 35,
+              "positives": 3,
+              "log_loss": 0.27552773519053475,
+              "brier": 0.07281049856702687,
+              "auc": 0.9895833333333334
+            }
+          },
+          "Oceania": {
+            "prevalence": {
+              "n": 37,
+              "positives": 13,
+              "log_loss": 0.6852128335326672,
+              "brier": 0.24603383783783783,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 37,
+              "positives": 13,
+              "log_loss": 0.5284097568026457,
+              "brier": 0.18589931553002795,
+              "auc": 0.7708333333333334
+            },
+            "settlement": {
+              "n": 37,
+              "positives": 13,
+              "log_loss": 0.5671632286212709,
+              "brier": 0.19832646628662767,
+              "auc": 0.75
+            }
+          }
+        },
+        "pooled": {
+          "prevalence": {
+            "n": 286,
+            "positives": 134,
+            "log_loss": 0.7611416488063801,
+            "brier": 0.2835986480269323,
+            "auc": 0.2224567949725059
+          },
+          "population": {
+            "n": 286,
+            "positives": 134,
+            "log_loss": 0.4403297147524178,
+            "brier": 0.1388162341385454,
+            "auc": 0.882438138256088
+          },
+          "settlement": {
+            "n": 286,
+            "positives": 134,
+            "log_loss": 0.42297856847695864,
+            "brier": 0.13457479849916454,
+            "auc": 0.8887961508248232
+          }
+        },
+        "equal_region_log_loss": {
+          "prevalence": 0.7602413514085814,
+          "population": 0.41256774906272703,
+          "settlement": 0.3981265409882959
+        },
+        "north_holdout": {
+          "prevalence": {
+            "n": 28,
+            "positives": 16,
+            "log_loss": 0.7089317318963743,
+            "brier": 0.2578710812301547,
+            "auc": 0.5
+          },
+          "population": {
+            "n": 28,
+            "positives": 16,
+            "log_loss": 0.27504020087805153,
+            "brier": 0.08093923108805545,
+            "auc": 0.96875
+          },
+          "settlement": {
+            "n": 28,
+            "positives": 16,
+            "log_loss": 0.2708224219887089,
+            "brier": 0.08219370969799888,
+            "auc": 0.96875
+          }
+        }
+      },
+      "three_or_more": {
+        "folds": {
+          "Africa": {
+            "prevalence": {
+              "n": 68,
+              "positives": 8,
+              "log_loss": 0.3686799297998328,
+              "brier": 0.10539721612045083,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 68,
+              "positives": 8,
+              "log_loss": 0.5749876777325347,
+              "brier": 0.19856540522100713,
+              "auc": 0.7489583333333333
+            },
+            "settlement": {
+              "n": 68,
+              "positives": 8,
+              "log_loss": 0.4271095335292951,
+              "brier": 0.12843316168543853,
+              "auc": 0.828125
+            }
+          },
+          "Western Eurasia": {
+            "prevalence": {
+              "n": 23,
+              "positives": 19,
+              "log_loss": 2.014475696188255,
+              "brier": 0.6869421425220585,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 23,
+              "positives": 19,
+              "log_loss": 1.2805736896778432,
+              "brier": 0.42078717072825006,
+              "auc": 0.5657894736842105
+            },
+            "settlement": {
+              "n": 23,
+              "positives": 19,
+              "log_loss": 1.4310408563810684,
+              "brier": 0.37200186342887875,
+              "auc": 0.5131578947368421
+            }
+          },
+          "Eastern Eurasia": {
+            "prevalence": {
+              "n": 55,
+              "positives": 14,
+              "log_loss": 0.6314471276293445,
+              "brier": 0.20709712125716137,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 55,
+              "positives": 14,
+              "log_loss": 0.37913072087281063,
+              "brier": 0.12626748975497457,
+              "auc": 0.89198606271777
+            },
+            "settlement": {
+              "n": 55,
+              "positives": 14,
+              "log_loss": 0.25179812637143334,
+              "brier": 0.07832546381109787,
+              "auc": 0.9686411149825784
+            }
+          },
+          "North America": {
+            "prevalence": {
+              "n": 68,
+              "positives": 0,
+              "log_loss": 0.21575085344314932,
+              "brier": 0.037660807739621764,
+              "auc": null
+            },
+            "population": {
+              "n": 68,
+              "positives": 0,
+              "log_loss": 0.020103620205597007,
+              "brier": 0.0028206563616537455,
+              "auc": null
+            },
+            "settlement": {
+              "n": 68,
+              "positives": 0,
+              "log_loss": 0.03831650361581648,
+              "brier": 0.010800118703685972,
+              "auc": null
+            }
+          },
+          "South America": {
+            "prevalence": {
+              "n": 35,
+              "positives": 1,
+              "log_loss": 0.22633749798572383,
+              "brier": 0.04628133660871756,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 35,
+              "positives": 1,
+              "log_loss": 0.07192404841179714,
+              "brier": 0.021941212231651457,
+              "auc": 1.0
+            },
+            "settlement": {
+              "n": 35,
+              "positives": 1,
+              "log_loss": 0.032878581426315424,
+              "brier": 0.005160444441743304,
+              "auc": 1.0
+            }
+          },
+          "Oceania": {
+            "prevalence": {
+              "n": 37,
+              "positives": 0,
+              "log_loss": 0.18632957819149346,
+              "brier": 0.028900000000000002,
+              "auc": null
+            },
+            "population": {
+              "n": 37,
+              "positives": 0,
+              "log_loss": 0.07186328991901803,
+              "brier": 0.009555777149517192,
+              "auc": null
+            },
+            "settlement": {
+              "n": 37,
+              "positives": 0,
+              "log_loss": 0.046640782331353374,
+              "brier": 0.0035427785986736123,
+              "auc": null
+            }
+          }
+        },
+        "pooled": {
+          "prevalence": {
+            "n": 286,
+            "positives": 42,
+            "log_loss": 0.47419522068200054,
+            "brier": 0.13848637535294153,
+            "auc": 0.10763075722092115
+          },
+          "population": {
+            "n": 286,
+            "positives": 42,
+            "log_loss": 0.335482084586729,
+            "brier": 0.10992508822914067,
+            "auc": 0.8319184231069477
+          },
+          "settlement": {
+            "n": 286,
+            "positives": 42,
+            "log_loss": 0.28422470793441296,
+            "brier": 0.07917309370121328,
+            "auc": 0.8820745511319282
+          }
+        },
+        "equal_region_log_loss": {
+          "prevalence": 0.6071701138729665,
+          "population": 0.3997638411366002,
+          "settlement": 0.3712973972758804
+        },
+        "north_holdout": {
+          "prevalence": {
+            "n": 28,
+            "positives": 14,
+            "log_loss": 1.1617505868438838,
+            "brier": 0.4020698856606192,
+            "auc": 0.5
+          },
+          "population": {
+            "n": 28,
+            "positives": 14,
+            "log_loss": 0.7782308467218976,
+            "brier": 0.24444826019584118,
+            "auc": 0.9336734693877551
+          },
+          "settlement": {
+            "n": 28,
+            "positives": 14,
+            "log_loss": 1.0302586515827332,
+            "brier": 0.26849538009532103,
+            "auc": 0.9285714285714286
+          }
+        }
+      }
+    }
+  },
+  "no_large_urban_codes": {
+    "n": 245,
+    "first_year": 1710,
+    "last_year": 1964,
+    "size_distribution": {
+      "1": 69,
+      "2": 56,
+      "3": 54,
+      "4": 30,
+      "5": 30,
+      "6": 6,
+      "7": 0,
+      "8": 0
+    },
+    "area_count": 38,
+    "targets": {
+      "beyond_local": {
+        "folds": {
+          "Africa": {
+            "prevalence": {
+              "n": 56,
+              "positives": 39,
+              "log_loss": 0.9619253365702118,
+              "brier": 0.3748931539374753,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 56,
+              "positives": 39,
+              "log_loss": 0.5630631284324726,
+              "brier": 0.18467422331612823,
+              "auc": 0.6757164404223228
+            },
+            "settlement": {
+              "n": 56,
+              "positives": 39,
+              "log_loss": 0.5624572547191617,
+              "brier": 0.1844957944613071,
+              "auc": 0.6757164404223228
+            }
+          },
+          "Western Eurasia": {
+            "prevalence": {
+              "n": 9,
+              "positives": 8,
+              "log_loss": 0.94638031939162,
+              "brier": 0.37324710546149414,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 9,
+              "positives": 8,
+              "log_loss": 0.6049659563114135,
+              "brier": 0.215009586942751,
+              "auc": 0.875
+            },
+            "settlement": {
+              "n": 9,
+              "positives": 8,
+              "log_loss": 0.6004952445130864,
+              "brier": 0.2125856916724335,
+              "auc": 0.875
+            }
+          },
+          "Eastern Eurasia": {
+            "prevalence": {
+              "n": 42,
+              "positives": 19,
+              "log_loss": 0.7027655826881233,
+              "brier": 0.25450290410281756,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 42,
+              "positives": 19,
+              "log_loss": 0.35737754834751057,
+              "brier": 0.10994623902638516,
+              "auc": 0.9405034324942791
+            },
+            "settlement": {
+              "n": 42,
+              "positives": 19,
+              "log_loss": 0.36192149431885856,
+              "brier": 0.11124689322361354,
+              "auc": 0.9405034324942791
+            }
+          },
+          "North America": {
+            "prevalence": {
+              "n": 67,
+              "positives": 13,
+              "log_loss": 0.6423131539689058,
+              "brier": 0.22464815369486946,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 67,
+              "positives": 13,
+              "log_loss": 0.5050373225633802,
+              "brier": 0.15879321788110043,
+              "auc": 0.7849002849002849
+            },
+            "settlement": {
+              "n": 67,
+              "positives": 13,
+              "log_loss": 0.5051693228645519,
+              "brier": 0.15862745355006633,
+              "auc": 0.7849002849002849
+            }
+          },
+          "South America": {
+            "prevalence": {
+              "n": 34,
+              "positives": 2,
+              "log_loss": 0.5883350637035756,
+              "brier": 0.19786747691244533,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 34,
+              "positives": 2,
+              "log_loss": 0.2525551677002489,
+              "brier": 0.06199189270553331,
+              "auc": 1.0
+            },
+            "settlement": {
+              "n": 34,
+              "positives": 2,
+              "log_loss": 0.28956870972799564,
+              "brier": 0.07759263072925511,
+              "auc": 0.96875
+            }
+          },
+          "Oceania": {
+            "prevalence": {
+              "n": 37,
+              "positives": 13,
+              "log_loss": 0.6514523056520499,
+              "brier": 0.22939360115134483,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 37,
+              "positives": 13,
+              "log_loss": 0.5716801833041761,
+              "brier": 0.19985465439234942,
+              "auc": 0.7516025641025641
+            },
+            "settlement": {
+              "n": 37,
+              "positives": 13,
+              "log_loss": 0.5713200280643336,
+              "brier": 0.19972455042879955,
+              "auc": 0.75
+            }
+          }
+        },
+        "pooled": {
+          "prevalence": {
+            "n": 245,
+            "positives": 94,
+            "log_loss": 0.730789816270701,
+            "brier": 0.2665667195802023,
+            "auc": 0.24623080174721712
+          },
+          "population": {
+            "n": 245,
+            "positives": 94,
+            "log_loss": 0.47168419969561665,
+            "brier": 0.1511676611829996,
+            "auc": 0.8511695082429196
+          },
+          "settlement": {
+            "n": 245,
+            "positives": 94,
+            "log_loss": 0.4772787266422044,
+            "brier": 0.1533608262399656,
+            "auc": 0.8471185007749753
+          }
+        },
+        "equal_region_log_loss": {
+          "prevalence": 0.748861960329081,
+          "population": 0.47577988444320024,
+          "settlement": 0.4818220090346646
+        },
+        "north_holdout": {
+          "prevalence": {
+            "n": 20,
+            "positives": 8,
+            "log_loss": 0.6736384729403004,
+            "brier": 0.2402977915263529,
+            "auc": 0.5
+          },
+          "population": {
+            "n": 20,
+            "positives": 8,
+            "log_loss": 0.3660436249003195,
+            "brier": 0.11189773365473872,
+            "auc": 0.9479166666666666
+          },
+          "settlement": {
+            "n": 20,
+            "positives": 8,
+            "log_loss": 0.3641680857044376,
+            "brier": 0.11089597837011349,
+            "auc": 0.9479166666666666
+          }
+        }
+      },
+      "three_or_more": {
+        "folds": {
+          "Africa": {
+            "prevalence": {
+              "n": 56,
+              "positives": 2,
+              "log_loss": 0.15823457675946886,
+              "brier": 0.0348209339137317,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 56,
+              "positives": 2,
+              "log_loss": 0.29919025126682147,
+              "brier": 0.08412746302904407,
+              "auc": 0.6296296296296297
+            },
+            "settlement": {
+              "n": 56,
+              "positives": 2,
+              "log_loss": 0.29645268067635033,
+              "brier": 0.08329895604363292,
+              "auc": 0.6203703703703703
+            }
+          },
+          "Western Eurasia": {
+            "prevalence": {
+              "n": 9,
+              "positives": 7,
+              "log_loss": 2.932238319721625,
+              "brier": 0.7422169405425293,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 9,
+              "positives": 7,
+              "log_loss": 2.946620216885895,
+              "brier": 0.6808176396169139,
+              "auc": 1.0
+            },
+            "settlement": {
+              "n": 9,
+              "positives": 7,
+              "log_loss": 3.0860413909137367,
+              "brier": 0.6737935793614491,
+              "auc": 0.8571428571428571
+            }
+          },
+          "Eastern Eurasia": {
+            "prevalence": {
+              "n": 42,
+              "positives": 3,
+              "log_loss": 0.2633407139608587,
+              "brier": 0.06694454742681386,
+              "auc": 0.5
+            },
+            "population": {
+              "n": 42,
+              "positives": 3,
+              "log_loss": 0.14624485030357628,
+              "brier": 0.04461722313933399,
+              "auc": 0.9914529914529915
+            },
+            "settlement": {
+              "n": 42,
+              "positives": 3,
+              "log_loss": 0.15362743503773704,
+              "brier": 0.0471170205813159,
+              "auc": 0.9829059829059829
+            }
+          },
+          "North America": {
+            "prevalence": {
+              "n": 67,
+              "positives": 0,
+              "log_loss": 0.07239049642025647,
+              "brier": 0.004876564401860116,
+              "auc": null
+            },
+            "population": {
+              "n": 67,
+              "positives": 0,
+              "log_loss": 0.010149158917401141,
+              "brier": 0.0003159069890482467,
+              "auc": null
+            },
+            "settlement": {
+              "n": 67,
+              "positives": 0,
+              "log_loss": 0.009630072856540276,
+              "brier": 0.0002783168101148704,
+              "auc": null
+            }
+          },
+          "South America": {
+            "prevalence": {
+              "n": 34,
+              "positives": 0,
+              "log_loss": 0.060772038342094305,
+              "brier": 0.0034765485938056248,
+              "auc": null
+            },
+            "population": {
+              "n": 34,
+              "positives": 0,
+              "log_loss": 0.014696487393061789,
+              "brier": 0.00037526124569495933,
+              "auc": null
+            },
+            "settlement": {
+              "n": 34,
+              "positives": 0,
+              "log_loss": 0.016382888386419988,
+              "brier": 0.0005046478778433863,
+              "auc": null
+            }
+          },
+          "Oceania": {
+            "prevalence": {
+              "n": 37,
+              "positives": 0,
+              "log_loss": 0.061671820655495084,
+              "brier": 0.003577070122021016,
+              "auc": null
+            },
+            "population": {
+              "n": 37,
+              "positives": 0,
+              "log_loss": 0.03597757611442117,
+              "brier": 0.002261328647822933,
+              "auc": null
+            },
+            "settlement": {
+              "n": 37,
+              "positives": 0,
+              "log_loss": 0.03635673661168215,
+              "brier": 0.0023840250283399178,
+              "auc": null
+            }
+          }
+        },
+        "pooled": {
+          "prevalence": {
+            "n": 245,
+            "positives": 12,
+            "log_loss": 0.22657086159356188,
+            "brier": 0.04905665231676211,
+            "auc": 0.0742131616595136
+          },
+          "population": {
+            "n": 245,
+            "positives": 12,
+            "log_loss": 0.21194842559481153,
+            "brier": 0.0523674035453879,
+            "auc": 0.6866952789699571
+          },
+          "settlement": {
+            "n": 245,
+            "positives": 12,
+            "log_loss": 0.21785921326058336,
+            "brier": 0.05237474611136613,
+            "auc": 0.6684549356223176
+          }
+        },
+        "equal_region_log_loss": {
+          "prevalence": 0.5914413276432998,
+          "population": 0.5754797568135294,
+          "settlement": 0.5997485340804111
+        },
+        "north_holdout": {
+          "prevalence": {
+            "n": 20,
+            "positives": 7,
+            "log_loss": 1.3165396653123518,
+            "brier": 0.33355685644921307,
+            "auc": 0.5
+          },
+          "population": {
+            "n": 20,
+            "positives": 7,
+            "log_loss": 1.3243603314819181,
+            "brier": 0.3066117747401008,
+            "auc": 0.9120879120879121
+          },
+          "settlement": {
+            "n": 20,
+            "positives": 7,
+            "log_loss": 1.3852699109640454,
+            "brier": 0.30356519127830434,
+            "auc": 0.9120879120879121
+          }
+        }
+      }
+    }
+  }
+}

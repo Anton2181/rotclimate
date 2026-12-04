@@ -49,7 +49,7 @@ def prepare(mode, out=OUT):
         (shape[1], shape[0]), Image.Resampling.BOX)) > 127
     climate = P.F.map_climate(data, meta, arrays, shape)
     world = dict(elev=elev, land=land, road=road, density=density, cell_km=cell, biome=np.asarray(arrays['biome']),
-                 swamp=swamp, tilt=meta['world']['tilt'], river=P.F.navigable_rivers(shape), **climate)
+                 swamp=swamp, tilt=meta['world']['tilt'], river=P.F.navigable_rivers(shape, meta), **climate)
     st = P.N.statics(world); cl = P.N.climate(world, st)
     def graph(month):
         crossing = np.where(st['basin'] > 0, P.S.CROSS_DAYS * (1 + P.S.FLOOD_GAIN * P.S.flood_index(cl['flow'][month][st['basin']])), 0.)

@@ -6,7 +6,7 @@ Parallel transport edges are alternatives; legacy atlas graphs are unchanged.
 import numpy as np
 from scipy.sparse import csr_matrix
 from scipy.sparse.csgraph import dijkstra
-from . import control as C, seasons as S, transport as X
+from . import control as C, network as N, seasons as S, transport as X
 
 LEGS=('capital_to_province','province_to_seat','seat_to_province','province_to_capital')
 
@@ -65,7 +65,7 @@ def month_graph(world,st,cl,m,ports,river_places):
     if len(ports):edges.append(X.harbour_edges(land,st['water'],list(ports),cell_km))
     cells=np.zeros(0,np.int64)
     if len(st['river_cells']):
-        rr,rc,rd,cells=X.river_edges(st['basin'],st['steps'],cl['flow'][m],cell_km,land.size)
+        rr,rc,rd,cells=N.river_legs(st,cl['flow'][m],cell_km)
         edges.extend([(rr,rc,rd),X.river_harbour_edges(cells,land.size,list(river_places),land.shape)])
     return minimum_graph(land.size+len(cells),edges)
 

@@ -34,8 +34,8 @@ def refresh(atlas):
     ro = ro[iy, ix]
     yy, xx = np.mgrid[0:H, 0:W].astype(float)
     ro_px = ndi.map_coordinates(ro, [(yy + 0.5) * ro.shape[0] / H - 0.5, (xx + 0.5) * ro.shape[1] / W - 0.5], order=1, mode="nearest")
-    q, recv, land, _ = R.discharge(ro_px, params["tier_tops"], params.get("terrain_file", ""), params["map_width_mi"])
-    meta["rivers_sim"] = R.segments(q, recv, land)
+    q, recv, land, reference = R.discharge(ro_px, params["tier_tops"], params.get("terrain_file", ""), params["map_width_mi"])
+    meta["rivers_sim"] = R.segments(q, recv, land, always=reference)
     meta["rivers_sim_note"] = "model runoff routed at the drawing's resolution (rotclimate/routing.py, refreshed from the atlas's monthly climate)"
     (data / "atlas.json").write_text(json.dumps(meta, ensure_ascii=False))
     print(atlas.name, len(meta["rivers_sim"]), "segments")

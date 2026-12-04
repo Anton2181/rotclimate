@@ -33,7 +33,7 @@ class HiRes:
     edges): fields are interpolated from the model grid, temperature is
     re-cooled with the up-sampled terrain."""
 
-    def __new__(cls, result, scale=3):
+    def __new__(cls, result, scale=3, *, river_metadata=None):
         from .render import FullRes
 
         class _Hi(FullRes):
@@ -42,13 +42,16 @@ class HiRes:
                 L = source_layers()
                 H0, W0 = L["land"].shape
                 self.r, self.H, self.W, self.px_m = r, H0 * sc, W0 * sc, 1770.0 / sc
+                self._river_metadata = river_metadata
                 yy, xx = np.mgrid[0:self.H, 0:self.W].astype(np.float32)
                 sy, sx = (yy + 0.5) / sc - 0.5, (xx + 0.5) / sc - 0.5
                 del yy, xx
                 up = lambda a, o=1: ndi.map_coordinates(a, [sy, sx], order=o, mode="nearest")
                 self.land = up(ndi.gaussian_filter(L["land"].astype(np.float32), 0.8)) > 0.5
                 self.elev = np.where(self.land, up(elevation_fullres(p_tops(r), getattr(r.params, "terrain_file", "")).astype(np.float32)), 0)
-                self.rivers = up(ndi.gaussian_filter(L["rivers"].astype(np.float32), 0.6)) > 0.28
+                from .river_network import from_metadata
+                channels = from_metadata(self.river_metadata, (H0, W0)).channels
+                self._rivers = (up(ndi.gaussian_filter(channels.astype(np.float32), 0.6)) > 0.28) & self.land
                 tgt = target_fullres()
                 stack = np.stack([up(ndi.gaussian_filter((tgt == c).astype(np.float32), 0.8))
                                   for c in range(8)])
@@ -77,11 +80,11 @@ def p_tops(r):
     return tuple(r.params.tier_tops)
 
 
-def build_hires_layers(result, scale=3, outdir: Path = ATLAS / "data"):
+def build_hires_layers(result, scale=3, outdir: Path = ATLAS / "data", *, river_metadata=None):
     """Re-render every map layer at `scale` x resolution (same file names)."""
     from .render import shaded_rgb
 
-    fr = HiRes(result, scale)
+    fr = HiRes(result, scale, river_metadata=river_metadata)
     k = fr.koppen()
     ix = fr._ix
     _save_webp(_overlay_rivers(shaded_rgb(rgb_image(k).astype(float) / 255.0, fr, 0.42), fr),
@@ -233,9 +236,9 @@ def _cmap_img(field, cmap, vmin, vmax, fr, levels=None):
 
 
 def _overlay_rivers(rgb, fr=None):
-    L = source_layers()
-    riv = getattr(fr, "rivers", L["rivers"]) if fr is not None else L["rivers"]
-    land = fr.land if fr is not None else L["land"]
+    if fr is None:
+        raise ValueError('A generated river field is required for atlas overlays')
+    riv, land = fr.rivers, fr.land
     out = rgb.copy()
     out[riv & land] = out[riv & land] * 0.35 + np.array([0.1, 0.3, 0.8]) * 0.65
     edge = ndi.binary_dilation(land, iterations=max(1, land.shape[1] // 2000)) & ~land
@@ -269,7 +272,7 @@ def build(result, fr, ev, outdir: Path = ATLAS / "data", image_scale=3):
     ix = fr._ix
 
     # ---------------------------------------------------------------- images (3x)
-    build_hires_layers(result, scale=image_scale, outdir=outdir)
+    build_hires_layers(result, scale=image_scale, outdir=outdir, river_metadata=fr.river_metadata)
     # labels overlay (transparent png with a soft halo)
     lab = np.array(Image.open(SOURCE / "labels.webp").convert("RGBA")).astype(float) / 255.0
     a = lab[..., 3]
@@ -362,7 +365,7 @@ def build(result, fr, ev, outdir: Path = ATLAS / "data", image_scale=3):
         label_policy_audit=ev["label_policy_audit"],
         layers=_layer_meta(),
         zones_extra=[dict(label=lab, color=col) for _, lab, col in ZONE_EXTRAS],
-        rivers_sim=river_segments(result),
+        rivers_sim=fr.river_metadata["rivers_sim"],
         reference=reference_payload(), reference_source=reference_source(),
         towns=town_markers(),
         solstice_day=p.winter_solstice_day,

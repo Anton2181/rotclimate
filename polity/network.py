@@ -54,10 +54,24 @@ def statics(world):
     # rotclimate.biomes: temperate and tropical rainforest, boreal and temperate seasonal forest
     st["forest_or_swamp"] = np.isin(np.asarray(world["biome"]), [3, 4, 7, 9]) | world.get("swamp", False)
     river = np.asarray(world.get("river", np.zeros(land.shape, bool)), bool) & land
+    boat_channels = None
+    if "generated_rivers" in world:
+        boat_channels = X.generated_boat_channels(world["generated_rivers"], land)
+        river.flat[boat_channels.bank_cells] = True
     st["basin"], st["n_basins"], st["steps"] = X.river_network(river, land, st["water"], world["elev"])
     st["catchment"] = X.catchments(st["basin"], land, world["cell_km"])
-    st["river_cells"] = np.flatnonzero(st["basin"].ravel() > 0)
+    st["boat_channels"] = boat_channels
+    st["river_cells"] = (np.flatnonzero(st["basin"].ravel() > 0)
+                         if boat_channels is None else boat_channels.bank_cells)
     return st
+
+
+def river_legs(st, flow, cell_km, down_km_day=None, up_km_day=None):
+    """River legs with directed generated geometry when the world supplies it."""
+    offset = st["land"].size
+    if st.get("boat_channels") is not None:
+        return st["boat_channels"].river_edges(st["basin"], flow, offset, down_km_day, up_km_day)
+    return X.river_edges(st["basin"], st["steps"], flow, cell_km, offset, down_km_day, up_km_day)
 
 
 def climate(world, st):
@@ -105,7 +119,7 @@ def month_network(world, st, cl, m, ports=(), river_places=(), boats=True, horse
         if len(ports):
             edges.append(X.harbour_edges(land, st["water"], list(ports), cell_km))
     if boats and len(st["river_cells"]):
-        rr, rc, rd, cells = X.river_edges(st["basin"], st["steps"], cl["flow"][m], cell_km, land.size)
+        rr, rc, rd, cells = river_legs(st, cl["flow"][m], cell_km)
         edges.append((rr, rc, rd))
         edges.append(X.river_harbour_edges(cells, land.size, list(river_places), land.shape))
         extra = len(cells)

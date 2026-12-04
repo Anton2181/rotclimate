@@ -102,7 +102,7 @@ C = {k: hexrgb(v) for k, v in dict(
 
 
 def original_terrain():
-    """Land, tier (1-4), lakes and rivers at the original drawing's resolution."""
+    """Land, tier (1-4) and lakes at the original drawing's resolution."""
     im = Image.open(ORIG / "terrain.png")                # palette: 4 tier colours, index 4 = water
     idx = np.array(im)
     land = idx < 4
@@ -111,8 +111,7 @@ def original_terrain():
     lab, _ = ndi.label(water)
     border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     lake = water & ~np.isin(lab, border[border > 0])
-    rivers = np.array(Image.open(ORIG / "rivers.png"))[..., 3].astype(np.float32) / 255.0
-    return land, tier, lake, rivers
+    return land, tier, lake
 
 
 def elevation(tier, land, tops, px_scale, a_rise=8.0):
@@ -164,11 +163,13 @@ def main():
     from rotclimate.model import ClimateModel
 
     p = load(a.params).replace(downsample=a.downsample, **json.loads(a.set))
+    from rotclimate.river_network import metadata_from_result, metadata_from_cache, from_metadata
     cache = out / "climate_cache.npz"
     if a.reuse and cache.exists():
         z = np.load(cache)
         Tm_c, Pm_c, Sm_c, gland = z["Tm"], z["Pm"], z["Sm"], z["land"]
         gpad, gf = int(z["pad"]), int(z["f"])
+        river_meta = metadata_from_cache(z)
     else:
         seeds = [int(x) for x in a.seeds.split(",") if x.strip()]
         if seeds:
@@ -182,11 +183,14 @@ def main():
         Pm_c = (Wm @ res.P.reshape(n, -1)).reshape((12,) + res.P.shape[1:]) * p.year_days / 12.0
         Sm_c = (Wm @ res.snow.reshape(n, -1)).reshape((12,) + res.snow.shape[1:])
         gland, gpad, gf = res.grid.land, res.grid.pad, res.grid.f
-        np.savez_compressed(cache, Tm=Tm_c, Pm=Pm_c, Sm=Sm_c, land=gland, pad=gpad, f=gf)
+        river_meta = metadata_from_result(res)
+        np.savez_compressed(cache, Tm=Tm_c, Pm=Pm_c, Sm=Sm_c, land=gland, pad=gpad, f=gf,
+                            river_network_json=json.dumps(river_meta))
     print(f"climate ready ({time.time() - t0:.0f}s)", flush=True)
 
-    land, tier, lake, rivers = original_terrain()
+    land, tier, lake = original_terrain()
     H, W = land.shape
+    rivers = from_metadata(river_meta, land.shape).channels.astype(np.float32)
     px_scale = W / 2000.0                                   # original pixels per working-layer pixel
     km_px = MAP_KM / W
     elev = elevation(tier, land, p.tier_tops, px_scale, a_rise=a.rise)
@@ -328,9 +332,8 @@ def main():
     landA = shore(land | lake)
     lakeA = shore(lake)
     del wy2, wx2
-    # rivers: traced into smooth curves and redrawn (vector_rivers)
-    from vector_rivers import river_alpha
-    rivA, nriv = river_alpha(rivers, k)
+    # Render the same generated geometry used for freshwater/irrigation.
+    rivA = zoom2(rivers)
     rivA = rivA * landA * (1 - lakeA)
     elev2 = zoom2(elev_d, order=3)
     shade2 = LightSource(azdeg=315, altdeg=35).hillshade(elev2, vert_exag=a.vexag, dx=dx / k, dy=dx / k).astype(np.float32)

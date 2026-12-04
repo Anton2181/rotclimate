@@ -48,7 +48,8 @@ def prepare(plan, plan_path, out):
     if actual != revision: raise ValueError('Snapshot revision changed')
     if not (snapshot / 'scripts/build_atlas_variant.py').exists():
         patterns = ['/' + name + '/' for name in ['scripts', 'rotclimate', 'harvest', 'population', 'foraging', 'polity', 'atlas', 'data', 'calibration', 'ravages', 'land']]
-        patterns += ['/atlases/pages.json', '/output/language_areas_20261101/layer2c/summary.json', '/.gitignore', '/.gitattributes']
+        patterns += ['/atlases/pages.json', '/output/language_areas_20261101/layer2c/summary.json',
+                     '/output/population_ledger_20261108/blind.json', '/.gitignore', '/.gitattributes']
         subprocess.run(['git', 'sparse-checkout', 'set', '--no-cone', *patterns], cwd=snapshot, check=True)
         subprocess.run(['git', 'checkout', revision], cwd=snapshot, check=True, capture_output=True)
     for directory, filename in [('ravages', 'data.json'), ('land', 'earth.webp')]:
