@@ -53,7 +53,7 @@ def maps(plan):
     from rotclimate.model import ClimateModel, ensemble_mean
     from rotclimate.score import evaluate
     from rotclimate.koppen import CODES, classify, rgb_image
-    out = ROOT / 'output/' + FOLDER.name; out.mkdir(parents=True, exist_ok=True)
+    out = ROOT / 'output' / FOLDER.name; out.mkdir(parents=True, exist_ok=True)
     rows = {}
     for tag, path in ([('today', ROOT / plan['baseline'])] if plan.get('baseline') else []) + [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
         p = load_params(path).replace(downsample=8)
