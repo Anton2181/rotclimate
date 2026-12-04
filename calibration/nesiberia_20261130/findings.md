@@ -38,3 +38,16 @@ so a cooling term keyed to the model's own high cannot separate them. Remaining 
 enclosure of the Lena / Yana / Indigirka basins (valley inversions: Verkhoyansk, Oymyakon) and the winter Atlantic
 storm path (West Siberia under the Atlantic track, East Siberia not) - the latter would need a storm-track term
 like e198 on the land side.
+
+## West Siberia gets no winter storms (4 Dec 2026, r71 trace) -> design for e200
+Model storm index Nov-Mar: bk_58n_60e 0.00-0.15, bk_57n_84e 0.00-0.07 (as Yakutia 0.00); winter rain 1.5-3 mm/month
+(Urals / W Siberian stations ~20-25). The zonal band sits near 45 N in winter and e48 cold_high_storms removes what
+is left under the model's high, which is as strong over W Siberia as over Yakutia. Real: Atlantic cyclones run
+NE past Norway and on to the Urals / W Siberia in winter; the Siberian High blocks them east of ~90 E. This explains
+West Siberia's year-round cold and dry winters AND why every continentality increase that fixed Yakutia overcooled
+West Siberia: the missing separator is the Atlantic winter storm path over land, not land fetch or pressure.
+e200 design (not built): the e198 open-subpolar-basin storm weight (west side off: the Norwegian / Barents seas)
+carried downstream along the westerlies with exp(-distance / ~2,500 km), applied after e48 (cyclones keep their own
+track under a cold high). Regional maps (1,100 km margin) cannot see the Norwegian Sea from 60 E, so earth.py must
+supply it off-grid like chi_far (a global "upwind subpolar-sea" field, world-legal as the world grid computes it
+itself). Then refit continentality / continental_mean jointly (W46-style PPE), since W Siberia would warm.

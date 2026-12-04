@@ -11444,3 +11444,7 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   for the next mechanism: late autumn freeze of the East Siberian / Laptev seas feeding heat inland, and missing
   extra winter cooling with distance from ice-free ocean along the westerly path (East Siberia ~6,000 km, W Siberia
   ~3,000). Global continentality knobs were exhausted in W42/W43 (optimum = r71).
+- 4 Dec, NE Siberia next mechanism designed (calibration/nesiberia_20261130/findings.md, "e200 design"): West Siberia
+  has zero winter storms in the model (storm index 0 Nov-Mar, winter rain 2-3 mm vs ~20-25), so continentality fixes
+  for Yakutia always overcool it. e200 = Atlantic storm track carried inland from the Norwegian/Barents seas; needs
+  an off-grid upwind-sea field from earth.py, then a joint continentality refit. Not built yet.
