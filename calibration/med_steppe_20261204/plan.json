@@ -1,0 +1,31 @@
+{
+ "task": "Side venture (owner 4 Dec 2026): a world calibration that only cares about the painted Mediterranean and steppe zones",
+ "declared": "2026-12-04, before any search result",
+ "targets": {
+  "med_cs": "share of the painted Mediterranean zone (target 4) classed Koppen Cs",
+  "steppe_bs": "share of the painted steppe zone (cold_dry, target 2) classed true steppe Koppen BS (BSk or BSh); desert BW does not count (the 16 Nov steppe-only run showed the cold_dry rule otherwise rewards desert)"
+ },
+ "objective": "0.5 med_cs + 0.5 steppe_bs (rotclimate.calibrate.med_steppe, mode medsteppe); no other zone guarded; other zones reported only",
+ "physics": "calibration/local_accuracy_20261023/r72w_params.json (unchanged; Earth accuracy first)",
+ "start": "calibration/med_steppe_20261204/start.json",
+ "start_note": "the current atlas world (calibration/map_world_r71_planet/start.json: r58/r59 geometry and planet levers) with r72w physics",
+ "free": "the W7 space: latitude, north bearing, the six surrounding-land shares and their relief, tilt (8-45), eccentricity (0-0.06), perihelion, starlight (0.96-1.04), greenhouse (-2..8 W m-2), land by latitude (0.4-1.8)",
+ "fixed": "retrograde, off-map continuity 300 km, terrain tiers, year/day/radius, all physics",
+ "downsample": 32,
+ "layouts": [
+  1,
+  2,
+  3,
+  17,
+  23
+ ],
+ "evaluations": 241,
+ "popsize": 12,
+ "sigma": 0.1,
+ "seed": 204,
+ "workers": 4,
+ "stds": {
+  "north_bearing": 0.05
+ },
+ "report": "best world's two targets and what it costs every painted zone vs the start world; ds8 check (layouts 1-3) of start vs best; Koppen maps; not adopted into the atlas unless the owner decides"
+}

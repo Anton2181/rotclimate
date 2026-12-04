@@ -328,8 +328,8 @@ def evaluate_mean_climate(p, mode, seeds):
     ev = evaluate(result)
     med = mediterranean_shares(result, ev)
     guarded = mode in ('guarded', 'guarded_rivers')
-    if mode == 'twotarget':
-        tt = two_target(result, ev)
+    if mode in ('twotarget', 'medsteppe'):
+        tt = two_target(result, ev) if mode == 'twotarget' else med_steppe(result, ev)
         return dict(score=tt['score'], guard_penalty=0., two_target=tt, mediterranean=med, mean=ev['total'],
                     accuracy=ev['accuracy'], raced=False, per_class=ev['per_class'], f1=ev['f1'], recall=ev['recall'],
                     display_accuracy=ev['label_policy_audit']['display_accuracy'], precision=ev['precision'],
@@ -373,6 +373,24 @@ def two_target(result, ev) -> dict:
     bw = float(np.char.startswith(codes[cold_dry], "BW").mean()) if cold_dry.any() else 0.0
     return dict(med_cs=cs, cold_dry_nomads=nomads, cold_dry_bw=bw, med_cells=int(near.sum()),
                 cold_dry_cells=int(cold_dry.sum()), score=0.5 * cs + 0.5 * nomads)
+
+
+def med_steppe(result, ev) -> dict:
+    """Side calibration (calibration/med_steppe_20261204/plan.json): only the painted Mediterranean zone
+    (share classed Koppen Cs) and the painted steppe zone (cold_dry: share classed true steppe, Koppen BS,
+    not desert BW) count; every other painted zone is ignored."""
+    from .koppen import CODES, classify
+    g = result.grid
+    st = ev["monthly"]
+    codes = np.array(CODES)[classify(st["Tm"], st["Pm"], st["summer"])]
+    land = g.inmap & g.land
+    med = land & (g.target == 4)
+    steppe = land & (g.target == 2)
+    share = lambda m, pre: float(np.char.startswith(codes[m], pre).mean()) if m.any() else 0.0
+    cs, bs = share(med, "Cs"), share(steppe, "BS")
+    return dict(med_cs=cs, steppe_bs=bs, steppe_bsk=share(steppe, "BSk"), steppe_bw=share(steppe, "BW"),
+                med_dry=share(med, "B"), med_cells=int(med.sum()), steppe_cells=int(steppe.sum()),
+                score=0.5 * cs + 0.5 * bs)
 
 
 def mediterranean_shares(result, ev) -> dict:
