@@ -129,3 +129,16 @@ own ice in the upwind ray, cached after spin-up), then re-screen c3.
 - e203c (`continental_mean_sea_ice`, `_ice_full`): counts the model's running-max sea ice as land in the e203 sea share. The model's Hudson Bay ice max is only 0.4–0.7, so even with ice_full 0.3 the Hudson-ring weights barely move (u2_59n_76w 0.28, u_53n_92w 0.15, bk_60n_95w 0.36 with sea 10 / km 1200 / crest 800).
 - e203d (`continental_mean_sea_lake_km2`): enclosed water bodies smaller than the threshold that the map edge doesn't cut count as land. At 300 000 km² with sea 4 / crest 800 / ice 0.3, the weights were u2_59n_76w 0.53, u_53n_92w 0.32, bk_60n_95w 0.53, bk_58n_60e 0.27, bk_57n_84e 0.64, bk_62n_126e 0.91. The Hudson ring is still faded as hard as West Siberia, so the fade can't separate them.
 - Conclusion: an upwind-sea fade can't tell Hudson Bay from the Kara/Barents fetch west of the Urals. Both are high-latitude seas that freeze in winter. Both flags stay in the code, default off. The next idea is a barrier-aware off-grid west fetch, or to drop e203 and attack Yakutia's inversion directly.
+
+## Which term cools West Siberia's winter (4 Dec 2026, r71, DJF mean, one term off at a time)
+| term off | bk_58n_60e (obs -13.5) | bk_62n_126e (obs -36.4) |
+|---|---|---|
+| none (r71) | -19.1 | -28.4 |
+| continental_mean 0 | -16.4 (+2.7) | -24.9 (+3.5) |
+| continental_depth 0 | -17.8 (+1.3) | -25.3 (+3.1) |
+| continentality 0 | -14.5 (+4.6) | -22.3 (+6.1) |
+The advected continentality widening (e1/e33, amp = 1 + k (chi - 0.5)) is the largest single winter cooling in
+West Siberia (4.6 C of the 5.6 C error) and nearly as large there as in Yakutia: the model's chi does not separate
+the two (Atlantic air aloft, Earth's real separator, is not in chi). continental_mean and continental_depth already
+separate somewhat (they cool Yakutia 1.3-2.4x more). Next lead: a winter-weighted chi that counts open (unfrozen)
+upwind sea with a longer memory than CONTINENTAL_FETCH_DAYS, for the widening only.
