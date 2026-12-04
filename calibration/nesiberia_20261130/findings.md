@@ -142,3 +142,15 @@ West Siberia (4.6 C of the 5.6 C error) and nearly as large there as in Yakutia:
 the two (Atlantic air aloft, Earth's real separator, is not in chi). continental_mean and continental_depth already
 separate somewhat (they cool Yakutia 1.3-2.4x more). Next lead: a winter-weighted chi that counts open (unfrozen)
 upwind sea with a longer memory than CONTINENTAL_FETCH_DAYS, for the widening only.
+
+## The model's land-crossed air share (chi) by month (4 Dec 2026, r72)
+| box | Jan | Apr | Jul | Oct | Dec |
+|---|---|---|---|---|---|
+| West Siberia bk_58n_60e | 0.82 | 0.87 | 0.92 | 0.83 | 0.80 |
+| Yakutia bk_62n_126e | 0.98 | 0.99 | 1.00 | 0.99 | 0.98 |
+| Mackenzie bk_66n_124w | 0.97 | 0.90 | 0.91 | 0.97 | 0.86 |
+| Hudson ring u2_59n_76w | 0.62 | 0.61 | 0.55 | 0.63 | 0.65 |
+In winter chi does separate West Siberia (0.80-0.82) from Yakutia (0.98), but the linear widening
+1 + 0.29 (chi - 0.5) turns that into only 1.09 vs 1.14. The Mackenzie (too cold already, -27.7 vs -24.2) sits with
+Yakutia (0.86-0.97). Caveat on the term-off table above: continentality 0 also switches off every chi-based term
+(e151 phase, chi in continental_mean, chi_dry), so its +4.6 C overstates the widening itself.
