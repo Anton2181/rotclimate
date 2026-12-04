@@ -1,0 +1,76 @@
+{
+ "adopted": "r72",
+ "name": "r72",
+ "base": "r71",
+ "change": "e198 subpolar storm track: the ocean storm track carried north-east into the pole-open subpolar basin (Icelandic Low), west side (Irminger) only; Iceland / Greenland rain was 0.14-0.37 of observed",
+ "params": {
+  "subpolar_entry_share": 0.99,
+  "subpolar_lat1": 74,
+  "subpolar_path_km": 1500,
+  "subpolar_offshore_km": 1,
+  "subpolar_west": true,
+  "subpolar_lat0": 56,
+  "subpolar_storm_km": 500,
+  "subpolar_storm": 18
+ },
+ "gates": {
+  "M3_finalist": {
+   "obj": 0.992,
+   "S142": 0.9907,
+   "worst": "u2_52s_71w 1.019, bk_67n_35w 1.004, patagonia 1.003"
+  },
+  "dev6": {
+   "S": 0.9907,
+   "q05": 0.977,
+   "q95": 0.9997,
+   "T": -0.0023,
+   "P": -0.0163,
+   "regime_max": 1.0018,
+   "passes": true
+  },
+  "fine28": {
+   "S": 0.99997,
+   "passes": true
+  },
+  "sentinel": {
+   "S": 1.0,
+   "max_box": "1.000",
+   "passes": true,
+   "note": "limits 1.01 / 1.25"
+  },
+  "sealed_DDD": {
+   "bank": "calibration/sealed_bank_hl3_20261201",
+   "bands": [
+    "H2",
+    "H3"
+   ],
+   "N": 12,
+   "S": 1.0,
+   "q05": 1.0,
+   "passes": false,
+   "declaration": "calibration/ppe_20261123/storm_records/declaration_DDD.json",
+   "note": "no box in the mechanism's area: every box exactly 1.000"
+  },
+  "sealed_EEE": {
+   "bank": "calibration/sealed_bank_hl3_20261201",
+   "window": [
+    55,
+    75,
+    -60,
+    -10
+   ],
+   "N": 7,
+   "S": 0.8883,
+   "T": -0.0174,
+   "P": -0.2061,
+   "q05": 0.7963,
+   "q95": 0.969,
+   "passes": true,
+   "declaration": "calibration/ppe_20261123/storm_records/declaration_EEE.json",
+   "note": "area-restricted draw (owner decision 4 Dec 2026). Iceland h3_65n_14w 0.658 (rain loss 1.02 -> 0.28), E Greenland h3_71n_24w 0.783, h3_62n_42w 0.920, h3_61n_48w 0.944, h3_66n_41w 0.956, two at 1.000"
+  }
+ },
+ "policy": "v9 + owner decision 4 Dec 2026 (area-restricted sealed draw for a one-region mechanism)",
+ "params_sha256": "a9e296d6cad8d84079bd327e0b96e3aa1bb48f827be7e842941fd14cfd44bd1e",
+ "validation": "output/ppe_20261201/storm/st18"
+}

@@ -23,3 +23,10 @@ The same structural question as the W45 Iceland heat (HANDOFF 4 Dec): a mechanis
 pass dev6 now (three regions improved) but a random high-latitude sealed draw almost never lands in it. Owner
 decision needed: allow a sealed draw restricted to the mechanism's footprint (e.g. bank boxes within 1,000 km of the
 Irminger / Iceland seas), or keep the random draw.
+
+## ADOPTED as r72 (4 Dec 2026)
+Owner decision: a one-region mechanism may be judged on a sealed draw limited to its area. Sealed EEE (fourth bank,
+box centres 55-75 N 60-10 W, all 7 unused boxes; declared 83fd7d553, drawn f4cd09ad1): S 0.888 [q05 0.796, q95 0.969]
+PASS (T -1.7 %, P -20.6 %). Iceland h3_65n_14w 0.658 (rain loss 1.02 -> 0.28, T 4.68 -> 4.88), E Greenland
+h3_71n_24w 0.783 (rain 0.86 -> 0.46), SE / SW Greenland 0.92-0.96, two west-Greenland boxes unchanged.
+r72 = r71 + st18 (calibration/local_accuracy_20261023/r72_params.json, r72_adoption.json).

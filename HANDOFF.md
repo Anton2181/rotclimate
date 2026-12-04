@@ -11460,3 +11460,8 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
 - 4 Dec, owner decision: a mechanism that acts on one region may be judged on a sealed draw limited to that region
   (scripts/bank_draw.py window option; must be in the committed declaration). Sealed EEE (7 boxes, 55-75 N 60-10 W)
   declared and drawn for e198 st18; run queued after the e203 screen.
+- 4 Dec: **r72 ADOPTED** = r71 + e198 st18 (subpolar storm track, Irminger side): finalist 0.9920, dev6 0.9907
+  (q95 0.9997), fine28 / sentinel neutral, sealed DDD neutral (no box in area), area-restricted sealed EEE S 0.888
+  q05 0.796 PASS. Iceland T 4.95 -> 4.35 C, rain loss 1.03 -> 0.38; SW Greenland 3.53 -> 3.16 C. Files:
+  calibration/local_accuracy_20261023/r72_params.json, r72w_params.json, r72_adoption.json. M1 transfer running.
+  Atlas / release not yet rebuilt on r72.
