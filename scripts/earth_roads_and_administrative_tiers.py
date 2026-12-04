@@ -34,7 +34,7 @@ def sheet_rows(sheet):
             yield dict(zip(headers, row))
 
 
-def read_polities(path):
+def read_polities(path, fields=FIELDS):
     book = load_workbook(path, read_only=True, data_only=True)
     identity = lambda row: (row["polity_number"], row["polity_id"])
     try:
@@ -47,7 +47,7 @@ def read_polities(path):
         groups = defaultdict(lambda: defaultdict(list))
         for row in sheet_rows(book["Social complexity"]):
             field = row["variable_name"]
-            if field not in FIELDS:
+            if field not in fields:
                 continue
             key = identity(row)
             if key not in polities or row["seshat_region"] != polities[key]["seshat_region"]:
