@@ -13,6 +13,12 @@ The real Iceland probe withheld only the observed 500 hPa vertical velocity. The
 
 [Original W44 score excerpt](../ppe_20261123/W44_records/screen_s20.txt) · [Pilot protocol](plan.json) · [Pinned inputs](sources.json)
 
+## Rebuilt reference
+
+All 142 development regions across nine benchmark parts passed numerical and forcing validation. All 12 archived W44 comparisons match at the printed precision for temperature MAE, annual temperature bias and rain loss. The portable reference includes the verified benchmark summaries and their input protocols. The W45 plan for this reference produces the same 41 design points as the original plan.
+
+[Portable reference and rebuild receipt](../../output/forcing_receipts_20261204/ref71_rebuilt/rebuild_receipt.json) · [W45 plan for the rebuilt reference](W45_rebuilt_reference.json)
+
 ## Reproduction
 
 Use the repository's existing WorldClim 2.1, WOA18 and NCEP/NCAR R1 download and conversion scripts. Copy or link the WorldClim archives under **data/cache/worldclim**, the WOA18 monthly profiles under **data/cache/woa18**, and the NOAA reanalysis files under **data/cache/earth/ncep**. Prepare the derived fields in the same model checkout as the benchmark.

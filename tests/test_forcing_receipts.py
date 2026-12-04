@@ -61,3 +61,18 @@ def test_different_forcing_does_not_consume_a_ppe_candidate(tmp_path, monkeypatc
     with pytest.raises(ppe.ForcingMismatch):
         ppe.run({"require_forcing_receipts": True}, tmp_path)
     assert not (tmp_path / "results.jsonl").exists()
+
+
+def test_rebuild_audit_reads_spaced_archive_rows_and_checks_printed_precision():
+    from scripts.rebuild_r71_reference import ARCHIVE, ARCHIVE_ROW, archive_audit
+
+    archived = ARCHIVE_ROW.findall(ARCHIVE.read_text())
+    assert len(archived) == 12
+    rows = {
+        name: {"temperature": {"monthly_mae_C": float(mae) + .001, "annual_bias_C": float(bias)},
+               "rain": {"loss": float(loss) + .0002}}
+        for name, mae, bias, loss in archived
+    }
+    assert all(row["match"] for row in archive_audit(rows).values())
+    rows["bk_64n_19w"]["rain"]["loss"] += .001
+    assert not archive_audit(rows)["bk_64n_19w"]["match"]
