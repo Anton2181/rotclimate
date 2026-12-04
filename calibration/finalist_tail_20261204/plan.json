@@ -1,0 +1,13 @@
+{
+  "question": "Can the finalist emulator reproduce the declared five-region harm penalty when a preliminary 1.03 screen hides some of the largest regressions?",
+  "selection": "Use two archived Earth development ensembles with complete 97-region rows, W21 (observed ocean temperature conditioning) and W26 (land albedo and compensating heating). Exclude w1_base from surrogate fitting as in the finalist emulator. Keep all other successful archived candidates in original ledger order. Use the same candidate measurements and reference columns for both approximations.",
+  "exact": "Calculate the standard finalist score with all archived regions. To isolate threshold omission, repeat the calculation with only columns whose maximum observed regional score exceeds 1.03, using the same denominator of five. Compare omissions and measured candidate ranks. Archived development rows are not fresh geographic holdouts.",
+  "predictive_replay": "Hold out every fourth candidate by ledger order starting with index 3. Fit the existing pool Gaussian process and regional process specification with fixed optimizer seed on the same training rows for both approximations. The pruned comparison uses the 1.03 maximum on training rows only. Use held-out measured finalist scores as the target and report MAE, signed error and measured rank of the predicted best held-out candidate. Consider this a candidate-space diagnostic rather than new Earth or r71 validation.",
+  "implementation": "Preserve the exact finalist objective, regime checks, bootstrap, sealed and transfer rules. Use the same tail calculation in the exact finalist, emulator and v9 PPE ranking. Preserve older PPE policy ranking.",
+  "sources_sha256": {
+    "calibration/ppe_20261123/plan_W21.json": "74f04d0a4eb47eab2b9905ca5fc411c90c0e4586545752ac2604be71a973b48d",
+    "calibration/ppe_20261123/plan_W26.json": "681f99d5db70b04eb372270070a42b636655862578875c94548ee0a7d2c787ee",
+    "calibration/ppe_20261123/W21_records/results.jsonl": "f3520ee5364e8decf0f68ee06d479b0b270d68bbff3a42584608b4dd33eaf607",
+    "calibration/ppe_20261123/W26_records/results.jsonl": "fd54d9fdb61d39b3298058457ef5f4dbfa4a458eba95cae8ec563ce904f5fef9"
+  }
+}
