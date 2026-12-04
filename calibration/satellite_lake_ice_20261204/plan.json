@@ -1,0 +1,16 @@
+{
+  "objective": "Test whether satellite lake ice observations cover the warm-summer atlas lakes and support transfer of complete, partial or ice-free winter frequencies.",
+  "sample": "Use LI-CCR annual ice status 2002–2023. Retain complete 22-winter records for lakes at or north of 30 degrees N and between 100 and 100000 square km. Use the same geometry files distributed with the annual status archive.",
+  "climate": "At each lake select the shoreline point closest to the water polygon's geometric center. Average monthly WorldClim air temperature over land within 25 km of that point. On the atlas use the same search radius and the shoreline pixel nearest the lake center.",
+  "models": ["Training class frequencies", "12 closest lakes by two air temperature extremes", "12 closest lakes by the same temperatures and lake area"],
+  "predictors": "Cold and warm monthly air temperature are both scaled by 5 C. The area-aware comparison adds log10(lake area in square km). Take an equal-weight average of the observed status frequencies of the closest lakes, sharing a tie at the cutoff.",
+  "validation": "Hold out the western and eastern longitude sectors at 30 W. Report the mean multiclass Brier score over all site winters in both holdouts and among lakes with a warmest monthly mean of at least 23 C. The latter condition extends beyond the maximum warmest monthly mean of the earlier NSIDC lake cohort.",
+  "coverage": "The ratio is the atlas feature distance to the 12th Earth lake divided by the 90th percentile of that distance in Earth geographic holdouts. Calculate the same ratio for both air-only and area-aware matching.",
+  "display": "Show climate-analogue coverage. Show satellite reference frequencies on the atlas only when a model improves on training class frequencies overall and in both warm-sector subsets of at least ten lakes, and where atlas coverage passes. Label such values as Earth analogue frequencies. Choose the qualifying comparison with the lower pooled warm-subset score.",
+  "sources_sha256": {
+    "Lake_ice-cover_status_of_each_year.zip": "43750086d96834f4d6b6543170040b26c489f2498dff6c6cbf40363835c37907",
+    "Lake_ice-cover_status_of_each_year_for_individual_lake.csv": "7917f3317255fd16f242e45f3961ce99282c36771196718b503029a463bdaab9",
+    "Lake_icecover_status_of_each_year_for_individual_lake.gpkg": "99c58e8fc1a9deb6da164b384368b8a7a6a8119ef61ed7197baf2daf7cf2457c",
+    "wc2.1_5m_tavg.zip": "dc963ba01132f42bcb8865c0475f7336b78fd14f65ea1bbfa394619a6770bdad"
+  }
+}
