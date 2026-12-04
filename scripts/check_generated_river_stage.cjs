@@ -528,6 +528,15 @@ async function checkViewport(browser, base, receipt, width) {
         csvName: 'lake_harvest.csv', expectedRows: record.land_cells,
       });
     }
+    if (receipt.seasonal_lake_catch) {
+      const season = JSON.parse(await fs.readFile(path.join(root, 'seasonal_lake_catch_receipt.json'), 'utf8'));
+      const record = season.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id: 'seasonal_lake_catch', directory: 'seasonal_lake_catch', initial: 'recorded',
+        legend: /Peak catch to hold in a lossless store/, mapCount: 3,
+        csvName: 'lake_catch_storage.csv', expectedRows: record.land_cells,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -553,6 +562,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.seasonal_town_contact) console.log(width + 'px: all three seasonal town contact maps verified');
   if (receipt.fish_shoreline_sensitivity) console.log(width + 'px: all three fish shoreline input maps verified');
   if (receipt.lake_harvest) console.log(width + 'px: all three lake harvest maps verified');
+  if (receipt.seasonal_lake_catch) console.log(width + 'px: all three seasonal lake catch maps verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
