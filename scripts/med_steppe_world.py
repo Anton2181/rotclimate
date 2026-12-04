@@ -38,7 +38,7 @@ def search(plan, resume):
 
 def check(plan):
     out = {}
-    for tag, path in [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
+    for tag, path in ([('today', ROOT / plan['baseline'])] if plan.get('baseline') else []) + [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
         p = load_params(path).replace(downsample=8)
         r = C.evaluate_params(p, MODE, seeds=[1, 2, 3], ensemble_objective='climate')
         out[tag] = dict(two_target=r['two_target'], accuracy=r['accuracy'], recall=r['recall'],
@@ -55,7 +55,7 @@ def maps(plan):
     from rotclimate.koppen import CODES, classify, rgb_image
     out = ROOT / 'output/' + FOLDER.name; out.mkdir(parents=True, exist_ok=True)
     rows = {}
-    for tag, path in [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
+    for tag, path in ([('today', ROOT / plan['baseline'])] if plan.get('baseline') else []) + [('start', ROOT / plan['start']), ('best', FOLDER / 'world/best_params.json')]:
         p = load_params(path).replace(downsample=8)
         res = ensemble_mean([ClimateModel(p.replace(beyond_seed=s)).run() for s in (1, 2, 3)])
         ev = evaluate(res); st = ev['monthly']; g = res.grid
@@ -63,14 +63,15 @@ def maps(plan):
         land = g.inmap & g.land
         rows[tag] = dict(k=np.where(land, k, -1), target=g.target, land=land)
         np.savez_compressed(out / f'fields_{tag}.npz', koppen=rows[tag]['k'], target=g.target, land=land)
-    fig, ax = plt.subplots(1, 2, figsize=(16, 4.6), constrained_layout=True)
-    for j, tag in enumerate(['start', 'best']):
+    tags = [t for t in ('today', 'best') if t in rows]
+    fig, ax = plt.subplots(1, len(tags), figsize=(8 * len(tags), 4.6), constrained_layout=True)
+    for j, tag in enumerate(tags):
         r = rows[tag]
         ax[j].imshow(rgb_image(r['k'], r['land'], (214, 227, 240)), interpolation='nearest')
         ax[j].contour(r['target'] == 4, [0.5], colors='#1f5fbf', linewidths=1.2)
         ax[j].contour(r['target'] == 2, [0.5], colors='#b00020', linewidths=1.2)
         ax[j].set_xticks([]); ax[j].set_yticks([])
-        name = "Today's world" if tag == 'start' else 'Mediterranean + steppe world'
+        name = {'today': "Today's world", 'start': 'Search start', 'best': 'Mediterranean + steppe world'}[tag]
         ax[j].set_title(f'{name}: Koppen (blue = painted Mediterranean, red = painted steppe)')
     fig.savefig(out / 'med_steppe_maps.png', dpi=90)
     summ = {}
