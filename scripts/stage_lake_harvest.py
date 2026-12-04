@@ -43,21 +43,24 @@ EVIDENCE = {
 }
 
 
-def lake_footprint(land, lake, cell_km, radius_km=RADIUS_KM):
+def lake_footprint(land, lake, cell_km, radius_km=RADIUS_KM, *, source_weight=None):
     """Return each land cell's allocated water-area equivalents and source coverage."""
     if land.shape != lake.shape or np.any(land & lake) or cell_km <= 0 or radius_km < 0:
         raise ValueError("Provide separate land and lake masks and positive cell width")
+    weights = np.broadcast_to(np.asarray(1. if source_weight is None else source_weight, float), land.shape)
+    if not np.isfinite(weights).all() or np.any(weights < 0):
+        raise ValueError("Lake source weights must be finite and nonnegative")
     reach = int(np.ceil(radius_km / cell_km))
     y, x = np.ogrid[-reach:reach + 1, -reach:reach + 1]
     kernel = (np.hypot(y, x) * cell_km <= radius_km).astype(float)
     nearby = np.rint(fftconvolve(land.astype(float), kernel, mode="same")).astype(int)
-    assigned = lake & (nearby > 0)
-    per_recipient = np.divide(assigned, nearby, out=np.zeros_like(land, dtype=float), where=assigned)
+    assigned = lake & (nearby > 0) & (weights > 0)
+    per_recipient = np.divide(weights, nearby, out=np.zeros_like(land, dtype=float), where=assigned)
     direct = fftconvolve(per_recipient, kernel, mode="same")
     on_land = (land & (ndi.distance_transform_edt(~assigned) * cell_km <= radius_km)
                if assigned.any() else np.zeros_like(land))
     result = np.where(on_land, np.maximum(0., direct), 0.)
-    np.testing.assert_allclose(result.sum(), assigned.sum(), rtol=1e-12, atol=1e-9)
+    np.testing.assert_allclose(result.sum(), weights[assigned].sum(), rtol=1e-12, atol=1e-9)
     return result, assigned
 
 

@@ -29,3 +29,17 @@ def test_water_beyond_map_edge_does_not_wrap_to_other_side():
     received, allocated = lake_footprint(land, lake, cell_km=1., radius_km=1.)
     assert not allocated.any()
     assert not received.any()
+
+
+def test_weighted_sources_keep_their_own_catch_budgets():
+    land = np.zeros((3, 5), bool)
+    lake = np.zeros_like(land)
+    land[0, 0] = land[0, 2] = True
+    lake[0, 1] = lake[1, 0] = lake[1, 2] = True
+    catch = np.zeros_like(land, dtype=float)
+    catch[0, 1] = .8
+    catch[1, 0] = .1
+    received, allocated = lake_footprint(land, lake, cell_km=1., radius_km=1., source_weight=catch)
+    np.testing.assert_allclose(received[land], [.5, .4])
+    assert not allocated[1, 2]
+    np.testing.assert_allclose(received.sum(), .9)
