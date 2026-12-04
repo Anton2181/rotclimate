@@ -154,3 +154,17 @@ In winter chi does separate West Siberia (0.80-0.82) from Yakutia (0.98), but th
 1 + 0.29 (chi - 0.5) turns that into only 1.09 vs 1.14. The Mackenzie (too cold already, -27.7 vs -24.2) sits with
 Yakutia (0.86-0.97). Caveat on the term-off table above: continentality 0 also switches off every chi-based term
 (e151 phase, chi in continental_mean, chi_dry), so its +4.6 C overstates the widening itself.
+
+## Widening-only and e203e warm-sea share (4 Dec 2026), NEGATIVE
+- Widening isolated (continentality 0.001 keeps chi and every chi-gated term on): DJF bk_58n_60e -19.1 -> -17.7,
+  bk_62n_126e -28.4 -> -26.7, bk_66n_124w -27.7 -> -27.2. West Siberia's 5.6 C cold splits continental_mean 2.7,
+  widening 1.4, continental_depth 1.3; none separates it from Yakutia.
+- e203e continental_mean_sea_sst_full (on-map sea counts by its yearly-minimum model SST above -1.8 C; default off), with
+  sea 4 / crest 800 / sst_full 4: weights unchanged from e203d (u2_59n_76w 0.55, u_53n_92w 0.32, bk_60n_95w 0.54 vs
+  West Siberia 0.27-0.64). DJF: bk_58n_60e -17.3 (obs -13.5), Yakutia -28.3 (-36.4), Mackenzie -27.2 (-24.2),
+  u2_59n_76w -19.6 (-21.5), u_53n_92w -12.5 (-20.0, 7.5 C too warm). The Hudson-ring sea share comes from BEYOND the
+  map (chi_far, the observed 1,700 km land share, which counts Hudson Bay and the Pacific behind the Rockies as sea),
+  so no on-map sea weighting can remove it. The e203 family is closed unless chi_far itself gets a winter-ice-aware,
+  barrier-aware version (Earth-only data; a world map has no off-map ice), which would not be world-legal.
+- Remaining NE Siberia lever: Yakutia's too-weak 2 m inversion (snow_inversion_s 80) once West Siberia stops
+  getting colder with it. Open.
