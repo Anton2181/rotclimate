@@ -29,3 +29,12 @@ e188 inland_sea_polar_lat (no land effect), e189 gateway_sea_path / e189b gatewa
 BUT the scored land does not respond to those sea temperatures: bk_67n_140e T mae 5.27 with gateway_heat 0, 45 or 90
 (N Norway 6.09 -> 2.43 between 0 and 90). Screen e189b q4/q5 vs r69: S142 1.0000 exactly. The sea warmth is not what
 keeps Yakutia/Kolyma warm; the cause is on the land side (continental winter cold at 60-67 N).
+
+## Siberian-High lead tested (4 Dec 2026, r71), no mechanism
+Model winter anticyclone (last_pres at year end, land mean, Pa): Yakutia bk_62n_126e 2392, bk_67n_140e 1545,
+bk_66n_111e 1662; West Siberia bk_57n_84e 2348, bk_58n_60e 2001; Canada bk_66n_124w 587, bk_62n_122w 735. The model's
+high is as strong over West Siberia (too cold all year, range right) as over Yakutia (Oct-Feb +5..+12 C, range -7 C),
+so a cooling term keyed to the model's own high cannot separate them. Remaining untested separators: terrain
+enclosure of the Lena / Yana / Indigirka basins (valley inversions: Verkhoyansk, Oymyakon) and the winter Atlantic
+storm path (West Siberia under the Atlantic track, East Siberia not) - the latter would need a storm-track term
+like e198 on the land side.
