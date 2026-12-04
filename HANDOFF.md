@@ -11431,3 +11431,7 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   the air from any heated Irminger sea) or the British Isles (if the west-side limit is dropped). Next mechanism to try if
   pursued: a cold East Greenland boundary current / ice-sheet katabatic cooling for the SE Greenland coast, which would
   make the Iceland heat net-positive on two regions. r71 stands.
+- 4 Dec, e198 subpolar storm track (calibration/ppe_20261123/storm_records/RESULT.md): st18 = r71 + subpolar_storm 18
+  (west side, 500 km) passes finalist 0.9920, dev6 (q95 0.9997), fine28, sentinel; Iceland rain loss 1.03 -> 0.38,
+  T 4.95 -> 4.35 C, SW Greenland 3.53 -> 3.16 C. Sealed DDD (fourth bank) exactly neutral on all 12 boxes -> sealed5
+  FAIL (q05 = 1). Not adopted; r71 stands. Ready to adopt as r72 if the owner allows a footprint-restricted sealed draw.
