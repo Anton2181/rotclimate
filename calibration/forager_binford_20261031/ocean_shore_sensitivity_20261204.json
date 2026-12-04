@@ -1,0 +1,17 @@
+{
+  "question": "How much does the adopted fish model rely on using distance to inland water in its coastal supply term?",
+  "baseline": "The adopted Binford aquatic model, using the original WorldClim water distances and archived water and sea-temperature inputs.",
+  "comparison": "Evaluate the same model after restricting the distance calculation to WorldClim water cells whose centers are inside Natural Earth's 1:10m ocean polygons. Keep coefficients, river and lake terms, sea temperature, and climate fixed.",
+  "comparison_sets": [
+    "The original North American fit subset",
+    "The original other-continents transfer subset",
+    "The original northern North America culture area, NNA"
+  ],
+  "scores": [
+    "Median absolute log10 density error",
+    "Density rank correlation",
+    "Fish energy share rank correlation against recorded fishing dependence"
+  ],
+  "atlas": "Repeat the ocean-only distance substitution with the existing geometry's ocean mask. Report the difference in aquatic dry-matter input, with the same generated river and lake terms. No rerun or scaling of atlas density or fish harvest.",
+  "interpretation": "Fixed-parameter sensitivity on previously examined Earth records. It describes the effect of the distance definition and cannot select a new freshwater production coefficient or validate a replacement. No adoption gate or change to the inherited food pipeline."
+}
