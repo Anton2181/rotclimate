@@ -356,15 +356,28 @@ def objective(ev, mode="mean"):
                 zone has equal weight regardless of area; old objectives stay.
     'zonefit_rivers'  zonefit + 0.2 x the drawn-river width ranking (owner, 27 Nov 2026:
                 every undrawn < every thin drawn < every thick drawn river, on discharge).
+    'zonefit_geo' / 'zonefit_geo_rivers'  (owner, 4 Dec 2026: the standard for future world
+                calibrations) as zonefit / zonefit_rivers, but each half is the GEOMETRIC mean of
+                the per-zone values (floor 0.01) instead of mean + soft-minimum: a zone at zero
+                sinks the score yet every zone still has a gradient, so the search cannot trade
+                one painted zone away for another (the soft-minimum goes flat once any zone is 0).
     """
     if mode == "mean":
         return ev["total"]
+    geo = mode in ("zonefit_geo", "zonefit_geo_rivers")
+    if geo:
+        gm = lambda a: float(np.exp(np.mean(np.log(np.clip(a, 0.0, None) + 0.01))) - 0.01)
+        f1v = np.array([v for v in ev["f1"].values() if np.isfinite(v)])
+        rec = np.array([v for v in ev["recall"].values() if np.isfinite(v)])
+        fit = 0.5 * gm(f1v) + 0.5 * gm(rec)
+        mode = "zonefit_rivers" if mode == "zonefit_geo_rivers" else "zonefit"
     vals = ev["f1"] if mode in ("f1", "f1r", "zonefit", "zonefit_rivers") else ev["per_class"]
     sc = np.array([v for v in vals.values() if np.isfinite(v)])
     tau = 0.08
     softmin = -tau * np.log(np.mean(np.exp(-sc / tau)))
-    fit = 0.5 * sc.mean() + 0.5 * softmin
-    if mode in ("zonefit", "zonefit_rivers"):
+    if not geo:
+        fit = 0.5 * sc.mean() + 0.5 * softmin
+    if mode in ("zonefit", "zonefit_rivers") and not geo:
         rec = np.array([v for v in ev["recall"].values() if np.isfinite(v)])
         if not rec.size:
             raise ValueError("zonefit requires per-zone strict recall")

@@ -11473,3 +11473,12 @@ closed. No live atlas rebuild until a coherent downstream release is ready.
   mass directly. The hot-dry cold bias has no lead yet.
 - 4 Dec, owner decision: no atlas / release rebuild or full calibration before r80 at the earliest. Keep developing and
   adopting mechanisms (r72, r73, ...) through the gates in the meantime.
+- 4 Dec, side venture (owner): Mediterranean + steppe-only world calibration. Run 1 (plain average, mode medsteppe)
+  stopped at 151/241: it traded the Mediterranean away (Cs 0.00, BS 0.84 mostly hot). Run 2 (mode medsteppe2,
+  geometric mean of the painted Med's Cs share and the painted steppe's BSk share): best 0.449 = Cs 0.46 (dry 0.43),
+  BSk 0.44, BW 0 (today's world Cs 0.28, BSk 0) via lat 41.3 -> 47.4 N, tilt 24.7 -> 36.3, more land west, less
+  east/south-east; costs cold_wet recall 0.98 -> 0.31, hot_dry 0.85 -> 0.71. Not adopted.
+  calibration/med_steppe_20261204 (run 1, RESULT.md), calibration/med_steppe_v2_20261204, scripts/med_steppe_world.py.
+- 4 Dec, owner decision: future world calibrations score worlds by the GEOMETRIC mean of per-zone values (uneven
+  zone results otherwise). New objectives zonefit_geo / zonefit_geo_rivers (rotclimate/score.py; floor 0.01 on
+  F1 and strict recall, same realism penalties) and calibrate mode guarded_geo_rivers. Use these at the r80 world fit.
