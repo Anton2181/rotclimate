@@ -34,12 +34,12 @@ CAPACITIES = [0.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0]
 STORAGE_DECAY = 0.003
 
 
-def binford():
+def binford(archive=ARCHIVE):
     """Binford's LRB table from the CRAN package (extracted into its own cache folder)."""
-    folder = ARCHIVE.parent / 'x'
+    folder = archive.parent / 'x'
     member = folder / 'binford/data/LRB.rdata'
     if not member.exists():
-        with tarfile.open(ARCHIVE) as tar:
+        with tarfile.open(archive) as tar:
             tar.extractall(folder, filter='data')
     import rdata
     with warnings.catch_warnings():

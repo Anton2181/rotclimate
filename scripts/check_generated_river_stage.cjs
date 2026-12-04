@@ -511,6 +511,14 @@ async function checkViewport(browser, base, receipt, width) {
         csvName: 'seasonal_town_contact.csv', expectedRows: record.towns,
       });
     }
+    if (receipt.fish_shoreline_sensitivity) {
+      const shore = JSON.parse(await fs.readFile(path.join(root, 'fish_shoreline_sensitivity_receipt.json'), 'utf8'));
+      const record = shore.climates[mode];
+      await checkCatchmentScenarios(page, base, mode, record, {
+        id: 'fish_shoreline_sensitivity', directory: 'fish_shoreline_sensitivity', initial: 'inland_effect',
+        legend: /including large lakes/, mapCount: 3, csvName: 'fish_shoreline.csv', expectedRows: record.land_cells,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -534,6 +542,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.year_round_fodder) console.log(width + 'px: all three year-round fodder scenarios verified');
   if (receipt.standing_winter_forage) console.log(width + 'px: all six standing winter forage scenarios verified');
   if (receipt.seasonal_town_contact) console.log(width + 'px: all three seasonal town contact maps verified');
+  if (receipt.fish_shoreline_sensitivity) console.log(width + 'px: all three fish shoreline input maps verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
