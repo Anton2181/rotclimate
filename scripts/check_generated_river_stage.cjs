@@ -369,28 +369,27 @@ async function checkCatchmentScenarios(page, base, mode, record, {
   assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, directory, csvName), 'utf8'));
 }
 
-async function checkEarthClimateCoverage(page, base, mode, record) {
+async function checkCoverageMap(page, base, mode, { id, directory, legend, expectedRows }) {
   const prefix = mode === 'raw' ? '' : 'corrected/';
-  await page.goto(base + '/atlases/earth_fit/?test=earth-climate-coverage-' + mode +
-    '#layer=earth_climate_analogue_coverage&climate=' + mode + '&all=1');
-  const active = page.locator('#layer-earth_climate_analogue_coverage[aria-pressed="true"]');
+  await page.goto(base + '/atlases/earth_fit/?test=' + id + '-' + mode +
+    '#layer=' + id + '&climate=' + mode + '&all=1');
+  const active = page.locator('#layer-' + id + '[aria-pressed="true"]');
   await active.waitFor({ state: 'visible' });
   assert.equal(await active.getAttribute('data-evidence'), 'diagnostic');
   await page.waitForFunction(path => {
     const image = document.querySelector('#base');
     return image.complete && image.naturalWidth === 2000 &&
       new URL(image.src).pathname.endsWith('/data/' + path);
-  }, prefix + 'earth_climate_coverage/coverage.webp');
-  assert.match(await page.locator('#legend').innerText(), /24th closest Earth observation/);
+  }, prefix + directory + '/coverage.webp');
+  assert.match(await page.locator('#legend').innerText(), legend);
   const [download] = await Promise.all([
     page.waitForEvent('download'),
     page.locator('#legend').getByRole('link', { name: 'Download grid values (CSV)' }).click(),
   ]);
   assert.equal(download.suggestedFilename(), 'coverage.csv');
   const csv = await fs.readFile(await download.path(), 'utf8');
-  const count = Object.values(record.summary).reduce((sum, group) => sum + group.land_cells, 0);
-  assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, count);
-  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, 'earth_climate_coverage/coverage.csv'), 'utf8'));
+  assert.equal(csv.trimEnd().split(/\r?\n/).length - 1, expectedRows);
+  assert.equal(csv, await fs.readFile(path.join(root, 'atlases/earth_fit/data', prefix, directory, 'coverage.csv'), 'utf8'));
 }
 
 async function checkViewport(browser, base, receipt, width) {
@@ -484,7 +483,10 @@ async function checkViewport(browser, base, receipt, width) {
     }
     if (receipt.earth_climate_analogue_coverage) {
       const coverage = JSON.parse(await fs.readFile(path.join(root, 'earth_climate_analogue_coverage_receipt.json'), 'utf8'));
-      await checkEarthClimateCoverage(page, base, mode, coverage.climates[mode]);
+      await checkCoverageMap(page, base, mode, {
+        id: 'earth_climate_analogue_coverage', directory: 'earth_climate_coverage', legend: /24th closest Earth observation/,
+        expectedRows: Object.values(coverage.climates[mode].summary).reduce((sum, group) => sum + group.land_cells, 0),
+      });
     }
     if (receipt.year_round_fodder) {
       const fodder = JSON.parse(await fs.readFile(path.join(root, 'year_round_fodder_receipt.json'), 'utf8'));
@@ -537,6 +539,13 @@ async function checkViewport(browser, base, receipt, width) {
         csvName: 'lake_catch_storage.csv', expectedRows: record.land_cells,
       });
     }
+    if (receipt.lake_ice_timing) {
+      const timing = JSON.parse(await fs.readFile(path.join(root, 'lake_ice_timing_receipt.json'), 'utf8'));
+      await checkCoverageMap(page, base, mode, {
+        id: 'lake_ice_analogue_coverage', directory: 'lake_ice_analogue_coverage',
+        legend: /fifth closest Earth lake site/, expectedRows: timing.climates[mode].lakes,
+      });
+    }
   }
   const evidenceLink = page.getByRole('link', { name: 'Earth evidence for city footprints' });
   await evidenceLink.click();
@@ -563,6 +572,7 @@ async function checkViewport(browser, base, receipt, width) {
   if (receipt.fish_shoreline_sensitivity) console.log(width + 'px: all three fish shoreline input maps verified');
   if (receipt.lake_harvest) console.log(width + 'px: all three lake harvest maps verified');
   if (receipt.seasonal_lake_catch) console.log(width + 'px: all three seasonal lake catch maps verified');
+  if (receipt.lake_ice_timing) console.log(width + 'px: lake ice climate coverage verified');
   console.log(`${width}px: five original layers, both climates, downloads, river overlay, and Earth evidence${political}${cereal}${settlements}${grain}${staffing} verified`);
 }
 
