@@ -189,3 +189,19 @@ minus elevation. DJF bias: W Sib -5.6, Yakutia +8.0, Aldan +10.4, Kolyma +3.0, M
 u_53n_92w +7.5 (that run had e203e on). Relief300: 324 / 1054 / 1508 / 1000 / 1361 / 356 / 145. Mackenzie is as walled
 in as Yakutia but too cold; N Ontario is flat but warm. Crest-elev 27 / 32 / 497 / 300 / 113 / 25 / 16: no ordering.
 Not a separator. Status: NE Siberia stays open; leading untested idea is the joint r80 refit.
+
+## Winter cloud as separator (5 Dec 2026, r72 params) - NO
+cloudprobe.py: model DJF cloud fraction fc vs the same formula fed with WorldClim prec/tavg/vapr ("formula-obs").
+| box | DJF bias | fc model | fc formula-obs | rh model | rh obs |
+|---|---|---|---|---|---|
+| Kolyma bk_67n_140e | +3.0 | 0.42 | 0.69 | 0.73 | 0.82 |
+| Yakutia bk_62n_126e | +8.0 | 0.54 | 0.72 | 0.79 | 0.84 |
+| Aldan bk_60n_135e | +10.4 | 0.59 | 0.91 | 0.81 | 0.94 |
+| W Siberia bk_58n_60e | -5.6 | 0.64 | 0.61 | 0.83 | 0.76 |
+| Mackenzie bk_66n_124w | -3.5 | 0.55 | 0.61 | 0.77 | 0.78 |
+| Ungava u2_59n_76w | -1.6 | 1.00 | 0.86 | 1.00 | 0.90 |
+The model already has LESS winter cloud over Yakutia/Aldan than over West Siberia (right direction, close to real
+satellite cloud under the Siberian High), so the warm bias is not a cloud-longwave excess. The formula-obs rh is higher
+in the warm-biased boxes only because the real air is colder (lower saturation); that is a symptom of the bias, not a
+cause. Cutting Yakutia's cloud further would cool it slightly but the term has no handle that spares Kolyma
+(already lowest cloud, +3.0). Not a separator.
