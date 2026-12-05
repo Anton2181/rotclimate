@@ -168,3 +168,24 @@ Yakutia (0.86-0.97). Caveat on the term-off table above: continentality 0 also s
   barrier-aware version (Earth-only data; a world map has no off-map ice), which would not be world-legal.
 - Remaining NE Siberia lever: Yakutia's too-weak 2 m inversion (snow_inversion_s 80) once West Siberia stops
   getting colder with it. Open.
+
+## e205 snow_inversion_cold (5 Dec 2026, r71 params) - NEGATIVE, default off
+Extra snow-inversion cooling scaled by how far T is below snow_inversion_cold_c (-20 C), 10 C to full.
+DJF mean model (obs): baseline / k 1.5 / k 3 / k 3 with cold_c -22
+| box | base | 1.5 | 3 | 3,-22 | obs |
+|---|---|---|---|---|---|
+| Kolyma bk_67n_140e | -35.4 | -41.4 | -47.3 | -42.2 | -38.4 |
+| Yakutia bk_62n_126e | -28.4 | -30.9 | -33.4 | -31.1 | -36.4 |
+| Aldan bk_60n_135e | -27.2 | -28.7 | -30.1 | -28.6 | -37.6 |
+| W Siberia bk_58n_60e | -19.1 | -19.1 | -19.1 | -19.1 | -13.5 |
+| Mackenzie bk_66n_124w | -27.7 | -27.7 | -27.7 | -27.7 | -24.2 |
+| Ungava u2_59n_76w | -23.1 | -23.2 | -23.4 | -23.2 | -21.5 |
+A temperature-keyed cooling feeds back on itself: the box with the smallest error (Kolyma, +3 C) gets the largest push
+(-12 C at k 3), the worst box (Aldan, +10 C) the smallest (-3 C).
+
+## Terrain enclosure as separator (5 Dec 2026) - NO
+56 km grids, land mean: relief = max elevation within 300 / 600 km minus elevation; crest-elev = lowest crest from sea
+minus elevation. DJF bias: W Sib -5.6, Yakutia +8.0, Aldan +10.4, Kolyma +3.0, Mackenzie -3.5, Ungava -1.6, N Ontario
+u_53n_92w +7.5 (that run had e203e on). Relief300: 324 / 1054 / 1508 / 1000 / 1361 / 356 / 145. Mackenzie is as walled
+in as Yakutia but too cold; N Ontario is flat but warm. Crest-elev 27 / 32 / 497 / 300 / 113 / 25 / 16: no ordering.
+Not a separator. Status: NE Siberia stays open; leading untested idea is the joint r80 refit.
